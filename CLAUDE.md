@@ -68,3 +68,8 @@ HeyGen render → faster-whisper timings → minterpolate to 50 fps → Playwrig
 ## Update 25 Nov 2026 (stories routine moved)
 - Daily stories routine is now trig_01GgghkNeUrMvtjRF6oWT1h1 "Daily Available Now stories (12:17 Dubai)", same prompt, fires into session session_01VAmQ1YekJpxMzTrdS8TCei. Old trig_01UaPp8uczLDTX24dcuhscpJ is DISABLED; trig_01RX2… stays disabled. Month-end refresh trig_01UWbzMJLCxVA36ePE7dESQW: update trig_01GgghkN… instead.
 - stories/auto/replied_comments.txt did not carry over to the new session (git-excluded); the routine also skips comments already answered by @advance_watchco.
+
+## Update 30 Nov 2026 (credits + pricing)
+- Tarek's standing rule: always use as few credits as possible. Batch look-ups, combine many updates into ONE call (aliased GraphQL mutation), read big files with scripts instead of into the chat.
+- Supplier price markup rules + list of watches waiting to be added: private Shopify page awc-pricing-rules-private (never in this public repo). 54 listings repriced 30 Nov.
+- Stories: daily again (he asked 30 Nov); carousel "Available Now" 2 slides daily to be built (main: photo, name, ref, condition, ready for delivery today; slide 2: details + AED 🇦🇪 / USD 🇺🇸 price).
