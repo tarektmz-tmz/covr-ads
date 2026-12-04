@@ -142,3 +142,8 @@ Gotchas:
 ## Update 25 Nov 2026 (stories routine moved)
 - Daily stories routine is now trig_01GgghkNeUrMvtjRF6oWT1h1 "Daily Available Now stories (12:17 Dubai)", same prompt, fires into session session_01VAmQ1YekJpxMzTrdS8TCei. Old trig_01UaPp8uczLDTX24dcuhscpJ is DISABLED; trig_01RX2… stays disabled. Month-end refresh trig_01UWbzMJLCxVA36ePE7dESQW: update trig_01GgghkN… instead.
 - stories/auto/replied_comments.txt did not carry over to the new session (git-excluded); the routine also skips comments already answered by @advance_watchco.
+
+## Update 4 Dec 2026 (how-to-buy carousel template)
+- Template saved: `reels/howtobuy_template/` (README has every step) on branch claude/amazing-archimedes-nqhbup. Carousel = slide 1 product card + 4:5 "5 steps to buy your <Model>" video with animated opening A.
+- Title voice says only the model ("5 steps to buy your GMT"), nothing else. Max 1 HeyGen credit per watch (title + click line + step-3 line in one call), only with his OK.
+- Posted: Day-Date 228235 carousel v2 (media 17921960349547927). Version with opening A ready (example/), not posted yet.
