@@ -147,3 +147,6 @@ Gotchas:
 - Template saved: `reels/howtobuy_template/` (README has every step) on branch claude/amazing-archimedes-nqhbup. Carousel = slide 1 product card + 4:5 "5 steps to buy your <Model>" video with animated opening A.
 - Title voice says only the model ("5 steps to buy your GMT"), nothing else. Max 1 HeyGen credit per watch (title + click line + step-3 line in one call), only with his OK.
 - Posted: Day-Date 228235 carousel v2 (media 17921960349547927). Version with opening A ready (example/), not posted yet.
+
+## Update 6 Dec 2026 (comments rule)
+- Spam comments and comments promoting another dealer/seller/business: DELETE them (Windsor delete_comment), no reply, no need to ask. Replaces the old "hide" rule. Real people's questions or opinions are never deleted.
