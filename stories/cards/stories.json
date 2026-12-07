@@ -1,0 +1,422 @@
+[
+ {
+  "day": 1,
+  "n": 1,
+  "product_id": "7305707716679",
+  "brand": "Rolex",
+  "name": "Rolex Daytona",
+  "ref": "Ref. 126500LN · 40 mm · Black dial · Oyster",
+  "aed": 119000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126500ln-0002.avif?v=1795576275"
+ },
+ {
+  "day": 1,
+  "n": 2,
+  "product_id": "7304972075079",
+  "brand": "Rolex",
+  "name": "Rolex GMT-Master II \"Batman\"",
+  "ref": "Ref. 126710BLNR · 40 mm · Black dial · Jubilee",
+  "aed": 68000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126710blnr-0003.avif?v=1795576274"
+ },
+ {
+  "day": 1,
+  "n": 3,
+  "product_id": "9194019291207",
+  "brand": "Rolex",
+  "name": "Rolex Datejust 31",
+  "ref": "Ref. 278274 · Steel & white gold · Pink dial",
+  "aed": 49000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/278274_pink_0014.avif?v=1795576560"
+ },
+ {
+  "day": 1,
+  "n": 4,
+  "product_id": "7308265553991",
+  "brand": "Rolex",
+  "name": "Rolex Oyster Perpetual 41",
+  "ref": "Ref. 134300 · 41 mm · Blue dial",
+  "aed": 45000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m134300-0009.avif?v=1795576498"
+ },
+ {
+  "day": 1,
+  "n": 5,
+  "product_id": "7259887861831",
+  "brand": "Patek Philippe",
+  "name": "Patek Philippe Nautilus",
+  "ref": "Ref. 5712/1A-001 · Steel · Blue dial · Moon phase",
+  "aed": 800700,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/66e95dbc190b8af399bdb329_57121A-001.avif?v=1754371988"
+ },
+ {
+  "day": 1,
+  "n": 6,
+  "product_id": "7316965916743",
+  "brand": "Audemars Piguet",
+  "name": "AP Royal Oak 41",
+  "ref": "Ref. 15510ST · Steel · Blue dial",
+  "aed": 225000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/656a9abc6f552323cdf906f7_15510ST.OO.1320ST.06.avif?v=1761048562"
+ },
+ {
+  "day": 2,
+  "n": 1,
+  "product_id": "7305671704647",
+  "brand": "Rolex",
+  "name": "Rolex Submariner Date",
+  "ref": "Ref. 126610LN · 41 mm · Black dial",
+  "aed": 59000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126610ln-0001.avif?v=1795576274"
+ },
+ {
+  "day": 2,
+  "n": 2,
+  "product_id": "7328106315847",
+  "brand": "Rolex",
+  "name": "Rolex Daytona \"Paul Newman\"",
+  "ref": "Ref. 126518LN · Yellow gold · Black dial · Oysterflex",
+  "aed": 200000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/65653a1167f1d35ec11eebc5_126518LN-0004.avif?v=1762083505"
+ },
+ {
+  "day": 2,
+  "n": 3,
+  "product_id": "7316863942727",
+  "brand": "Rolex",
+  "name": "Rolex Oyster Perpetual 31",
+  "ref": "Ref. 277200 · 31 mm · Candy pink dial",
+  "aed": 35000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m277200-0009.avif?v=1795576499"
+ },
+ {
+  "day": 2,
+  "n": 4,
+  "product_id": "7307169529927",
+  "brand": "Rolex",
+  "name": "Rolex Datejust 41 \"Wimbledon\"",
+  "ref": "Ref. 126334 · Steel & white gold · Jubilee",
+  "aed": 65000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126334-0022.avif?v=1795576415"
+ },
+ {
+  "day": 2,
+  "n": 5,
+  "product_id": "9216060948551",
+  "brand": "Patek Philippe",
+  "name": "Patek Philippe Twenty~4",
+  "ref": "Ref. 7300/1200A-011 · Steel · Olive green dial",
+  "aed": 101000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/7300-1200A-011_main.avif?v=1796028474"
+ },
+ {
+  "day": 2,
+  "n": 6,
+  "product_id": "7459034398791",
+  "brand": "Audemars Piguet",
+  "name": "AP Royal Oak Offshore Chrono",
+  "ref": "Ref. 26420IO · Titanium · Grey dial",
+  "aed": 175000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/655c6fa019bb7487fb2ad84b_26420IO.OO.A009CA.01.avif?v=1771765573"
+ },
+ {
+  "day": 3,
+  "n": 1,
+  "product_id": "7304923643975",
+  "brand": "Rolex",
+  "name": "Rolex GMT-Master II \"Bruce Wayne\"",
+  "ref": "Ref. 126710GRNR · 40 mm · Black dial · Jubilee",
+  "aed": 84000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126710grnr-0003_1.avif?v=1795576273"
+ },
+ {
+  "day": 3,
+  "n": 2,
+  "product_id": "7306008723527",
+  "brand": "Rolex",
+  "name": "Rolex Daytona Platinum",
+  "ref": "Ref. 126506 · Platinum · Ice blue dial",
+  "aed": 450000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126506-0001.avif?v=1795576279"
+ },
+ {
+  "day": 3,
+  "n": 3,
+  "product_id": "7307788058695",
+  "brand": "Rolex",
+  "name": "Rolex Datejust 36",
+  "ref": "Ref. 126231 · Everose gold · Rosé diamond dial",
+  "aed": 82000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126231-0027.avif?v=1795576419"
+ },
+ {
+  "day": 3,
+  "n": 4,
+  "product_id": "7307817615431",
+  "brand": "Rolex",
+  "name": "Rolex Explorer II",
+  "ref": "Ref. 226570 · 42 mm · White dial",
+  "aed": 45000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m226570-0001.avif?v=1795576495"
+ },
+ {
+  "day": 3,
+  "n": 5,
+  "product_id": "7317602697287",
+  "brand": "Patek Philippe",
+  "name": "Patek Philippe Aquanaut",
+  "ref": "Ref. 5167R-001 · Rose gold · Brown dial",
+  "aed": 513000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/6559725bfc22b71a29180678_5167R-001.avif?v=1761396028"
+ },
+ {
+  "day": 3,
+  "n": 6,
+  "product_id": "7348713259079",
+  "brand": "Audemars Piguet",
+  "name": "AP Royal Oak 37",
+  "ref": "Ref. 15550ST · Steel · Ice blue dial",
+  "aed": 225000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/655c6b48e5a4b3325d6cd09b_15550ST.OO.1356ST.08.avif?v=1763320272"
+ },
+ {
+  "day": 4,
+  "n": 1,
+  "product_id": "7305672228935",
+  "brand": "Rolex",
+  "name": "Rolex Submariner \"Starbucks\"",
+  "ref": "Ref. 126610LV · 41 mm · Green bezel",
+  "aed": 60000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126610lv-0002.avif?v=1795576275"
+ },
+ {
+  "day": 4,
+  "n": 2,
+  "product_id": "7305671082055",
+  "brand": "Rolex",
+  "name": "Rolex GMT-Master II \"Root Beer\"",
+  "ref": "Ref. 126711CHNR · Steel & Everose gold · Oyster",
+  "aed": 85000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126711chnr-0002.avif?v=1795576274"
+ },
+ {
+  "day": 4,
+  "n": 3,
+  "product_id": "9195762745415",
+  "brand": "Rolex",
+  "name": "Rolex Day-Date 36",
+  "ref": "Ref. 128238 · Yellow gold · Green ombré dial",
+  "aed": 198000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/128238_green-ombre.avif?v=1795576751"
+ },
+ {
+  "day": 4,
+  "n": 4,
+  "product_id": "7308204245063",
+  "brand": "Rolex",
+  "name": "Rolex Sky-Dweller",
+  "ref": "Ref. 336934 · Steel & white gold · Blue dial · Jubilee",
+  "aed": 97000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m336934-0006.avif?v=1795576496"
+ },
+ {
+  "day": 4,
+  "n": 5,
+  "product_id": "7321578471495",
+  "brand": "Patek Philippe",
+  "name": "Patek Philippe Nautilus",
+  "ref": "Ref. 5726/1A-014 · Annual calendar · Blue gradient dial",
+  "aed": 578000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/202222-51892.avif?v=1795576499"
+ },
+ {
+  "day": 4,
+  "n": 6,
+  "product_id": "7319154655303",
+  "brand": "Audemars Piguet",
+  "name": "AP Royal Oak Chronograph",
+  "ref": "Ref. 26240ST · 41 mm · Blue dial",
+  "aed": 269000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/6558d0f753964c4a4a102219_26240ST.OO.1320ST.01.avif?v=1761061233"
+ },
+ {
+  "day": 5,
+  "n": 1,
+  "product_id": "7328108347463",
+  "brand": "Rolex",
+  "name": "Rolex Daytona \"Pikachu\"",
+  "ref": "Ref. 126518LN · Yellow gold · Bright yellow dial",
+  "aed": 200000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/65653a8eb653629c442f8dc9_126518LN-0012.avif?v=1762083871"
+ },
+ {
+  "day": 5,
+  "n": 2,
+  "product_id": "7305671311431",
+  "brand": "Rolex",
+  "name": "Rolex Submariner No-Date",
+  "ref": "Ref. 124060 · 41 mm · Black dial",
+  "aed": 51500,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m124060-0001.avif?v=1795576274"
+ },
+ {
+  "day": 5,
+  "n": 3,
+  "product_id": "7307814404167",
+  "brand": "Rolex",
+  "name": "Rolex Datejust 31",
+  "ref": "Ref. 278271 · Everose gold · Mother-of-pearl diamond dial",
+  "aed": 80000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m278271-0026.avif?v=1795576495"
+ },
+ {
+  "day": 5,
+  "n": 4,
+  "product_id": "7307821449287",
+  "brand": "Rolex",
+  "name": "Rolex Land-Dweller 40",
+  "ref": "Ref. 127334 · Steel & white gold · White honeycomb dial",
+  "aed": 89500,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m127334-0001_908421a9-b8d9-4204-ac6e-fd45b8df6b31.avif?v=1795576495"
+ },
+ {
+  "day": 5,
+  "n": 5,
+  "product_id": "9216054198343",
+  "brand": "Patek Philippe",
+  "name": "Patek Philippe Golden Ellipse",
+  "ref": "Ref. 5738G-001 · White gold · Olive green dial",
+  "aed": 180000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/5738G-001_main.avif?v=1796028385"
+ },
+ {
+  "day": 5,
+  "n": 6,
+  "product_id": "7349158969415",
+  "brand": "Audemars Piguet",
+  "name": "AP Royal Oak 33",
+  "ref": "Ref. 77451ST · Diamond bezel · Blue dial",
+  "aed": 220000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/66f90fbed57b38ea8b8ebd32_77451ST.ZZ.1361ST.02.avif?v=1763390912"
+ },
+ {
+  "day": 6,
+  "n": 1,
+  "product_id": "7305673670727",
+  "brand": "Rolex",
+  "name": "Rolex Submariner \"Bluesy\"",
+  "ref": "Ref. 126613LB · Steel & yellow gold · Blue dial",
+  "aed": 78000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126613lb-0002.avif?v=1795576275"
+ },
+ {
+  "day": 6,
+  "n": 2,
+  "product_id": "7305929916487",
+  "brand": "Rolex",
+  "name": "Rolex Daytona",
+  "ref": "Ref. 126519LN · White gold · Meteorite dial · Oysterflex",
+  "aed": 350000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126519ln-0007.avif?v=1795576278"
+ },
+ {
+  "day": 6,
+  "n": 3,
+  "product_id": "7316828880967",
+  "brand": "Rolex",
+  "name": "Rolex Oyster Perpetual 36",
+  "ref": "Ref. 126000 · 36 mm · Candy pink dial",
+  "aed": 45000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126000-0008.avif?v=1795576498"
+ },
+ {
+  "day": 6,
+  "n": 4,
+  "product_id": "9194012049479",
+  "brand": "Rolex",
+  "name": "Rolex Yacht-Master 40",
+  "ref": "Ref. 126622 · Steel & platinum · Bright blue dial",
+  "aed": 65000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/126622_bright-blue.avif?v=1795576557"
+ },
+ {
+  "day": 6,
+  "n": 5,
+  "product_id": "7321576112199",
+  "brand": "Patek Philippe",
+  "name": "Patek Philippe Aquanaut",
+  "ref": "Ref. 5168G-001 · White gold · Blue dial",
+  "aed": 431000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/65597284e362ec9b6201da7a_5168G-001.avif?v=1761396834"
+ },
+ {
+  "day": 6,
+  "n": 6,
+  "product_id": "7459034234951",
+  "brand": "Audemars Piguet",
+  "name": "AP Royal Oak Offshore Chrono",
+  "ref": "Ref. 26420SO · Army green dial",
+  "aed": 155000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/655c6fefc327ad6a1831f44f_26420SO.OO.A600CA.01.avif?v=1771765155"
+ },
+ {
+  "day": 7,
+  "n": 1,
+  "product_id": "7304917221447",
+  "brand": "Rolex",
+  "name": "Rolex Day-Date 40",
+  "ref": "Ref. 228235 · Everose gold · Olive green dial · President",
+  "aed": 229000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m228235-0025_38d123b5-d2da-4153-b4a8-7cf72760eb5e.avif?v=1795576273"
+ },
+ {
+  "day": 7,
+  "n": 2,
+  "product_id": "7307844649031",
+  "brand": "Rolex",
+  "name": "Rolex Sea-Dweller",
+  "ref": "Ref. 126600 · 43 mm · Black dial",
+  "aed": 50500,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126600-0002.avif?v=1795576496"
+ },
+ {
+  "day": 7,
+  "n": 3,
+  "product_id": "7307733631047",
+  "brand": "Rolex",
+  "name": "Rolex Datejust 36",
+  "ref": "Ref. 126234 · Steel & white gold · Mint green dial",
+  "aed": 56000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126234-0051_3352c743-6851-427a-8cef-e41ccf9a3689.avif?v=1795576418"
+ },
+ {
+  "day": 7,
+  "n": 4,
+  "product_id": "9191440678983",
+  "brand": "Rolex",
+  "name": "Rolex Oyster Perpetual 41",
+  "ref": "Ref. 134300 · 41 mm · Celebration dial",
+  "aed": 75000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m134300-celebration-sq.avif?v=1795576500"
+ },
+ {
+  "day": 7,
+  "n": 5,
+  "product_id": "7459006382151",
+  "brand": "Patek Philippe",
+  "name": "Patek Philippe Nautilus",
+  "ref": "Ref. 5711/1R-001 · Rose gold · Chocolate dial",
+  "aed": 818000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/656a90d84798563658f69553_5711-1R-001.avif?v=1771754084"
+ },
+ {
+  "day": 7,
+  "n": 6,
+  "product_id": "7349828354119",
+  "brand": "Audemars Piguet",
+  "name": "AP Royal Oak 37",
+  "ref": "Ref. 15551OR · Pink gold · Diamond bezel · Green dial",
+  "aed": 375000,
+  "img": "https://cdn.shopify.com/s/files/1/0622/9426/1831/files/6558cfac5dae3bf028732879_15551OR.ZZ.1356OR.06.avif?v=1763391432"
+ }
+]
