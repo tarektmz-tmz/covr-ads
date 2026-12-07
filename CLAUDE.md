@@ -155,3 +155,7 @@ Gotchas:
 - Always pick the Jubilee bracelet version of a watch when the store has one (e.g. GMT Pepsi Jubilee, "Batgirl" 126710BLNR Jubilee AED 75,000).
 - History reels (own line drawings from store photos, his voice, 1 HeyGen credit each): Oyster 1927 (OP 41 blue AED 45,000) and Royal Oak 1972 (15510ST blue AED 225,000) made; Deepsea gas valve and Pepsi vs Batgirl next. Deepsea D-Blue is not listed in the store: need its price.
 - Everything (stories, comments, reels, weekly review, month-end refresh) runs from ONE chat; the other chats are stopped.
+
+## Update 7 Dec 2026 (reel backgrounds)
+- Reel backgrounds are in `reels/backgrounds/{ap,patek,rolex}/` (1080x1920, made by `reels/backgrounds/make.py` from his boutique photos). AP reels use only the AP backgrounds, Patek reels only the Patek ones. NEVER a Rolex store behind AP or Patek. For Rolex reels, rotate the 6 Rolex backgrounds so two reels in a row never share one (the old `ref2/bg.jpg` is overused).
+- Carousels and cards use our Inter font (AVAILABLE card style), not copies of other accounts' fonts.
