@@ -164,3 +164,9 @@ Gotchas:
 ## Update 7 Dec 2026 (daily stories + non-stop cards)
 - Stories EVERY day, 6 a day at 12:17 Dubai (trig_01VYSQxyZXUc6FTiaDdzUebp), product-card style, 1 watch each. Files `stories/cards/day<K>_<n>.jpg` (K = days since 2026-12-08 mod 7 + 1), data `stories/cards/stories.json`, build `stories/cards/build.py` (branch claude/amazing-archimedes-nqhbup). Each day: 2 high-demand Rolex, 1 ladies, 1 everyday Rolex, 1 Patek, 1 AP. Price-checked against Shopify before posting.
 - Product cards non-stop from 14 Dec: trig_01YH25TDaNDr12P5Mewyvu1E, 13:25 + 17:25 Dubai, rotates the 14 cards in reels/cards/.
+
+## Update 7 Dec 2026 (batch 4 listings + price fixes)
+- Setting a price on a "Price on request" product needs 3 changes: variant price, remove tag `price-on-request`, AND metafield custom.hide_price = false.
+- Batch 4 listed as Price on request (no prices given yet): Daytona 126598RBOW 9247583469639, Nautilus 7118/1200A-011 9247583961159, 7010/1R-013 9247584190535, 7010R-013 9247584321607, Complications 4947R-001 9247584583751, Calatrava 4997/200G-001 9247584813127, AP 67630BA 9247585009735, AP 67630BC 9247585140807. Images in shop/new/ (rembg isnet-general-use cut-outs). Day-Date 128238-0105 / -0128 were missing from the Excel.
+- Datejust 36 126231 White (9194517725255) and Slate (9194517692487) Jubilee set to AED 74,000. Older duplicate White 126231 listing 7307788976199 still at AED 73,000.
+- Blocked hosts (patek-res, AP, imgix) can be fetched via Shopify fileCreate, then downloaded from cdn.shopify.com; delete the temp files after.
