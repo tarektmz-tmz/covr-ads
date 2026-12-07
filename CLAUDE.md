@@ -159,3 +159,4 @@ Gotchas:
 ## Update 7 Dec 2026 (reel backgrounds)
 - Reel backgrounds are in `reels/backgrounds/{ap,patek,rolex}/` (1080x1920, made by `reels/backgrounds/make.py` from his boutique photos). AP reels use only the AP backgrounds, Patek reels only the Patek ones. NEVER a Rolex store behind AP or Patek. For Rolex reels, rotate the 6 Rolex backgrounds so two reels in a row never share one (the old `ref2/bg.jpg` is overused).
 - Carousels and cards use our Inter font (AVAILABLE card style), not copies of other accounts' fonts.
+- (7 Dec) Every new video, his own included: pick a background that matches the video's brand and mood, switch it each time, and keep it darker so the watch/video stands out. Already-made reels stay as they are.
