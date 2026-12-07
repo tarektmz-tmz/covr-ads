@@ -1,0 +1,11 @@
+[
+ {"id":"01_batman","nick":"Batman","model":"Rolex GMT-Master II","ref":"126710BLNR","detail":"Blue & black bezel","aed":68000,"img":"https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126710blnr-0003.avif?v=1795576274"},
+ {"id":"02_brucewayne","nick":"Bruce Wayne","model":"Rolex GMT-Master II","ref":"126710GRNR","detail":"Grey & black bezel","aed":84000,"img":"https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126710grnr-0003_1.avif?v=1795576273"},
+ {"id":"03_rootbeer","nick":"Root Beer","model":"Rolex GMT-Master II","ref":"126711CHNR","detail":"Steel & Everose gold","aed":85000,"img":"https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126711chnr-0002.avif?v=1795576274"},
+ {"id":"04_panda","nick":"Panda","model":"Rolex Daytona","ref":"126500LN","detail":"White dial","aed":140000,"img":"https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126500ln-0001.avif?v=1795576275"},
+ {"id":"05_starbucks","nick":"Starbucks","model":"Rolex Submariner Date","ref":"126610LV","detail":"Green bezel","aed":60000,"img":"https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126610lv-0002.avif?v=1795576275"},
+ {"id":"06_batgirl","nick":"Batgirl","model":"Rolex GMT-Master II","ref":"126710BLNR","detail":"Jubilee bracelet","aed":75000,"img":"https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126710blnr-0002.avif?v=1795576273"},
+ {"id":"07_pepsi","nick":"Pepsi","model":"Rolex GMT-Master II","ref":"126710BLRO","detail":"Jubilee bracelet","aed":115000,"img":"https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126710blro-0001.avif?v=1795576273"},
+ {"id":"08_sprite","nick":"Sprite","model":"Rolex GMT-Master II","ref":"126720VTNR","detail":"Left-hand crown","aed":69000,"img":"https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m126720vtnr-0002.avif?v=1795576273"},
+ {"id":"09_pistachio","nick":"Pistachio","model":"Rolex Oyster Perpetual 41","ref":"134300","detail":"Pistachio dial","aed":45500,"img":"https://cdn.shopify.com/s/files/1/0622/9426/1831/files/m134300-0006.avif?v=1795576498"}
+]
