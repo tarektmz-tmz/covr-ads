@@ -29,12 +29,12 @@ ids = []
 # cover: 3x3 grid
 cells = ''.join(f"""<div style="display:flex;flex-direction:column;align-items:center">
  <div style="height:212px;display:flex;align-items:flex-end"><img src="file://{w['src']}" style="height:205px;max-width:300px;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.2))"></div>
- <div style="font-family:S;font-size:28px;margin-top:10px;letter-spacing:.5px">“{w['nick'].upper()}”</div>
+ <div style="font-weight:800;font-size:27px;margin-top:10px;letter-spacing:.5px;letter-spacing:.5px">“{w['nick'].upper()}”</div>
  <div style="font-size:19px;color:#6b6257;margin-top:4px;letter-spacing:1px">{w['ref']}</div></div>""" for w in W)
 open(D + '/slide_00_cover.html', 'w').write(HEAD + f"""
 <div style="position:absolute;top:132px;left:0;right:0">
  <div style="font-size:24px;letter-spacing:10px;font-weight:600" class="gold">ROLEX</div>
- <div style="font-family:S;font-size:66px;line-height:1.05;margin-top:6px">ICONIC NICKNAMES</div>
+ <div style="font-weight:800;font-size:64px;line-height:1.05;margin-top:6px;letter-spacing:1px">ICONIC NICKNAMES</div>
  <div style="display:flex;align-items:center;justify-content:center;gap:18px;margin-top:12px;font-size:20px;letter-spacing:6px;color:#6b6257"><span style="width:120px;height:2px;background:#A8894A"></span>ALL AVAILABLE NOW<span style="width:120px;height:2px;background:#A8894A"></span></div>
 </div>
 <div style="position:absolute;top:312px;left:50px;right:50px;display:grid;grid-template-columns:1fr 1fr 1fr;row-gap:30px">{cells}</div>
@@ -46,7 +46,7 @@ for i, w in enumerate(W, 1):
 <div style="position:absolute;top:44px;right:56px;font-size:22px;color:#8a8073;font-weight:600">{i}/{len(W)}</div>
 <div style="position:absolute;top:138px;left:0;right:0"><span style="display:inline-block;background:#2E7D55;color:#fff;font-weight:800;font-size:26px;letter-spacing:7px;padding:10px 26px 10px 33px;border-radius:40px">AVAILABLE</span></div>
 <div style="position:absolute;top:212px;left:40px;right:40px">
- <div style="font-family:S;font-size:96px;line-height:1">“{w['nick'].upper()}”</div>
+ <div style="font-weight:800;font-size:92px;line-height:1;letter-spacing:1px">“{w['nick'].upper()}”</div>
  <div style="font-size:30px;font-weight:600;margin-top:16px">{w['model']}</div>
  <div style="font-size:25px;color:#6b6257;margin-top:8px">Ref. {w['ref']} · {w['detail']}</div>
 </div>
@@ -59,7 +59,7 @@ for i, w in enumerate(W, 1):
 # closing slide
 open(D + '/slide_99_end.html', 'w').write(HEAD + f"""
 <div style="position:absolute;top:330px;left:60px;right:60px">
- <div style="font-family:S;font-size:84px;line-height:1.1">WHICH ONE<br>IS YOURS?</div>
+ <div style="font-weight:800;font-size:82px;line-height:1.1">WHICH ONE<br>IS YOURS?</div>
  <div style="font-size:30px;color:#6b6257;margin-top:30px;line-height:1.5">All {len(W)} are brand new, unworn,<br>with original box &amp; certificates.</div>
  <div style="margin-top:60px"><span style="display:inline-block;background:#2E7D55;color:#fff;font-weight:800;font-size:34px;letter-spacing:5px;padding:20px 46px;border-radius:50px">DM TO ORDER</span></div>
  <div style="font-size:28px;margin-top:28px;font-weight:600">or WhatsApp · link in bio</div>
