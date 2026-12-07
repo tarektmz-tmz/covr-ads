@@ -160,3 +160,7 @@ Gotchas:
 - Reel backgrounds are in `reels/backgrounds/{ap,patek,rolex}/` (1080x1920, made by `reels/backgrounds/make.py` from his boutique photos). AP reels use only the AP backgrounds, Patek reels only the Patek ones. NEVER a Rolex store behind AP or Patek. For Rolex reels, rotate the 6 Rolex backgrounds so two reels in a row never share one (the old `ref2/bg.jpg` is overused).
 - Carousels and cards use our Inter font (AVAILABLE card style), not copies of other accounts' fonts.
 - (7 Dec) Every new video, his own included: pick a background that matches the video's brand and mood, switch it each time, and keep it darker so the watch/video stands out. Already-made reels stay as they are.
+
+## Update 7 Dec 2026 (daily stories + non-stop cards)
+- Stories EVERY day, 6 a day at 12:17 Dubai (trig_01VYSQxyZXUc6FTiaDdzUebp), product-card style, 1 watch each. Files `stories/cards/day<K>_<n>.jpg` (K = days since 2026-12-08 mod 7 + 1), data `stories/cards/stories.json`, build `stories/cards/build.py` (branch claude/amazing-archimedes-nqhbup). Each day: 2 high-demand Rolex, 1 ladies, 1 everyday Rolex, 1 Patek, 1 AP. Price-checked against Shopify before posting.
+- Product cards non-stop from 14 Dec: trig_01YH25TDaNDr12P5Mewyvu1E, 13:25 + 17:25 Dubai, rotates the 14 cards in reels/cards/.
