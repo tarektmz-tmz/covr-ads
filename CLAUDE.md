@@ -150,3 +150,8 @@ Gotchas:
 
 ## Update 6 Dec 2026 (comments rule)
 - Spam comments and comments promoting another dealer/seller/business: DELETE them (Windsor delete_comment), no reply, no need to ask. Replaces the old "hide" rule. Real people's questions or opinions are never deleted.
+
+## Update 7 Dec 2026 (watch choice + history reels)
+- Always pick the Jubilee bracelet version of a watch when the store has one (e.g. GMT Pepsi Jubilee, "Batgirl" 126710BLNR Jubilee AED 75,000).
+- History reels (own line drawings from store photos, his voice, 1 HeyGen credit each): Oyster 1927 (OP 41 blue AED 45,000) and Royal Oak 1972 (15510ST blue AED 225,000) made; Deepsea gas valve and Pepsi vs Batgirl next. Deepsea D-Blue is not listed in the store: need its price.
+- Everything (stories, comments, reels, weekly review, month-end refresh) runs from ONE chat; the other chats are stopped.
