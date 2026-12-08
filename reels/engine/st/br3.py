@@ -38,7 +38,7 @@ def half_img(path, bg, top):
     return cover(im.convert('RGBA'), W, HALF)
 
 
-DARK = (26, 26, 26)
+DARK = (26, 26, 26); RED_T = (206, 34, 34)
 
 
 def setup():
@@ -90,10 +90,10 @@ def frame(t):
     R, O = C['rolex_price'], C['our_price']
     if t > T_TP[0]:
         v = count(t, *T_TP, 0, R); land = e((t - T_TP[1]) / .18) if t > T_TP[1] else 0
-        left(cv, num('t', v, DARK, 104, False), G['tp'].width, 868, alpha=e((t - T_TP[0]) / .15), scale=1 + .06 * math.sin(math.pi * land))
+        left(cv, num('t', v, RED_T, 104, False), G['tp'].width, 868, alpha=e((t - T_TP[0]) / .15), scale=1 + .06 * math.sin(math.pi * land))
     if t > T_CUT:   # red line through the boutique price
         k = e((t - T_CUT) / .22); x0 = W / 2 - G['tp'].width / 2 - 10; x1 = W / 2 + G['tp'].width / 2 + 10
-        ImageDraw.Draw(cv).line([x0, 872, x0 + (x1 - x0) * k, 872], fill=REDP, width=9)
+        ImageDraw.Draw(cv).line([x0, 872, x0 + (x1 - x0) * k, 872], fill=DARK, width=9)
     if t > T_BL: paste(cv, G['bl'], W / 2, 1032, alpha=e((t - T_BL) / .3))
     if t > T_BP[0]:   # starts at the boutique price and counts DOWN to ours
         v = count(t, *T_BP, R, O); land = e((t - T_BP[1]) / .18) if t > T_BP[1] else 0
@@ -121,6 +121,27 @@ def tick(hi):     # mechanical clock tick: sharp click + small metal body ring
     click = band(rng.standard_normal(n), 2500 if hi else 1800, 9000) * np.exp(-t / .0025)
     body = sum(a * np.sin(2 * np.pi * f * t) for f, a in (((3150, 1), (4720, .5)) if hi else ((2650, 1), (3980, .5)))) * np.exp(-t / .012)
     return nz(click + .35 * body)
+
+
+def billcount(d):   # banknote counter: motor whirr + fast paper flicks (~28/s), spin-up and spin-down
+    t = tt(d); n = len(t); x = np.zeros(n)
+    env = np.minimum(1, t / .12) * np.minimum(1, (d - t) / .15)
+    hum = sum(a * np.sin(2 * np.pi * f * t + r) for f, a, r in ((118, 1, 0), (236, .5, 1), (354, .25, 2), (590, .12, 3)))
+    x += .18 * hum * (1 + .2 * rng.standard_normal(n).cumsum() / np.sqrt(np.arange(1, n + 1)))
+    x += .25 * band(rng.standard_normal(n), 200, 1200)
+    fl = band(rng.standard_normal(int(SR * .03)), 900, 7000); fe = np.exp(-tt(.03) / .004)
+    tp = .02
+    while tp < d - .03:
+        i = int(SR * tp); m = min(len(fl), n - i); x[i:i + m] += (1.0 + .3 * rng.random()) * (fl * fe)[:m]
+        tp += 1 / 28 * (1 + .12 * (rng.random() - .5))
+    return nz(x * env)
+
+
+def drawer():   # cash-drawer / stack landing: dull wooden-metal clunk + short paper slap
+    t = tt(.35); n = len(t)
+    clunk = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((160, 1), (410, .5), (930, .25))) * np.exp(-t / .05)
+    slap = band(rng.standard_normal(n), 500, 6000) * np.exp(-t / .012)
+    return nz(clunk + .8 * slap)
 
 
 def hit(big=False):   # cinematic impact: sub drop + punch + low noise body
@@ -159,10 +180,9 @@ def audio(path):
     def add(buf, s, t, v):
         i = int(SR * t); m = min(len(s), n - i)
         if m > 0: buf[i:i + m] += v * s[:m]
-    for (a, b), hi in ((T_TP, True), (T_BP, False), (T_SAVE, True)):   # mechanical counter clicks, fast in the middle, slowing at the end
-        t = a; k = 0
-        while t < b - .03:
-            p = (t - a) / (b - a); add(dry, tick(k % 2 == 0 if hi else k % 2 == 1), t, .28); k += 1; t += .035 + .11 * p ** 2
+    for (a, b) in (T_TP, T_BP, T_SAVE):   # cash-counting machine runs while each number counts
+        add(dry, billcount(b - a + .05), a - .05, .55)
+    for tl in (T_TP[1], T_BP[1]): add(dry, drawer(), tl + .02, .5)
     dr = drone(TOTAL); env = np.minimum(1, tt(TOTAL) / 1.5) * np.clip((T_SAVE[1] - tt(TOTAL)) / .2, 0, 1)
     dry += .10 * dr * env
     add(fx, hit(), T_TP[1], .75); add(fx, hit(), T_BP[1], .85)
