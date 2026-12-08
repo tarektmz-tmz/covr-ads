@@ -170,3 +170,8 @@ Gotchas:
 - Batch 4 listed as Price on request (no prices given yet): Daytona 126598RBOW 9247583469639, Nautilus 7118/1200A-011 9247583961159, 7010/1R-013 9247584190535, 7010R-013 9247584321607, Complications 4947R-001 9247584583751, Calatrava 4997/200G-001 9247584813127, AP 67630BA 9247585009735, AP 67630BC 9247585140807. Images in shop/new/ (rembg isnet-general-use cut-outs). Day-Date 128238-0105 / -0128 were missing from the Excel.
 - Datejust 36 126231 White (9194517725255) and Slate (9194517692487) Jubilee set to AED 74,000. Older duplicate White 126231 listing 7307788976199 still at AED 73,000.
 - Blocked hosts (patek-res, AP, imgix) can be fetched via Shopify fileCreate, then downloaded from cdn.shopify.com; delete the temp files after.
+
+## Update 8 Dec 2026 (move to a new chat)
+- Tarek starts a NEW chat for daily work and the new business (personal brand + AI business course/digital product). The OLD chat session_01VAmQ1VeZJes244cGQDfrLo stays open: ALL scheduled tasks fire into it (stories, cards, reels to 18 Dec, weekly review, voice reminder 10 Dec, month-end refresh). Never duplicate them from the new chat.
+- Full handoff: handoff/NEW_CHAT_8DEC2026.md on branch claude/amazing-archimedes-nqhbup.
+- Explainer reels rule (8 Dec): HIGH-END only. Animate the real store photo of the watch (date, month window, bezel, crown move inside the watch); follow the reference's explanation beat by beat in our own wording, style and prices. No simple/fake drawings.
