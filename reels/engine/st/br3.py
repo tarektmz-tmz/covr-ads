@@ -129,11 +129,11 @@ def billcount(d):   # banknote counter: motor whirr + fast paper flicks (~28/s),
     hum = sum(a * np.sin(2 * np.pi * f * t + r) for f, a, r in ((118, 1, 0), (236, .5, 1), (354, .25, 2), (590, .12, 3)))
     x += .18 * hum * (1 + .2 * rng.standard_normal(n).cumsum() / np.sqrt(np.arange(1, n + 1)))
     x += .25 * band(rng.standard_normal(n), 200, 1200)
-    fl = band(rng.standard_normal(int(SR * .03)), 900, 7000); fe = np.exp(-tt(.03) / .004)
+    fl = band(rng.standard_normal(int(SR * .03)), 1400, 9000) + .6 * band(rng.standard_normal(int(SR * .03)), 250, 900); fe = np.exp(-tt(.03) / .005)
     tp = .02
     while tp < d - .03:
         i = int(SR * tp); m = min(len(fl), n - i); x[i:i + m] += (1.0 + .3 * rng.random()) * (fl * fe)[:m]
-        tp += 1 / 28 * (1 + .12 * (rng.random() - .5))
+        tp += 1 / 34 * (1 + .1 * (rng.random() - .5))
     return nz(x * env)
 
 
@@ -175,20 +175,78 @@ def ir(sec, seed):
     x[:int(SR * .012)] = 0; return x / np.sqrt((x ** 2).sum())
 
 
+STYLE = os.environ.get('STYLE', 'money')
+
+
+def coin(f=None, bright=1.0):   # one coin hitting coins/metal: inharmonic partials + click
+    f = f or rng.uniform(2600, 4800); t = tt(.35); n = len(t); x = np.zeros(n)
+    for r, a, dec in ((1, 1, .05), (2.76, .6, .03), (5.40, .35, .02), (8.93, .2 * bright, .012)):
+        x += a * np.sin(2 * np.pi * f * r * t + rng.random() * 6) * np.exp(-t / (dec * rng.uniform(.7, 1.4)))
+    x += .5 * band(rng.standard_normal(n), 3000, 12000) * np.exp(-t / .002)
+    return nz(x)
+
+
+def coins(d, rate0, rate1, bright=1.0):   # a pour of coins, density from rate0 to rate1 per second
+    t0 = 0; n = int(SR * (d + .4)); x = np.zeros(n)
+    while t0 < d:
+        p = t0 / d; c = coin(bright=bright) * rng.uniform(.35, 1) * (1 - .6 * p); i = int(SR * t0); m = min(len(c), n - i); x[i:i + m] += c[:m]
+        t0 += rng.exponential(1 / (rate0 + (rate1 - rate0) * p))
+    return nz(x)
+
+
+def riffle(d=.55):   # thumb riffling through a stack of notes
+    t = tt(d); n = len(t); x = np.zeros(n); fl = band(rng.standard_normal(int(SR * .025)), 1200, 8000) * np.exp(-tt(.025) / .005)
+    tp = 0
+    while tp < d - .03:
+        i = int(SR * tp); x[i:i + len(fl)] += rng.uniform(.6, 1) * fl; tp += rng.uniform(.012, .022)
+    return nz(x * np.sin(np.pi * t / d) ** .5)
+
+
+def bell(f, d=.16):   # casino credit-meter bell blip
+    t = tt(d); x = sum(a * np.sin(2 * np.pi * f * r * t) for r, a in ((1, 1), (2.01, .45), (3.02, .2), (4.17, .1)))
+    return nz(x * np.exp(-t / .05) * np.minimum(1, t / .001))
+
+
+def rack(d):   # credits racking up: fast rising bell arpeggio
+    n = int(SR * (d + .2)); x = np.zeros(n); notes = (1047, 1319, 1568, 2093, 1568, 1319); t0 = 0; k = 0
+    while t0 < d:
+        p = t0 / d; b = bell(notes[k % 6] * (1 + .25 * p)); i = int(SR * t0); m = min(len(b), n - i); x[i:i + m] += b[:m]
+        k += 1; t0 += .05 + .05 * p ** 2
+    return nz(x)
+
+
+def reelstop():   # slot reel stopping: mechanical thunk + latch click
+    t = tt(.3); n = len(t)
+    return nz(np.sin(2 * np.pi * (140 - 60 * t) * t) * np.exp(-t / .06) + .7 * band(rng.standard_normal(n), 1500, 9000) * np.exp(-t / .004))
+
+
+def alarm(d=1.3):   # jackpot bell: electric bell trill
+    t = tt(d); n = len(t); x = np.zeros(n); b = bell(2350, .09) + .6 * bell(3140, .09); tp = 0
+    while tp < d - .1:
+        i = int(SR * tp); x[i:i + len(b)] += b; tp += 1 / 22
+    return nz(x * np.minimum(1, (d - t) / .3))
+
+
 def audio(path):
     n = int(SR * TOTAL); dry = np.zeros(n); fx = np.zeros(n)
     def add(buf, s, t, v):
         i = int(SR * t); m = min(len(s), n - i)
         if m > 0: buf[i:i + m] += v * s[:m]
-    for (a, b) in (T_TP, T_BP, T_SAVE):   # cash-counting machine runs while each number counts
-        add(dry, billcount(b - a + .05), a - .05, .55)
-    for tl in (T_TP[1], T_BP[1]): add(dry, drawer(), tl + .02, .5)
+    if STYLE == 'casino':
+        for (a, b) in (T_TP, T_BP, T_SAVE): add(dry, rack(b - a), a, .4)
+        for tl in (T_TP[1], T_BP[1]): add(dry, reelstop(), tl, .6)
+        add(dry, alarm(), T_SAVE[1] + .05, .32)
+    else:
+        for (a, b) in (T_TP, T_BP, T_SAVE): add(dry, billcount(b - a + .05), a - .05, .6)
+        for tl in (T_TP[1], T_BP[1], T_SAVE[1]): add(dry, drawer(), tl + .02, .35)
+    # money at the very end: a riffle of notes, then coins pouring
+    add(dry, riffle(), T_END - .1, .45)
+    add(dry, coins(1.3, 45, 8, 1.0 if STYLE == 'casino' else .6), T_END + .45, .42)
     dr = drone(TOTAL); env = np.minimum(1, tt(TOTAL) / 1.5) * np.clip((T_SAVE[1] - tt(TOTAL)) / .2, 0, 1)
     dry += .10 * dr * env
     add(fx, hit(), T_TP[1], .75); add(fx, hit(), T_BP[1], .85)
     add(fx, swipe(), T_CUT - .05, .45)
     add(fx, suck(), T_SAVE[1] - .7, .3); add(fx, hit(True), T_SAVE[1], 1.0)
-    add(fx, air(), T_END - .2, .25)
     L = dry + fx + .32 * fftconvolve(fx + .3 * dry, ir(2.2, 1))[:n]
     R = dry + fx + .32 * fftconvolve(fx + .3 * dry, ir(2.2, 2))[:n]
     st = np.stack([L, R], 1); st = np.tanh(1.3 * st / np.abs(st).max()); st *= .93 / np.abs(st).max()
@@ -201,7 +259,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 3:
         for s in sys.argv[3].split(','): frame(float(s)).save(S + f'br3_{s}.jpg', quality=88)
         sys.exit()
-    wav = S + '_br3.wav'; audio(wav)
+    wav = S + f'_br3_{STYLE}.wav'; audio(wav)
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
                            '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT], stdin=subprocess.PIPE)
     for i in range(int(TOTAL * FPS)): ff.stdin.write(frame(i / FPS).tobytes())
