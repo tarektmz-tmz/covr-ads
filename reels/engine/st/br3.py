@@ -1,0 +1,164 @@
+"""v3 (simple, 10 s): 'Below retail' split-screen reel (no voice): top = Rolex website photo + price counter, bottom = our photo + our
+price counter that stops below retail, then BELOW RETAIL stamp + saving. Sound effects only (synthesised).
+Usage: python3 br.py config.json out.mp4 [stills t1,t2]
+config: {model, ref, rolex_img, rolex_price, our_img, our_price, our_bg, demo}"""
+import sys, os, json, math, subprocess, wave
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from story import cl, e, lerp, W, H, FPS, SCR, MINT, WHITE, RED, GOLD, osw, text_img, paste, load_watch, stamp, placed, glow
+from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageFont
+
+C = json.load(open(sys.argv[1])); OUT = sys.argv[2]; S = os.path.dirname(os.path.abspath(OUT)) + '/'
+INTER_B = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'; INTER_S = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
+HALF = H // 2; TOTAL = 10.0
+REDP = (236, 72, 62); GRN = (58, 214, 118)
+T_TL, T_TP = .8, 1.2; T_BL, T_BP = 3.2, 3.6; T_CUT = 5.6; T_SAVE = 6.2; T_END = 7.8
+
+
+def fi(p, s): return ImageFont.truetype(p, s)
+
+
+def cover(img, w, h):
+    k = max(w / img.width, h / img.height); im = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    x, y = (im.width - w) // 2, (im.height - h) // 2; return im.crop((x, y, x + w, y + h))
+
+
+def half_img(path, bg, top):
+    """a full photo (jpg) fills the half; a cut-out watch (png with alpha) is placed on bg."""
+    im = Image.open(path)
+    if im.mode == 'RGBA' and im.getchannel('A').getextrema()[0] < 250:
+        if bg == 'studio':
+            a = np.linspace(0, 1, HALF)[:, None, None]; c = np.array((246, 244, 240)) * (1 - a) + np.array((214, 210, 202)) * a
+            base = Image.fromarray(np.repeat(c, W, 1).astype(np.uint8)).convert('RGBA')
+        else:
+            b = Image.open(bg).convert('RGB'); b = cover(b, W, HALF).filter(ImageFilter.GaussianBlur(5))
+            base = ImageEnhance.Brightness(b).enhance(.55).convert('RGBA')
+            g = glow(700, 700, 80); paste(base, g, W / 2, 505, alpha=.8)
+        wt = load_watch(path, int(HALF * (.38 if top else .31))); paste(base, wt, W / 2, 540 if top else 415); return base
+    return cover(im.convert('RGBA'), W, HALF)
+
+
+DARK = (26, 26, 26)
+
+
+def setup():
+    g = {}
+    g['top'] = half_img(C['rolex_img'], 'studio', True)
+    g['bot'] = half_img(C['our_img'], C.get('our_bg'), False)
+    from story import D
+    lg = Image.open(D + 'awc_white.png').convert('RGBA'); lg = lg.crop(lg.getbbox()); g['logo'] = lg.resize((120, round(lg.height * 120 / lg.width)), Image.LANCZOS)
+    cur = C.get('cur', 'AED '); save = C['rolex_price'] - C['our_price']
+    g['model'] = text_img([(C['model'], DARK)], osw(64, b'Bold'), shadow=False)
+    g['msub'] = text_img([(C['title_sub'], (95, 95, 95))], osw(36, b'Medium'), shadow=False)
+    g['tl'] = text_img([(C['top_label'], (70, 70, 70))], osw(44, b'SemiBold'), shadow=False)
+    g['tp'] = text_img([(f"{cur}{C['rolex_price']:,}", DARK)], osw(104, b'Bold'), shadow=False)
+    g['bl'] = text_img([(C['bot_label'], WHITE)], osw(44, b'SemiBold'))
+    g['bp'] = text_img([(f"{cur}{C['our_price']:,}", GRN)], osw(110, b'Bold'))
+    g['save'] = text_img([('YOU SAVE ', WHITE), (f'{cur}{save:,}', GRN)], osw(76, b'Bold'))
+    g['cta'] = text_img([(C['cta'], (235, 235, 235))], osw(38, b'Medium'))
+    return g
+
+
+def slam(cv, img, x, y, t0, t):
+    if t < t0: return
+    q = e((t - t0) / .22); paste(cv, img, x, y, alpha=q, scale=1.18 - .18 * q)
+
+
+G = None
+def frame(t):
+    cv = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+    z = 1 + .025 * t / TOTAL; top = G['top'].resize((round(W * z), round(HALF * z))); cv.alpha_composite(top.crop(((top.width - W) // 2, 0, (top.width - W) // 2 + W, HALF)))
+    bot = G['bot'].resize((round(W * z), round(HALF * z))); cv.alpha_composite(bot.crop(((bot.width - W) // 2, bot.height - HALF, (bot.width - W) // 2 + W, bot.height)), (0, HALF))
+    ImageDraw.Draw(cv).rectangle([0, HALF - 3, W, HALF + 3], fill=(18, 18, 18))
+    paste(cv, G['model'], W / 2, 262, alpha=e((t - .05) / .35)); paste(cv, G['msub'], W / 2, 322, alpha=e((t - .25) / .35))
+    if t > T_TL: paste(cv, G['tl'], W / 2, 790, alpha=e((t - T_TL) / .3))
+    slam(cv, G['tp'], W / 2, 868, T_TP, t)
+    if t > T_CUT:   # red line through the boutique price
+        k = e((t - T_CUT) / .22); x0 = W / 2 - G['tp'].width / 2 - 10; x1 = W / 2 + G['tp'].width / 2 + 10
+        ImageDraw.Draw(cv).line([x0, 872, x0 + (x1 - x0) * k, 872], fill=REDP, width=9)
+    if t > T_BL: paste(cv, G['bl'], W / 2, 1032, alpha=e((t - T_BL) / .3))
+    slam(cv, G['bp'], W / 2, 1112, T_BP, t)
+    slam(cv, G['save'], W / 2, 1592, T_SAVE, t)
+    if t > T_END:
+        k = e((t - T_END) / .4); paste(cv, G['cta'], W / 2, 1668, alpha=k); paste(cv, G['logo'], 930, 1375, alpha=k)
+    return cv.convert('RGB')
+
+
+# ---------------- sound (our own, synthesised; realistic: clock ticks, cinematic hits, reverb, no melodies)
+from scipy.signal import fftconvolve
+SR = 44100; rng = np.random.default_rng(7)
+def band(x, lo, hi):
+    f = np.fft.rfft(x); fr = np.fft.rfftfreq(len(x), 1 / SR); f[(fr < lo) | (fr > hi)] = 0; return np.fft.irfft(f, len(x))
+def nz(x): return x / (np.abs(x).max() + 1e-9)
+def tt(d): return np.arange(int(SR * d)) / SR
+
+
+def tick(hi):   # mechanical clock tick: sharp click + small metal body ring
+    t = tt(.09); n = len(t)
+    click = band(rng.standard_normal(n), 2500 if hi else 1800, 9000) * np.exp(-t / .0025)
+    body = sum(a * np.sin(2 * np.pi * f * t) for f, a in (((3150, 1), (4720, .5)) if hi else ((2650, 1), (3980, .5)))) * np.exp(-t / .012)
+    return nz(click + .35 * body)
+
+
+def hit(big=False):   # cinematic impact: sub drop + punch + low noise body
+    d = 2.4 if big else 1.4; t = tt(d); n = len(t)
+    f = 48 + 70 * np.exp(-t / .05); sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / (.7 if big else .38))
+    punch = band(rng.standard_normal(n), 40, 2200) * np.exp(-t / .03)
+    body = band(rng.standard_normal(n), 30, 400) * np.exp(-t / (.35 if big else .18))
+    x = np.tanh(1.8 * (sub + .45 * punch + .5 * body)); return nz(x * np.minimum(1, t / .002))
+
+
+def swipe(d=.32):   # fast blade-like swish for the line through the price
+    t = tt(d); n = len(t); env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 3
+    return nz(band(rng.standard_normal(n), 1500, 11000) * env + .3 * band(rng.standard_normal(n), 300, 1500) * env)
+
+
+def suck(d=.7):   # reverse-reverb swell into the big hit
+    t = tt(d); n = len(t); return nz(band(rng.standard_normal(n), 200, 6000) * (t / d) ** 3)
+
+
+def air(d=.9):   # soft wind whoosh
+    t = tt(d); n = len(t); return nz(band(rng.standard_normal(n), 250, 3500) * np.sin(np.pi * t / d) ** 2)
+
+
+def drone(d):   # low tension bed
+    t = tt(d); x = .6 * np.sin(2 * np.pi * 55 * t) + .35 * np.sin(2 * np.pi * 82.4 * t + .5) + .2 * np.sin(2 * np.pi * 110.3 * t)
+    x *= 1 + .15 * np.sin(2 * np.pi * .7 * t); return x / 1.2
+
+
+def ir(sec, seed):
+    r = np.random.default_rng(seed); t = tt(sec); x = band(r.standard_normal(len(t)), 150, 6000) * np.exp(-t / (sec / 5.5))
+    x[:int(SR * .012)] = 0; return x / np.sqrt((x ** 2).sum())
+
+
+def audio(path):
+    n = int(SR * TOTAL); dry = np.zeros(n); fx = np.zeros(n)
+    def add(buf, s, t, v):
+        i = int(SR * t); m = min(len(s), n - i)
+        if m > 0: buf[i:i + m] += v * s[:m]
+    k = 0; t = .0                      # clock ticks until the big hit, then silence
+    while t < T_SAVE - .7:
+        add(dry, tick(k % 2 == 0), t, .32); k += 1; t += .5
+    dr = drone(TOTAL); env = np.minimum(1, tt(TOTAL) / 1.5) * np.clip((T_SAVE - tt(TOTAL)) / .2, 0, 1)
+    dry += .10 * dr * env
+    add(fx, hit(), T_TP, .75); add(fx, hit(), T_BP, .85)
+    add(fx, swipe(), T_CUT - .05, .45)
+    add(fx, suck(), T_SAVE - .7, .35); add(fx, hit(True), T_SAVE, 1.0)
+    add(fx, air(), T_END - .2, .25)
+    L = dry + fx + .32 * fftconvolve(fx + .3 * dry, ir(2.2, 1))[:n]
+    R = dry + fx + .32 * fftconvolve(fx + .3 * dry, ir(2.2, 2))[:n]
+    st = np.stack([L, R], 1); st = np.tanh(1.3 * st / np.abs(st).max()); st *= .93 / np.abs(st).max()
+    fade = np.minimum(1, (TOTAL - tt(TOTAL)) / .4)[:, None]; st *= fade
+    w = wave.open(path, 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()
+
+
+if __name__ == '__main__':
+    G = setup()
+    if len(sys.argv) > 3:
+        for s in sys.argv[3].split(','): frame(float(s)).save(S + f'br3_{s}.jpg', quality=88)
+        sys.exit()
+    wav = S + '_br3.wav'; audio(wav)
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
+                           '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT], stdin=subprocess.PIPE)
+    for i in range(int(TOTAL * FPS)): ff.stdin.write(frame(i / FPS).tobytes())
+    ff.stdin.close(); ff.wait(); print('done', OUT)
