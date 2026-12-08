@@ -12,7 +12,7 @@ C = json.load(open(sys.argv[1])); OUT = sys.argv[2]; S = os.path.dirname(os.path
 INTER_B = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'; INTER_S = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 HALF = H // 2; TOTAL = 10.0
 REDP = (236, 72, 62); GRN = (58, 214, 118)
-T_TL, T_TP = .8, 1.2; T_BL, T_BP = 3.2, 3.6; T_CUT = 5.6; T_SAVE = 6.2; T_END = 7.8
+T_TL, T_TP = .6, (.9, 2.6); T_BL, T_BP = 3.0, (3.3, 5.0); T_CUT = 5.35; T_SAVE = (5.85, 6.9); T_END = 7.9
 
 
 def fi(p, s): return ImageFont.truetype(p, s)
@@ -54,9 +54,24 @@ def setup():
     g['tp'] = text_img([(f"{cur}{C['rolex_price']:,}", DARK)], osw(104, b'Bold'), shadow=False)
     g['bl'] = text_img([(C['bot_label'], WHITE)], osw(44, b'SemiBold'))
     g['bp'] = text_img([(f"{cur}{C['our_price']:,}", GRN)], osw(110, b'Bold'))
-    g['save'] = text_img([('YOU SAVE ', WHITE), (f'{cur}{save:,}', GRN)], osw(76, b'Bold'))
+    g['save_pre'] = text_img([('YOU SAVE ', WHITE)], osw(76, b'Bold')); g['save_full'] = text_img([(f'{cur}{save:,}', GRN)], osw(76, b'Bold')).width
     g['cta'] = text_img([(C['cta'], (235, 235, 235))], osw(38, b'Medium'))
+    g['cache'] = {}
     return g
+
+
+def num(key, v, col, size, sh):
+    k = (key, v)
+    if k not in G['cache']: G['cache'][k] = text_img([(f"{C.get('cur', 'AED ')}{v:,}", col)], osw(size, b'Bold'), shadow=sh)
+    return G['cache'][k]
+
+
+def count(t, a, b, v0, v1):
+    p = e((t - a) / (b - a)); v = int(v0 + (v1 - v0) * p); return v1 if p >= 1 else round(v, -2)
+
+
+def left(cv, img, full_w, y, alpha=1.0, scale=1.0):   # left-anchored so the number doesn't wobble while it counts
+    paste(cv, img, W / 2 - full_w / 2 + img.width / 2, y, alpha=alpha, scale=scale)
 
 
 def slam(cv, img, x, y, t0, t):
@@ -72,13 +87,21 @@ def frame(t):
     ImageDraw.Draw(cv).rectangle([0, HALF - 3, W, HALF + 3], fill=(18, 18, 18))
     paste(cv, G['model'], W / 2, 262, alpha=e((t - .05) / .35)); paste(cv, G['msub'], W / 2, 322, alpha=e((t - .25) / .35))
     if t > T_TL: paste(cv, G['tl'], W / 2, 790, alpha=e((t - T_TL) / .3))
-    slam(cv, G['tp'], W / 2, 868, T_TP, t)
+    R, O = C['rolex_price'], C['our_price']
+    if t > T_TP[0]:
+        v = count(t, *T_TP, 0, R); land = e((t - T_TP[1]) / .18) if t > T_TP[1] else 0
+        left(cv, num('t', v, DARK, 104, False), G['tp'].width, 868, alpha=e((t - T_TP[0]) / .15), scale=1 + .06 * math.sin(math.pi * land))
     if t > T_CUT:   # red line through the boutique price
         k = e((t - T_CUT) / .22); x0 = W / 2 - G['tp'].width / 2 - 10; x1 = W / 2 + G['tp'].width / 2 + 10
         ImageDraw.Draw(cv).line([x0, 872, x0 + (x1 - x0) * k, 872], fill=REDP, width=9)
     if t > T_BL: paste(cv, G['bl'], W / 2, 1032, alpha=e((t - T_BL) / .3))
-    slam(cv, G['bp'], W / 2, 1112, T_BP, t)
-    slam(cv, G['save'], W / 2, 1592, T_SAVE, t)
+    if t > T_BP[0]:   # starts at the boutique price and counts DOWN to ours
+        v = count(t, *T_BP, R, O); land = e((t - T_BP[1]) / .18) if t > T_BP[1] else 0
+        left(cv, num('b', v, GRN, 110, True), G['bp'].width, 1112, alpha=e((t - T_BP[0]) / .15), scale=1 + .07 * math.sin(math.pi * land))
+    if t > T_SAVE[0]:
+        v = count(t, *T_SAVE, 0, R - O); a = e((t - T_SAVE[0]) / .2)
+        pre = G['save_pre']; n = num('s', v, GRN, 76, True); fw = pre.width + G['save_full']
+        x0 = W / 2 - fw / 2; paste(cv, pre, x0 + pre.width / 2, 1592, alpha=a); paste(cv, n, x0 + pre.width + n.width / 2, 1592, alpha=a)
     if t > T_END:
         k = e((t - T_END) / .4); paste(cv, G['cta'], W / 2, 1668, alpha=k); paste(cv, G['logo'], 930, 1375, alpha=k)
     return cv.convert('RGB')
@@ -93,7 +116,7 @@ def nz(x): return x / (np.abs(x).max() + 1e-9)
 def tt(d): return np.arange(int(SR * d)) / SR
 
 
-def tick(hi):   # mechanical clock tick: sharp click + small metal body ring
+def tick(hi):     # mechanical clock tick: sharp click + small metal body ring
     t = tt(.09); n = len(t)
     click = band(rng.standard_normal(n), 2500 if hi else 1800, 9000) * np.exp(-t / .0025)
     body = sum(a * np.sin(2 * np.pi * f * t) for f, a in (((3150, 1), (4720, .5)) if hi else ((2650, 1), (3980, .5)))) * np.exp(-t / .012)
@@ -136,14 +159,15 @@ def audio(path):
     def add(buf, s, t, v):
         i = int(SR * t); m = min(len(s), n - i)
         if m > 0: buf[i:i + m] += v * s[:m]
-    k = 0; t = .0                      # clock ticks until the big hit, then silence
-    while t < T_SAVE - .7:
-        add(dry, tick(k % 2 == 0), t, .32); k += 1; t += .5
-    dr = drone(TOTAL); env = np.minimum(1, tt(TOTAL) / 1.5) * np.clip((T_SAVE - tt(TOTAL)) / .2, 0, 1)
+    for (a, b), hi in ((T_TP, True), (T_BP, False), (T_SAVE, True)):   # mechanical counter clicks, fast in the middle, slowing at the end
+        t = a; k = 0
+        while t < b - .03:
+            p = (t - a) / (b - a); add(dry, tick(k % 2 == 0 if hi else k % 2 == 1), t, .28); k += 1; t += .035 + .11 * p ** 2
+    dr = drone(TOTAL); env = np.minimum(1, tt(TOTAL) / 1.5) * np.clip((T_SAVE[1] - tt(TOTAL)) / .2, 0, 1)
     dry += .10 * dr * env
-    add(fx, hit(), T_TP, .75); add(fx, hit(), T_BP, .85)
+    add(fx, hit(), T_TP[1], .75); add(fx, hit(), T_BP[1], .85)
     add(fx, swipe(), T_CUT - .05, .45)
-    add(fx, suck(), T_SAVE - .7, .35); add(fx, hit(True), T_SAVE, 1.0)
+    add(fx, suck(), T_SAVE[1] - .7, .3); add(fx, hit(True), T_SAVE[1], 1.0)
     add(fx, air(), T_END - .2, .25)
     L = dry + fx + .32 * fftconvolve(fx + .3 * dry, ir(2.2, 1))[:n]
     R = dry + fx + .32 * fftconvolve(fx + .3 * dry, ir(2.2, 2))[:n]
