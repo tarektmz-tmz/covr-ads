@@ -175,3 +175,6 @@ Gotchas:
 - Tarek starts a NEW chat for daily work and the new business (personal brand + AI business course/digital product). The OLD chat session_01VAmQ1VeZJes244cGQDfrLo stays open: ALL scheduled tasks fire into it (stories, cards, reels to 18 Dec, weekly review, voice reminder 10 Dec, month-end refresh). Never duplicate them from the new chat.
 - Full handoff: handoff/NEW_CHAT_8DEC2026.md on branch claude/amazing-archimedes-nqhbup.
 - Explainer reels rule (8 Dec): HIGH-END only. Animate the real store photo of the watch (date, month window, bezel, crown move inside the watch); follow the reference's explanation beat by beat in our own wording, style and prices. No simple/fake drawings.
+
+## Update 8 Dec 2026 (Dubai location)
+- Owner wants the Dubai location on EVERY post, reel and story (to stop reach drifting to India). Windsor's Instagram actions have no location field, so: put "📍 Dubai, UAE" in every caption (card captions in reels/cards/*.txt already have it), and remind him to add the "Dubai, United Arab Emirates" location tag by editing the post in the app after it goes out. Stories can't get a location via API.
