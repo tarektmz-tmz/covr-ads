@@ -178,3 +178,4 @@ Gotchas:
 
 ## Update 8 Dec 2026 (Dubai location)
 - Owner wants the Dubai location on EVERY post, reel and story (to stop reach drifting to India). Windsor's Instagram actions have no location field, so: put "📍 Dubai, UAE" in every caption (card captions in reels/cards/*.txt already have it), and remind him to add the "Dubai, United Arab Emirates" location tag by editing the post in the app after it goes out. Stories can't get a location via API.
+- Scheduled reel tasks with the caption written inside the task prompt: when posting, replace the line "Available now in Dubai." (or "Available now in Dubai, no waiting list.") with "📍 Dubai, UAE · Available now." (owner rule 8 Dec; this one change overrides "caption unchanged"). Caption files in reels/publish/ and reels/cards/ are already updated.
