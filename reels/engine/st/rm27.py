@@ -10,7 +10,7 @@ R = '/tmp/claude-0/-home-user-covr-ads/93189403-61cd-525a-9f96-95f43a011838/scra
 REF = '/home/user/covr-ads/reels/refs/rm27-04/'
 LOGO = '/tmp/claude-0/-home-user-covr-ads/93189403-61cd-525a-9f96-95f43a011838/scratchpad/ref2/awc_white.png'
 IB = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'; IS = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'; MONO = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf'
-INK = (38, 38, 40); GRN = (22, 112, 68); PAPER = (238, 236, 230)
+INK = (38, 38, 40); GRN = (150, 117, 56); GOLD = (168, 137, 74); PAPER = (243, 239, 232)   # brand gold (cards #A8894A), deeper for text
 OUT = sys.argv[1]
 
 SENT = [  # (kicker, sentence with [green] words) -- reference beats, our wording; facts checked (RM / SJX / Senatus)
@@ -94,10 +94,10 @@ CAPS = [cap_img(c) for c in CH]
 
 
 def kicker_img(s):
-    f = fnt(IS, 30); txt = '  '.join(s); d0 = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
-    s2 = ' '.join(list(s.replace(' ', ' ')))
-    w = int(d0.textlength(s2, font=f)) + 10; im = Image.new('RGBA', (w, 44), (0, 0, 0, 0))
-    ImageDraw.Draw(im).text((0, 0), s2, font=f, fill=GRN); return im
+    d0 = ImageDraw.Draw(Image.new('RGBA', (8, 8))); s2 = ' '.join(list(s)); sz = 30
+    while d0.textlength(s2, font=fnt(IS, sz)) > 650: sz -= 1
+    f = fnt(IS, sz); w = int(d0.textlength(s2, font=f)) + 10; im = Image.new('RGBA', (w, 44), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((0, 0), s2, font=f, fill=GOLD); return im
 
 
 KICK = [kicker_img(k) for k, _ in SENT]
@@ -204,7 +204,7 @@ def loupe(k):   # magnified braided cable + tag
 
 
 def tag(txt, size=30):
-    f = fnt(MONO, size); d0 = ImageDraw.Draw(Image.new('RGBA', (8, 8))); lines = txt.split('\n')
+    f = fnt(IS, size); d0 = ImageDraw.Draw(Image.new('RGBA', (8, 8))); lines = txt.split('\n')
     w = int(max(d0.textlength(l, font=f) for l in lines)) + 40; h = int(len(lines) * size * 1.25) + 26
     im = Image.new('RGBA', (w, h + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.line([w / 2, 0, w / 2, 40], fill=INK, width=3); d.ellipse([w / 2 - 6, 0, w / 2 + 6, 12], fill=INK)
@@ -235,7 +235,7 @@ lg = Image.open(LOGO).convert('RGBA'); lg = lg.crop(lg.getbbox()); lg = lg.resiz
 LOGO_D = Image.new('RGBA', lg.size, INK + (255,)); LOGO_D.putalpha(lg.getchannel('A'))
 RACK = racket(1.0); TAG_PRICE = tag('OVER $1M\nAT LAUNCH'); TAG_MM = tag('0.27 MM'); TAG_AO = tag('AUSTRALIAN OPEN\n2022')
 BALL = ball()
-F21 = fnt(IB, 230); FGS = fnt(IS, 34)
+F21 = fnt('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf', 230); FGS = fnt(IS, 34)
 
 
 def P(cv, im, cx, cy, a=1.0, sc=1.0):
@@ -434,7 +434,7 @@ def frame(t):
         if sp < .55: P(cv, TAG_AO, cx, cy - 420, a=eo(sp / .12))
         else:
             q = eo((sp - .55) / .15); n = Image.new('RGBA', (600, 330), (0, 0, 0, 0)); dn = ImageDraw.Draw(n)
-            dn.text((300, 120), '21', font=F21, fill=GRN, anchor='mm'); dn.text((300, 290), 'GRAND SLAMS', font=fnt(MONO, 34), fill=INK, anchor='mm')
+            dn.text((300, 120), '21', font=F21, fill=GRN, anchor='mm'); dn.text((300, 290), 'G R A N D   S L A M S', font=fnt(IS, 34), fill=INK, anchor='mm')
             P(cv, n, cx, cy - 470, a=q, sc=1.15 - .15 * q)
     if t > SS[-1][0] + .3: P(cv, LOGO_D, W / 2, 1660, a=eo((t - SS[-1][0] - .3) / .5))
     P(cv, LOGO_S, 925, 262)
