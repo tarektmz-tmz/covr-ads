@@ -188,3 +188,6 @@ Gotchas:
 - Windsor free plan = 1 account (Instagram). Don't remove it; Facebook Ads not connected.
 - Strategy (9 Dec): sales focus on UAE-based buyers (filter by location, not nationality); fixed sale rules: viewing/collection in Dubai, no holds without deposit, release only after cleared payment, no third-party pickups.
 - (9 Dec) Auto-reply text replaced with his own version (website link for prices, WhatsApp to confirm order, 25% deposit, same-day Dubai delivery, no third-party release).
+
+## Update 9 Dec 2026 ("post" = story)
+- When Tarek says "post this" about a watch photo/offer, he means a STORY (create_story, 9:16 card from stories/cards/build.py style), never a feed post. Offer story cards: stories/offers/. Windsor can't delete media (no instagram_manage_contents): wrong feed posts must be deleted by him in the app.
