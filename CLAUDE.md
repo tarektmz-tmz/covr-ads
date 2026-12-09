@@ -187,3 +187,4 @@ Gotchas:
 - Old chronoshield.ae portfolio: balance paid, campaigns off, can't be deleted (system user + pixels). "Bali | vacation | life" portfolio scheduled for deletion.
 - Windsor free plan = 1 account (Instagram). Don't remove it; Facebook Ads not connected.
 - Strategy (9 Dec): sales focus on UAE-based buyers (filter by location, not nationality); fixed sale rules: viewing/collection in Dubai, no holds without deposit, release only after cleared payment, no third-party pickups.
+- (9 Dec) Auto-reply text replaced with his own version (website link for prices, WhatsApp to confirm order, 25% deposit, same-day Dubai delivery, no third-party release).
