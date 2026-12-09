@@ -179,3 +179,11 @@ Gotchas:
 ## Update 8 Dec 2026 (Dubai location)
 - Owner wants the Dubai location on EVERY post, reel and story (to stop reach drifting to India). Windsor's Instagram actions have no location field, so: put "📍 Dubai, UAE" in every caption (card captions in reels/cards/*.txt already have it), and remind him to add the "Dubai, United Arab Emirates" location tag by editing the post in the app after it goes out. Stories can't get a location via API.
 - Scheduled reel tasks with the caption written inside the task prompt: when posting, replace the line "Available now in Dubai." (or "Available now in Dubai, no waiting list.") with "📍 Dubai, UAE · Available now." (owner rule 8 Dec; this one change overrides "caption unchanged"). Caption files in reels/publish/ and reels/cards/ are already updated.
+
+## Update 9 Dec 2026 (Meta business setup, no ads for now)
+- Portfolio "Advance Watch Co" (474037183330933, email info@advancewatchco.com) holds: Page "Advance Watch Co" 1451481391389082 (linked to @advance_watchco), Instagram @advance_watchco, ad account "AWC Ads" 1984129571680857 (AED, Pacific time, prepaid ~AED 162, Visa 0210).
+- Instagram auto-reply ON (Business Suite → Inbox → Automations): "Are you based in the UAE? ... viewed and collected in person at our Dubai location. Payment is completed before the watch is released."
+- Draft ad "UAE – Root Beer below retail – DM" (Dubai + Abu Dhabi, 30–60, IG only, AED 100/day) is saved but OFF. Owner said 9 Dec: NO ads for now. Never publish without his explicit go.
+- Old chronoshield.ae portfolio: balance paid, campaigns off, can't be deleted (system user + pixels). "Bali | vacation | life" portfolio scheduled for deletion.
+- Windsor free plan = 1 account (Instagram). Don't remove it; Facebook Ads not connected.
+- Strategy (9 Dec): sales focus on UAE-based buyers (filter by location, not nationality); fixed sale rules: viewing/collection in Dubai, no holds without deposit, release only after cleared payment, no third-party pickups.
