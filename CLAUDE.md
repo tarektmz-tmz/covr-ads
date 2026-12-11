@@ -191,3 +191,7 @@ Gotchas:
 
 ## Update 9 Dec 2026 ("post" = story)
 - When Tarek says "post this" about a watch photo/offer, he means a STORY (create_story, 9:16 card from stories/cards/build.py style), never a feed post. Offer story cards: stories/offers/. Windsor can't delete media (no instagram_manage_contents): wrong feed posts must be deleted by him in the app.
+
+## Update 11 Dec 2026 (NO music)
+- NO music in any video, ever (reels, stories, carousels, avatar videos). Voice only. Do not run reels/tools/mix_music.sh; this replaces "music via mix_music.sh VOL 0.05".
+- The 12 queued reels (12–23 Dec) in reels/publish/ were re-made with voice only (same video, music removed). Long Game (posted 11 Dec) went out with music before the rule.
