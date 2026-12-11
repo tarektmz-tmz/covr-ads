@@ -195,3 +195,4 @@ Gotchas:
 ## Update 11 Dec 2026 (NO music)
 - NO music in any video, ever (reels, stories, carousels, avatar videos). Voice only. Do not run reels/tools/mix_music.sh; this replaces "music via mix_music.sh VOL 0.05".
 - The 12 queued reels (12–23 Dec) in reels/publish/ were re-made with voice only (same video, music removed). Long Game (posted 11 Dec) went out with music before the rule.
+- (11 Dec) Avatar-beside-visuals style (Long Game) is approved: soft faded cut-out of him (no box, arms/hands visible), backgrounds switching. Rule: he changes sides (left/right) 4–5 times MAX per video, not every scene. reels/long_game/build.py enforces it (MAX_SIDE_SWITCHES=4); cut-out: reels/long_game/cutout.py.

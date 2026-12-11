@@ -13,6 +13,7 @@ OSW = SCR + 'ref2/oswald.ttf'
 WHITE = (255, 255, 255); MINT = (120, 230, 190); GOLD = (214, 178, 96); RED = (225, 70, 70); GREY = (170, 170, 170)
 AVATAR = os.environ.get('AVATAR')            # later: path to cut-out avatar video frames (RGBA png dir)
 PLACEHOLDER = AVATAR is None
+AV_N = len(os.listdir(AVATAR)) if AVATAR and os.path.isdir(AVATAR) else 0
 
 words = []
 for ln in open(L + 'words.txt'):
@@ -247,6 +248,22 @@ def draw_bars(fr, data, c, tt):
         lab = np.asarray(text_img([(f'+{v * p:.1f}%', WHITE)], f_osw(62))); blend(fr, lab, x + 120 - lab.shape[1] / 2, base - h - lab.shape[0] - 4)
         nm = np.asarray(text_img([(name, WHITE)], f_osw(46))); blend(fr, nm, x + 120 - nm.shape[1] / 2, base + 8)
 
+# Owner rule (11 Dec): the avatar changes sides 4-5 times max per video, not every scene.
+# Sides switch only at scene starts nearest to even splits of the video; scene 'side' values are ignored.
+MAX_SIDE_SWITCHES = int(os.environ.get('MAX_SIDE_SWITCHES', 4))
+def _assign_sides():
+    starts = [sc['start'] for sc in S]
+    cuts = set()
+    for k in range(1, MAX_SIDE_SWITCHES + 1):
+        target = DUR * k / (MAX_SIDE_SWITCHES + 1)
+        i = min(range(1, len(starts)), key=lambda j: abs(starts[j] - target))
+        cuts.add(i)
+    side = 'left'
+    for i, sc in enumerate(S):
+        if i in cuts: side = 'right' if side == 'left' else 'left'
+        sc['side'] = side
+_assign_sides()
+
 def placeholder(fr, side):
     x0 = 50 if side == 'left' else W - 50 - 520; y0, y1 = 1230, 1720
     ov = fr.copy(); cv2.rectangle(ov, (x0, y0), (x0 + 520, y1), (255, 255, 255), -1); fr[:] = (fr * .9 + ov * .1).astype(np.uint8)
@@ -284,6 +301,12 @@ def frame(tt):
         pass
     fr = np.clip(fr, 0, 255)
     if PLACEHOLDER: placeholder(fr, sc['side'])
+    elif os.path.isdir(AVATAR):
+        k = min(int(round(tt * FPS)), AV_N - 1)
+        if k >= 0:
+            av = np.asarray(Image.open(f'{AVATAR}/{k:05d}.png'))
+            ax = 10 if sc['side'] == 'left' else W - av.shape[1] - 10
+            blend(fr, av, ax, 1790 - av.shape[0])
     # caption word
     cur = [w for w in words if w[1] - .02 <= tt < w[2] + .12]
     if not cur:
@@ -291,7 +314,8 @@ def frame(tt):
         if prev and tt - prev[-1][2] < .25: cur = [prev[-1]]
     if cur and tt < words[-1][2] + .3:
         ci = cap_img(cur[-1][0]); blend(fr, ci, W / 2 - ci.shape[1] / 2, 1195 - ci.shape[0] / 2)
-    blend(fr, logo, W / 2 - logo.shape[1] / 2, 1770)
+    lx = W / 2 - logo.shape[1] / 2 if PLACEHOLDER else (W - 120 - logo.shape[1] / 2 if sc['side'] == 'left' else 120 - logo.shape[1] / 2)
+    blend(fr, logo, lx, 1770)
     return fr.astype(np.uint8)
 
 if __name__ == '__main__':
