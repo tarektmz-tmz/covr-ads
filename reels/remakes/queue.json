@@ -1,14 +1,71 @@
-{"rule": "ZERO HeyGen credits. Same script, voice and view of him (faded cut-out, one corner). New hooks, backgrounds, visuals. 1 built per day. Post only when ALL are built.",
+{
+ "rule": "Remakes are fixed once built: don't change them. ZERO new HeyGen credits (the 3 avatar renders for pepsi/datejust/checks are already made). Same script, voice and view of him (faded cut-out, one corner). New hooks, backgrounds, visuals. 1 built per day (15:11 Dubai). Posting: 1 a day, 21-31 Dec 20:21 Dubai (trig_01Ryw4zXQTci6cX2VHpbzeaZ).",
  "order": [
- {"name": "airport", "views": "115K", "source": "HeyGen render 751427abf38031483e5f8e12f68481f8 (existing)", "status": "built"},
- {"name": "pepsi_bezel", "views": "218K", "source": "reels/publish/gmt_pepsi_reel_9x16.mp4 (voice, no avatar)", "status": "todo"},
- {"name": "top5_first_rolex", "views": "102K", "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/r5_top5_first_rolex/video.mp4 / HeyGen 9b15202e7ba25fea4ba58787a65604d2", "status": "todo"},
- {"name": "datejust_top5", "views": "101K", "source": "reels/publish/datejust_top5_reel_9x16.mp4 (voice, no avatar)", "status": "todo"},
- {"name": "dont_just_make_money", "views": "45K", "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/final_trial1/video.mp4", "status": "todo"},
- {"name": "four_checks", "views": "31K", "source": "reels/publish/rolex_4_checks_reel_9x16.mp4 (voice, no avatar)", "status": "todo"},
- {"name": "always_going_up", "views": "26K", "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/r3_going_up_in_value/video.mp4 / HeyGen 025370239019b89902e76b3fee6c8f1e", "status": "todo"},
- {"name": "ranking_availability", "views": "20K", "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/ranking_availability/video.mp4 / HeyGen 75f8793f64a6bac9e381b2be4eecfa29", "status": "todo"},
- {"name": "never_buy_retail", "views": "17K", "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/r1_never_buy/video.mp4 / HeyGen ea9787a4b5ca854f9e6b45a510295d41", "status": "todo"},
- {"name": "long_game", "views": "14K", "source": "reels/publish/long_game_reel_9x16.mp4 + HeyGen 178b86043a015f6b6ded64239fea6191", "status": "todo"},
- {"name": "ranking_12_tier_list", "views": "14K", "source": "origin/claude/relaxed-curie-4cx06p:reels/publish/ranking_availability_12_4x5.mp4 / HeyGen 1618b1737884de1f50f7b93a79933e5b+a474bf2ef7e59bd1bd89005561221064+eb8d9d2b3eaa1b8f55a5a9f76da0a433", "status": "todo"}
-]}
+  {
+   "name": "airport",
+   "views": "115K",
+   "source": "HeyGen render 751427abf38031483e5f8e12f68481f8 (existing)",
+   "status": "built"
+  },
+  {
+   "name": "pepsi_bezel",
+   "views": "218K",
+   "source": "NEW HeyGen avatar render cec4acecaf79e2af84a831637b672f91 (his beige look lip-synced to the original voice; owner OK 12 Dec, these 3 only)",
+   "status": "todo"
+  },
+  {
+   "name": "top5_first_rolex",
+   "views": "102K",
+   "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/r5_top5_first_rolex/video.mp4 / HeyGen 9b15202e7ba25fea4ba58787a65604d2",
+   "status": "todo"
+  },
+  {
+   "name": "datejust_top5",
+   "views": "101K",
+   "source": "NEW HeyGen avatar render 2db4956bdfcf0732a3757a24c39bde80 (original voice)",
+   "status": "todo"
+  },
+  {
+   "name": "dont_just_make_money",
+   "views": "45K",
+   "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/final_trial1/video.mp4",
+   "status": "todo"
+  },
+  {
+   "name": "four_checks",
+   "views": "31K",
+   "source": "NEW HeyGen avatar render 3052d62d61ab5e4a74b79eb2443748d1 (original voice)",
+   "status": "todo"
+  },
+  {
+   "name": "always_going_up",
+   "views": "26K",
+   "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/r3_going_up_in_value/video.mp4 / HeyGen 025370239019b89902e76b3fee6c8f1e",
+   "status": "todo"
+  },
+  {
+   "name": "ranking_availability",
+   "views": "20K",
+   "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/ranking_availability/video.mp4 / HeyGen 75f8793f64a6bac9e381b2be4eecfa29",
+   "status": "todo"
+  },
+  {
+   "name": "never_buy_retail",
+   "views": "17K",
+   "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/r1_never_buy/video.mp4 / HeyGen ea9787a4b5ca854f9e6b45a510295d41",
+   "status": "todo"
+  },
+  {
+   "name": "long_game",
+   "views": "14K",
+   "source": "reels/publish/long_game_reel_9x16.mp4 + HeyGen 178b86043a015f6b6ded64239fea6191",
+   "status": "todo"
+  },
+  {
+   "name": "ranking_12_tier_list",
+   "views": "14K",
+   "source": "origin/claude/relaxed-curie-4cx06p:reels/publish/ranking_availability_12_4x5.mp4 / HeyGen 1618b1737884de1f50f7b93a79933e5b+a474bf2ef7e59bd1bd89005561221064+eb8d9d2b3eaa1b8f55a5a9f76da0a433",
+   "status": "todo"
+  }
+ ]
+}
