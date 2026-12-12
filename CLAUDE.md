@@ -199,6 +199,6 @@ Gotchas:
 
 ## Update 12 Dec 2026 (remakes, 2 reels a day)
 - Avatar faded style: he stays in ONE corner (best), or moves 2-3 times MAX in the whole video. reels/long_game/build.py default MAX_SIDE_SWITCHES=0.
-- 2 reels a day: 09:00 queue + 20:30 Dubai remake slot. Remakes = top reels redone with a twist (new backgrounds, new cover, new scenes, 1.04x speed, new first caption line) using his original HeyGen renders (free download, NO credits). One remake built per day.
+- Remakes (owner 12 Dec, ZERO HeyGen credits: same script, voice and view of him, only new hooks/backgrounds/visuals; posting starts only when ALL 11 are built; posting task trig_01Ryw4zXQTci6cX2VHpbzeaZ is OFF until then, build task trig_01776SmksZYDY2KJWCoJfivu 15:11 Dubai) =  = top reels redone with a twist (new backgrounds, new cover, new scenes, 1.04x speed, new first caption line) using his original HeyGen renders (free download, NO credits). One remake built per day.
 - Engine + recipe: reels/remakes/ (engine.py, cutout.py, README.md, queue.json = order + HeyGen IDs). Output: reels/publish/remake_<name>_*.
 - He will send new videos: schedule them too (his footage, no music).

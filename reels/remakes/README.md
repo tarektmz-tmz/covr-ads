@@ -1,6 +1,6 @@
 # Remakes of top reels (repost with a twist) — no HeyGen credits
 
-Owner request 12 Dec 2026: redo the best reels with a small twist (new backgrounds, new cover,
+Owner request 12 Dec 2026 (ZERO HeyGen credits, same script/voice/view, post only when all built): redo the best reels with a small twist (new backgrounds, new cover,
 new layout) so they can be reposted. 2 reels a day: 09:00 queue + 20:30 Dubai remake slot.
 NO music. Avatar stays in ONE corner (SIDE=right default; max 2-3 moves if ever needed).
 
