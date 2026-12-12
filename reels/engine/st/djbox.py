@@ -94,7 +94,7 @@ class BoxReel(Reel):
     def init2(self):
         self.WATCH = load_watch(P + 'dj.png', 1000)
         self.BOXC = photo('box_card', 640); self.BOXC_BIG = photo('box_card', 760)
-        self.CARD_F = photo('card_front', 600); self.CARD_FS = photo('card_front', 260)
+        self.CARD_F = photo('card_front_straight', 560); self.CARD_FS = photo('card_front_straight', 240)
         self.CARD_B = photo('card_back', 720); self.CARD_BS = photo('card_back', 300)
         self.SEAL = photo('seal', 170, 1.2); self.WOOD = photo('woodtag', 240, 1.9); self.WOOD7 = photo('woodtag', 260, 1.9)
         self.LOGO2 = self.LOGO.resize((330, round(self.LOGO.height * 330 / self.LOGO.width)), Image.LANCZOS)
@@ -133,7 +133,7 @@ class BoxReel(Reel):
         a = win(t, T['but'] - .05, T['store'] - .2, .25, .25)
         if a > 0:
             k = fly(t, T['card'] - .1, .5)
-            paste(cv, self.CARD_F.rotate(-8 + 8 * k, resample=Image.BICUBIC, expand=True), 520 + 600 * (1 - k), 1400, alpha=a * cl(k * 1.5))
+            paste(cv, self.CARD_F, 540 + 600 * (1 - k), 1400, alpha=a * cl(k * 1.5))
             if t < T['drop']:
                 paste(cv, T_([('LOSE THE ', WHITE), ('CARD', MINT)], 120), W / 2, Y0, alpha=a)
             else:
