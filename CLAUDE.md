@@ -196,3 +196,9 @@ Gotchas:
 - NO music in any video, ever (reels, stories, carousels, avatar videos). Voice only. Do not run reels/tools/mix_music.sh; this replaces "music via mix_music.sh VOL 0.05".
 - The 12 queued reels (12–23 Dec) in reels/publish/ were re-made with voice only (same video, music removed). Long Game (posted 11 Dec) went out with music before the rule.
 - (11 Dec) Avatar-beside-visuals style (Long Game) is approved: soft faded cut-out of him (no box, arms/hands visible), backgrounds switching. Rule: he changes sides (left/right) 4–5 times MAX per video, not every scene. reels/long_game/build.py enforces it (MAX_SIDE_SWITCHES=4); cut-out: reels/long_game/cutout.py.
+
+## Update 12 Dec 2026 (remakes, 2 reels a day)
+- Avatar faded style: he stays in ONE corner (best), or moves 2-3 times MAX in the whole video. reels/long_game/build.py default MAX_SIDE_SWITCHES=0.
+- 2 reels a day: 09:00 queue + 20:30 Dubai remake slot. Remakes = top reels redone with a twist (new backgrounds, new cover, new scenes, 1.04x speed, new first caption line) using his original HeyGen renders (free download, NO credits). One remake built per day.
+- Engine + recipe: reels/remakes/ (engine.py, cutout.py, README.md, queue.json = order + HeyGen IDs). Output: reels/publish/remake_<name>_*.
+- He will send new videos: schedule them too (his footage, no music).
