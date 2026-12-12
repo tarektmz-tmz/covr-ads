@@ -248,9 +248,9 @@ def draw_bars(fr, data, c, tt):
         lab = np.asarray(text_img([(f'+{v * p:.1f}%', WHITE)], f_osw(62))); blend(fr, lab, x + 120 - lab.shape[1] / 2, base - h - lab.shape[0] - 4)
         nm = np.asarray(text_img([(name, WHITE)], f_osw(46))); blend(fr, nm, x + 120 - nm.shape[1] / 2, base + 8)
 
-# Owner rule (11 Dec): the avatar changes sides 4-5 times max per video, not every scene.
+# Owner rule (12 Dec): the avatar stays in ONE corner (best), or moves 2-3 times max in the whole video.
 # Sides switch only at scene starts nearest to even splits of the video; scene 'side' values are ignored.
-MAX_SIDE_SWITCHES = int(os.environ.get('MAX_SIDE_SWITCHES', 4))
+MAX_SIDE_SWITCHES = int(os.environ.get('MAX_SIDE_SWITCHES', 0))  # 0 = stays in one corner (owner's favourite); never more than 3
 def _assign_sides():
     starts = [sc['start'] for sc in S]
     cuts = set()
