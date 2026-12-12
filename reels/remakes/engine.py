@@ -13,7 +13,8 @@ SERIF = '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'
 OSW = ASSETS + 'oswald.ttf'
 WHITE = (255, 255, 255); MINT = (120, 230, 190); GOLD = (214, 178, 96); RED = (225, 70, 70); GREY = (170, 170, 170)
 AVATAR = os.environ.get('AVATAR')            # later: path to cut-out avatar video frames (RGBA png dir)
-PLACEHOLDER = AVATAR is None
+NOAV = bool(os.environ.get('NOAVATAR'))  # voice-only reel: no avatar, no placeholder
+PLACEHOLDER = AVATAR is None and not NOAV
 AV_N = len(os.listdir(AVATAR)) if AVATAR and os.path.isdir(AVATAR) else 0
 
 words = []
@@ -165,7 +166,7 @@ def frame(tt):
         pass
     fr = np.clip(fr, 0, 255)
     if PLACEHOLDER: placeholder(fr, sc['side'])
-    elif os.path.isdir(AVATAR):
+    elif AVATAR and os.path.isdir(AVATAR):
         k = min(int(round(tt * FPS)), AV_N - 1)
         if k >= 0:
             av = np.asarray(Image.open(f'{AVATAR}/{k:05d}.png'))
@@ -178,7 +179,7 @@ def frame(tt):
         if prev and tt - prev[-1][2] < .25: cur = [prev[-1]]
     if cur and tt < words[-1][2] + .3:
         ci = cap_img(cur[-1][0]); blend(fr, ci, W / 2 - ci.shape[1] / 2, CAP_Y - ci.shape[0] / 2)
-    lx = W / 2 - logo.shape[1] / 2 if PLACEHOLDER else (W - 120 - logo.shape[1] / 2 if sc['side'] == 'left' else 120 - logo.shape[1] / 2)
+    lx = W / 2 - logo.shape[1] / 2 if (PLACEHOLDER or NOAV) else (W - 120 - logo.shape[1] / 2 if sc['side'] == 'left' else 120 - logo.shape[1] / 2)
     blend(fr, logo, lx, 1770)
     return fr.astype(np.uint8)
 
