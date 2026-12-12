@@ -96,7 +96,7 @@ class BoxReel(Reel):
         self.BOXC = photo('box_card', 640); self.BOXC_BIG = photo('box_card', 760)
         self.CARD_F = photo('card_front_straight', 560); self.CARD_FS = photo('card_front_straight', 240)
         self.CARD_B = photo('card_back', 720); self.CARD_BS = photo('card_back', 300)
-        self.SEAL = photo('seal', 170, 1.2); self.WOOD = photo('woodtag', 240, 1.9); self.WOOD7 = photo('woodtag', 260, 1.9)
+        self.BOOK = photo('holder2', 230, 1.25); self.SEAL = photo('seal', 170, 1.2); self.WOOD = photo('woodtag', 240, 1.9); self.WOOD7 = photo('woodtag', 260, 1.9)
         self.LOGO2 = self.LOGO.resize((330, round(self.LOGO.height * 330 / self.LOGO.width)), Image.LANCZOS)
         y = np.arange(H, dtype=np.float32)[:, None]; sa = .80 * np.clip((640 - y) / 460, 0, 1) + .6 * np.clip((y - 1500) / 300, 0, 1)
         sc = np.zeros((H, W, 4), np.uint8); sc[..., 3] = (np.repeat(sa, W, 1) * 255).astype(np.uint8); self.SCRIM = Image.fromarray(sc)
@@ -194,14 +194,14 @@ class BoxReel(Reel):
             paste(cv, T_([('KEEP IT ', WHITE), ('ALL TOGETHER', MINT)], 104), W / 2, Y0, alpha=a)
             paste(cv, T_([('INSIDE THE BOX', SOFT)], 50, b'SemiBold'), W / 2, Y0 + 92, alpha=a * e((t - T['inside']) / .3))
             k = fly(t, T['keep'], .5); paste(cv, self.BOXC_BIG, 540, 1140 + 200 * (1 - k), alpha=a * cl(k * 1.5))
-            for img, t0, x, sx, lab in ((self.CARD_FS, T['wc'], 245, -300, 'WARRANTY CARD'), (None, T['book'], 545, 0, 'BOOKLETS'),
+            for img, t0, x, sx, lab in ((self.CARD_FS, T['wc'], 235, -300, 'WARRANTY CARD'), (self.BOOK, T['book'], 520, 540, 'BOOKLETS'),
                                         (self.SEAL, T['tag'] - .1, 720, 1300, None), (self.WOOD, T['tag'] + .05, 865, 1400, None)):
                 k = fly(t, t0, .45)
                 if k <= 0: continue
                 if img is not None: paste(cv, img, lerp(sx, x, k), 1430, alpha=a * cl(k * 1.5))
-                if lab: paste(cv, chip(lab, MINT, 32), x, 1540, alpha=a * cl(k * 1.5))
+                if lab: paste(cv, chip(lab, MINT, 28), x, 1540, alpha=a * cl(k * 1.5))
             q = a * e((t - T['tag'] - .2) / .3)
-            if q > 0: paste(cv, chip('GREEN TAGS', MINT, 32), 835, 1540, alpha=q)
+            if q > 0: paste(cv, chip('GREEN TAGS', MINT, 28), 835, 1540, alpha=q)
         # 7 Advance Watch Co: brand new, full box, new papers & tags
         a = win(t, T['adv'] - .1, T['like'] - .1, .3, .25)
         if a > 0:
