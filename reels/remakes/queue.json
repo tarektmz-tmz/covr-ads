@@ -18,7 +18,8 @@
    "name": "top5_first_rolex",
    "views": "102K",
    "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/r5_top5_first_rolex/video.mp4 / HeyGen 9b15202e7ba25fea4ba58787a65604d2",
-   "status": "todo"
+   "status": "built",
+   "built": "2026-12-15"
   },
   {
    "name": "datejust_top5",
