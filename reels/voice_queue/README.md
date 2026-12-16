@@ -31,3 +31,9 @@ Note #4: the Sky-Dweller is the Oyster bracelet version because that is the one 
 4. Make the 9:16 cover (his hook, boutique background, round Rolex logo, nothing else), caption, commit to branch claude/amazing-archimedes-nqhbup reels/publish/, then queue posting (09:00 Dubai reel slot, 2 h gap from cards).
 
 Saros v2 render: `python3 st/saros2.py out.mp4 - st/saros2/voice.wav` (words from `st/saros2/words.txt`). Assets go to `SCR/sky2/` (w.png, base.png, red_spr.png, digits.py, ym.png); Datejust photo `SCR/cmpr/dj.png`.
+
+## Blue hairspring explainer (16 Dec 2026), waiting for Tarek's OK on 1 HeyGen credit
+- Reference: his video 16 Dec (Explorer II 226570, calibre 3285, why the hairspring is blue). Our wording, same beats.
+- Builder `reels/engine/hs/hs.py` (copy to SCR/hs/, needs ref2/, dayt/_helpers.py, dayt/_main.py, sky/wm.png). Script `reels/engine/hs/script.txt`. Silent preview `hairspring_silent_preview.mp4` (estimated timings).
+- Watch: Explorer II 226570 white dial AED 45,000 (Shopify 7307817615431, checked 16 Dec). Background rolex_05_wave_wall.
+- After the voice: words.txt from the HeyGen timestamps into SCR/hs/, then `AUDIO=SCR/hs/voice.wav python3 hs.py out.mp4`. No music.
