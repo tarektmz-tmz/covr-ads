@@ -18,10 +18,10 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family
 .abs{position:absolute}
 #rail{position:absolute;left:96px;top:230px;width:4px;height:1470px;background:rgba(255,255,255,.06);border-radius:4px}
 #railf{position:absolute;left:0;top:0;width:4px;background:var(--mint);border-radius:4px;box-shadow:0 0 14px var(--mint)}
-#cap{position:absolute;left:110px;right:110px;top:300px;height:150px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 16px;text-align:center;font-size:60px;font-weight:600;letter-spacing:-.5px;line-height:1.25}
+#cap{position:absolute;left:110px;right:110px;top:262px;height:150px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 16px;text-align:center;font-size:60px;font-weight:600;letter-spacing:-.5px;line-height:1.25}
 #cap span{transition:none;display:inline-block}
 #cap .k{font-family:P;font-style:italic;font-weight:500;color:var(--mint);padding:0 12px;border:2px solid rgba(126,224,184,.45);background:rgba(126,224,184,.08);border-radius:10px;font-size:62px}
-#chip{position:absolute;left:130px;top:478px;display:flex;align-items:center;gap:14px}
+#chip{position:absolute;left:138px;top:427px;display:flex;align-items:center;gap:14px}
 #chip .pill{background:rgba(126,224,184,.14);border:1.5px solid rgba(126,224,184,.5);color:var(--mint);font-weight:700;font-size:25px;padding:8px 20px;border-radius:30px;letter-spacing:.3px}
 .av{border-radius:50%;background:#f6efe6;overflow:hidden;border:3px solid var(--mint)}
 #stage{position:absolute;left:0;top:600px;width:1080px;height:1060px;transform:scale(1.1);transform-origin:540px 0}
@@ -41,10 +41,10 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family
 <div id="bg"></div><div id="vig"></div>
 <div id="rail"><div id="railf"></div></div>
 <div id="cap"></div>
-<div id="chip"></div>
+<div id="chip"></div><div id="hookface" class="abs" style="left:0;top:0;z-index:5"></div>
 <div id="stage"></div>
 <img id="logo" src="../../hot/awc_white.png">
-<script src="face.js"></script>
+
 <script>
 const COV='file:///home/user/covr-ads/reels/publish/';
 let W=[]; // [{w,s,e}]
@@ -72,7 +72,11 @@ function caption(t){
 // ---------- mouth from words
 function mouthAt(t){for(const w of W){if(t>=w.s&&t<w.e+0.02){const ph=(t-w.s)*11+norm(w.w).length;const v=Math.abs(Math.sin(ph*1.7))*0.6+Math.abs(Math.sin(ph*0.9))*0.4;return v>0.7?3:v>0.45?2:v>0.2?1:0}}return 0}
 function blinkAt(t){const p=(t+0.7)%3.6;return p<0.12?Math.sin(p/0.12*Math.PI):0}
-function face(t,size,ring){return `<div class="av" style="width:${size}px;height:${size}px;${ring===false?'border:none;':''}">${faceSVG(mouthAt(t),blinkAt(t))}</div>`}
+function faceImg(t){return mouthAt(t)>=2?'face/face_o.png':'face/face_c.png'}
+// circle avatar: WHOLE head inside the circle, centred (head height = 84% of circle)
+function face(t,size,ring){const hh=size*0.84, hw=hh*600/950;return `<div class="av" style="width:${size}px;height:${size}px;position:relative;${ring===false?'border:none;':''}"><img src="${faceImg(t)}" style="position:absolute;height:${hh}px;width:${hw}px;left:${(size-hw)/2-(ring===false?0:3)}px;top:${(size-hh)/2-(ring===false?0:3)}px"></div>`}
+// big free face (no circle), size = width
+function bigFace(t,size){const bob=Math.sin(t*2.1)*1.6, ty=Math.sin(t*3.3)*size*0.008;return `<div style="position:relative;width:${size}px;height:${size*1.58}px"><div class="abs" style="left:${-size*0.2}px;top:${size*0.15}px;width:${size*1.4}px;height:${size*1.4}px;border-radius:50%;background:radial-gradient(circle,rgba(126,224,184,.22),transparent 65%)"></div><img src="${faceImg(t)}" style="position:absolute;left:0;top:0;width:${size}px;transform:translateY(${ty}px) rotate(${bob}deg);transform-origin:50% 90%;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))"></div>`}
 // ---------- helpers
 function claudeIcon(sz,col){col=col||'#d97757';let r='';for(let k=0;k<12;k++){const a=k*30;r+=`<rect x="47" y="8" width="6" height="40" rx="3" fill="${col}" transform="rotate(${a} 50 50)"/>`}return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}">${r}</svg>`}
 function fold(x,y,label,ic,o,s){s=s||1;return `<div class="fold" style="left:${x}px;top:${y}px;opacity:${o};transform:scale(${s})"><div class="t"></div><div class="b"></div><div class="ic">${ic||''}</div></div><div class="abs" style="left:${x-60}px;top:${y+128}px;width:270px;text-align:center;font-size:24px;font-weight:700;opacity:${o}">${label}</div>`}
@@ -116,10 +120,10 @@ function stage(t){
  // S0 hook
  if(t<S.give+0.2){
   const shrink=ease(pr(t,S.but,0.45));
-  const sz=470-shrink*340, x=540-sz/2-shrink*250, y=200-shrink*230;
+  const sz=560-shrink*440, x=540-sz/2-shrink*250, y=90-shrink*140;
   const n=Math.floor(1284396+t*37);
-  h+=`<div class="abs" style="left:${170}px;top:${70-shrink*60}px;width:740px;text-align:center;opacity:${1-shrink}"><span style="display:inline-flex;align-items:center;gap:12px;background:#151b1e;border:1.5px solid var(--line);border-radius:40px;padding:12px 26px;font-size:28px;font-weight:700;white-space:nowrap"><span style="width:14px;height:14px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 10px #ff4d4d"></span>LIVE <span class="mono" style="font-size:30px">${n.toLocaleString('en-US')}</span><span style="color:var(--dim);font-weight:500">editing with</span>${claudeIcon(30)}</span></div>`;
-  if(shrink<1)h+=`<div class="abs" style="left:${x}px;top:${y}px">${face(t,sz)}</div>`;
+  h+=`<div class="abs" style="left:${170}px;top:${20-shrink*60}px;width:740px;text-align:center;opacity:${1-shrink}"><span style="display:inline-flex;align-items:center;gap:12px;background:#151b1e;border:1.5px solid var(--line);border-radius:40px;padding:12px 26px;font-size:28px;font-weight:700;white-space:nowrap"><span style="width:14px;height:14px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 10px #ff4d4d"></span>LIVE <span class="mono" style="font-size:30px">${n.toLocaleString('en-US')}</span><span style="color:var(--dim);font-weight:500">editing with</span>${claudeIcon(30)}</span></div>`;
+  
   if(t>=S.but){
    const lk=pr(t,S.lock,0.3);
    h+=`<div class="card" style="left:170px;top:160px;width:740px;height:700px;padding:44px;${cardStyle(t,S.but+0.1)}">
@@ -239,7 +243,7 @@ function stage(t){
   h+=`<div class="abs" style="left:0;top:0;opacity:${o}">${fold(fx-75,fy,'Raw Footage','▶',pr(t,S.last+0.3,0.4),1+0.12*Math.sin(cl((t-S.drop-0.6)/0.3,0,1)*Math.PI))}</div>`;
   const sec=Math.floor((t-S.last)*1.0)+52;
   h+=`<div class="card" style="left:${sx}px;top:${sy}px;width:740px;height:560px;transform-origin:0 0;transform:scale(${sc});opacity:${q*o*(1-pr(t,S.drop+0.65,0.15))};overflow:hidden;background:#1a2024"><div class="abs" style="left:28px;top:24px;font-size:26px;font-weight:700"><span style="color:#ff4d4d">●</span> REC <span class="mono">00:${String(sec%60).padStart(2,'0')}</span></div>
-   <div class="abs" style="left:220px;top:110px">${face(t,300)}</div>
+   <div class="abs" style="left:225px;top:70px">${bigFace(t,290)}</div>
    ${[[20,20,0],[680,20,90],[680,500,180],[20,500,270]].map(([x,y,r])=>`<div class="abs" style="left:${x}px;top:${y}px;width:40px;height:40px;border-left:5px solid #fff;border-top:5px solid #fff;transform:rotate(${r}deg)"></div>`).join('')}</div>`;
   if(t>=S.use3-0.1){const r=pr(t,S.use3,0.4);
    h+=`<div class="card" style="left:200px;top:880px;width:680px;padding:22px 28px;display:flex;gap:14px;align-items:center;font-size:28px;font-weight:700;opacity:${r*o};transform:translateY(${(1-back(r))*60}px)"><span style="background:var(--mint);color:#08130f;border-radius:10px;padding:4px 12px;font-size:22px">PROMPT 03</span>Edit my reel</div>`;}
@@ -247,16 +251,17 @@ function stage(t){
  // S12 claude edits (stack)
  if(t>=S.cuts-0.1&&t<S.iff+0.1){
   const o=1-pr(t,S.iff-0.25,0.3);const q=pr(t,S.cuts,0.4);const spread=ease(pr(t,S.lays,0.6));
-  const layers=[['Video',S.cuts-0.1,'v'],['Cut',S.cuts+0.2,'c'],['Captions',S.caps,'t'],['Music',S.music,'m']];
+  const layers=[['Music',S.music,'m'],['Captions',S.caps,'t'],['Cut',S.cuts+0.2,'c'],['Video',S.cuts-0.1,'v']];
   h+=`<div class="abs" style="left:540px;top:520px;width:0;height:0;perspective:1800px;opacity:${q*o}">`;
   layers.forEach(([n,a,k],i)=>{const r=pr(t,a,0.4);if(r<=0)return;const z=i*(95+spread*55);
    let inner='';
-   if(k=='v')inner=`<div class="abs" style="left:250px;top:60px">${face(t,200)}</div>`;
+   if(k=='v')inner=`<div class="abs" style="left:0;right:0;top:20px;text-align:right;padding-right:28px;font-size:24px;color:var(--dim);font-weight:600">raw take · 00:56</div>`;
    if(k=='c'){const cut=pr(t,S.cuts+0.5,0.6);const segs=[[0,140,1],[140,60,0],[200,170,1],[370,50,0],[420,140,1],[560,40,0],[600,100,1]];let x=0;inner=`<div class="abs" style="left:30px;top:140px;width:640px;height:60px">`+segs.map(([s,w,keep])=>{const ww=keep?w:w*(1-cut);const el=`<div class="abs" style="left:${x}px;top:0;width:${ww-4}px;height:60px;border-radius:8px;background:${keep?'#2a6f58':'#e5484d'};opacity:${keep?1:1-cut}"></div>`;x+=ww;return el}).join('')+`</div><div class="abs" style="left:30px;top:60px;font-size:24px;font-weight:700;color:var(--mint)">✂ dead air removed</div>`}
    if(k=='t')inner=`<div class="abs" style="left:0;right:0;top:120px;text-align:center"><span style="font-size:40px;font-weight:800">Captions <span style="font-family:P;font-style:italic;color:var(--mint)">on beat</span></span></div>`;
    if(k=='m'){let bars='';for(let b=0;b<40;b++){const hh=14+Math.abs(Math.sin(b*0.9+t*6))*60;bars+=`<div style="width:10px;height:${hh}px;background:var(--mint);border-radius:5px"></div>`}inner=`<div class="abs" style="left:40px;right:40px;top:110px;height:90px;display:flex;align-items:center;gap:6px">${bars}</div>`}
    h+=`<div class="abs" style="left:-350px;top:${-180-z}px;width:700px;height:330px;border-radius:26px;background:${k=='v'?'#1a2024':'rgba(21,27,30,.96)'};border:2px solid ${k=='v'?'var(--line)':'rgba(126,224,184,.55)'};transform:rotateX(48deg) rotateZ(-18deg);opacity:${r};box-shadow:0 30px 60px rgba(0,0,0,.5)"><div class="abs" style="left:24px;top:16px;font-size:24px;font-weight:800;color:${k=='v'?'var(--dim)':'var(--mint)'}">${n}</div>${inner}</div>`});
   h+=`</div>`;
+  {const zt=3*(95+spread*55);const r=pr(t,S.cuts-0.1,0.4);h+=`<div class="abs" style="left:${540-105}px;top:${Math.max(355-zt,25)}px;opacity:${r*o};transform:scale(${0.6+0.4*back(r)})">${face(t,210)}</div>`}
   if(t>=S.lays+0.3){const r=pr(t,S.lays+0.3,0.4);h+=`<div class="abs" style="left:0;right:0;top:870px;text-align:center;opacity:${r*o}"><span style="background:var(--mint);color:#08130f;font-weight:800;font-size:30px;border-radius:24px;padding:12px 30px">✓ Ready for your review</span></div>`}
  }
  // S13 feedback
@@ -264,7 +269,7 @@ function stage(t){
   const o=1-pr(t,S.full-0.25,0.3);const q=pr(t,S.iff,0.4);const fx=ease(pr(t,S.fixes,0.5));
   h+=`<div class="card" style="left:150px;top:60px;width:380px;height:680px;background:#1a2024;overflow:hidden;opacity:${q*o};transform:translateY(${(1-back(q))*60}px)">
    <div class="abs" style="left:0;right:0;top:${60+fx*20}px;text-align:center"><span style="display:inline-block;border:2px solid #fff;border-radius:8px;padding:${4+fx*6}px ${12+fx*10}px;font-family:O;font-weight:600;font-size:${30+fx*62}px;line-height:1.05">${fx>0.5?'THE<br>HOOK':'THE HOOK'}</span></div>
-   <div class="abs" style="left:65px;top:390px">${face(t,250)}</div></div>`;
+   <div class="abs" style="left:70px;top:300px">${bigFace(t,240)}</div></div>`;
   if(t>=S.bigger-0.3){const r=pr(t,S.bigger-0.3,0.4);let bars='';for(let b=0;b<22;b++){bars+=`<div style="width:7px;height:${10+Math.abs(Math.sin(b*1.3+t*8))*40}px;background:var(--mint);border-radius:4px"></div>`}
    h+=`<div class="card" style="left:560px;top:160px;width:380px;padding:20px;opacity:${r*o};transform:translateX(${(1-back(r))*80}px)"><div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:52px;border-radius:50%;background:var(--mint);color:#08130f;display:flex;align-items:center;justify-content:center;font-size:24px">▶</div><div style="display:flex;align-items:center;gap:4px;height:60px">${bars}</div></div><div style="font-family:P;font-style:italic;font-size:30px;margin-top:12px;color:#dfe7e4">"make the hook bigger"</div></div>`;}
   if(t>=S.fixes){const r=pr(t,S.fixes+0.3,0.4);h+=`<div class="card" style="left:560px;top:420px;width:380px;padding:20px 24px;display:flex;align-items:center;gap:12px;font-size:28px;font-weight:700;opacity:${r*o};transform:scale(${0.6+0.4*back(r)})">${claudeIcon(36)} Fixed. Hook <span style="color:var(--mint)">+140%</span> ✓</div>`}
@@ -289,14 +294,14 @@ function stage(t){
    h+=`<div class="card" style="left:${490-ts*60}px;top:${60-ts*20}px;width:${470+ts*90}px;height:${680+ts*60}px;border-color:rgba(126,224,184,${0.3+0.5*ts});box-shadow:0 0 ${70*ts}px rgba(126,224,184,.35);opacity:${r*o};transform:translateX(${(1-back(r))*60}px)"><div class="abs" style="left:28px;top:22px;font-size:22px;letter-spacing:5px;color:var(--mint);font-weight:700">YOUR TASTE</div>
     <div class="abs" style="left:0;right:0;top:80px;text-align:center;font-size:84px;font-weight:700">Aa<span style="font-family:P;font-style:italic;color:var(--mint)">Aa</span></div>
     <div class="abs" style="left:0;right:0;top:210px;display:flex;justify-content:center;gap:16px">${['#7ee0b8','#c9a45c','#f4efe6','#e5484d','#111'].map(c=>`<span style="width:40px;height:40px;border-radius:50%;background:${c};border:2px solid #444"></span>`).join('')}</div>
-    <div class="abs" style="left:${(470+ts*90)/2-140}px;top:290px">${face(t,280)}</div>
+    <div class="abs" style="left:${(470+ts*90)/2-105}px;top:275px">${bigFace(t,210)}</div>
     <div class="abs" style="left:0;right:0;bottom:26px;text-align:center;font-family:P;font-style:italic;font-size:36px;color:var(--mint)">does the rest</div></div>`;}
  }
  // S16 comment / DM
  if(t>=S.comment-0.1&&t<S.follow+0.1){
   const o=1-pr(t,S.follow-0.25,0.3);const q=pr(t,S.comment,0.4);
   let sp='';for(let k=0;k<8;k++){const a=k*45+t*30;const r=250+20*Math.sin(t*4+k);sp+=`<div class="abs" style="left:${540+Math.cos(a*Math.PI/180)*r-10}px;top:${330+Math.sin(a*Math.PI/180)*r-10}px;font-size:30px;color:var(--mint);opacity:${q*o*(0.5+0.5*Math.sin(t*5+k))}">✦</div>`}
-  h+=sp+`<div class="abs" style="left:360px;top:150px;opacity:${q*o};transform:scale(${0.7+0.3*back(q)})">${face(t,360)}</div>`;
+  h+=sp+`<div class="abs" style="left:390px;top:-10px;opacity:${q*o};transform:scale(${0.7+0.3*back(q)})">${bigFace(t,300)}</div>`;
   const typed='EDITOR'.slice(0,Math.floor(cl((t-S.comment-0.2)/0.6,0,1)*6));
   h+=`<div class="card" style="left:170px;top:610px;width:740px;padding:22px 30px;display:flex;align-items:center;gap:16px;opacity:${q*o}"><span style="font-size:30px">💬</span><span style="font-size:32px;font-weight:800;letter-spacing:3px">${typed}${Math.floor(t*4)%2?'|':''}</span><span style="margin-left:auto;color:var(--mint);font-weight:700;font-size:26px">Post</span></div>`;
   if(t>=S.send-0.1){const r=pr(t,S.send,0.4);h+=`<div class="card" style="left:170px;top:760px;width:740px;padding:22px 28px;display:flex;align-items:center;gap:20px;opacity:${r*o};transform:translateY(${(1-back(r))*-60}px)"><div style="width:70px;height:70px;border-radius:18px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);display:flex;align-items:center;justify-content:center;font-size:36px">✉️</div><div><div style="font-size:28px;font-weight:800">advance_watchco</div><div style="font-size:26px;color:#cfd8d5">sent you all 3 prompts ✨</div></div><span style="margin-left:auto;width:16px;height:16px;border-radius:50%;background:#e5484d"></span></div>`}
@@ -305,7 +310,7 @@ function stage(t){
  if(t>=S.follow-0.1){
   const q=pr(t,S.follow,0.45);const fol=t>=S.follow+0.7;
   h+=`<div class="card" style="left:190px;top:40px;width:700px;padding:44px 30px;text-align:center;opacity:${q};transform:translateY(${(1-back(q))*60}px)">
-   <div style="margin:0 auto;width:230px;height:230px;border-radius:50%;padding:8px;background:conic-gradient(#f9ce34,#ee2a7b,#6228d7,#f9ce34)"><div style="width:214px;height:214px;border-radius:50%;background:#0b0f11;padding:6px">${face(t,202,false)}</div></div>
+   <div style="margin:0 auto;width:290px;height:290px;border-radius:50%;padding:8px;background:conic-gradient(#f9ce34,#ee2a7b,#6228d7,#f9ce34)"><div style="width:274px;height:274px;border-radius:50%;background:#0b0f11;padding:6px">${face(t,262,false)}</div></div>
    <div style="font-size:48px;font-weight:800;margin-top:22px">@advance_watchco</div>
    <div class="lbl" style="font-size:26px;margin-top:4px">Advance Watch Co · Dubai</div>
    <div style="margin:28px auto 0;width:380px;padding:18px;border-radius:16px;font-size:32px;font-weight:800;${fol?'background:#1b2327;color:var(--mint);border:2px solid var(--mint)':'background:#4b8bff;color:#fff;border:2px solid #4b8bff'};transform:scale(${fol?1+0.08*Math.exp(-(t-S.follow-0.7)*5):1})">${fol?'✓ Following':'Follow'}</div>
@@ -315,10 +320,16 @@ function stage(t){
  }
  return h;
 }
+// opening face: reference size (head ~320px wide, centred), then shrinks into the corner circle (centre 223,512)
+function hookFace(t){if(t>=S.but+0.55)return '';const k=ease(pr(t,S.but,0.55));
+ const hw=320+(92-320)*k, hh=hw*950/600; const cx=540+(223-540)*k, cy=1010+(512-1010)*k;
+ const ring=pr(t,S.but+0.35,0.2);const D=170;
+ return `<div class="abs" style="left:${223-D/2}px;top:${512-D/2}px;width:${D}px;height:${D}px;border-radius:50%;background:#f6efe6;border:3px solid var(--mint);opacity:${ring}"></div><img src="${faceImg(t)}" class="abs" style="left:${cx-hw/2}px;top:${cy-hh/2}px;width:${hw}px;height:${hh}px;transform:rotate(${Math.sin(t*2.1)*1.5*(1-k)}deg);filter:drop-shadow(0 20px 34px rgba(0,0,0,${0.55*(1-k)}))">`}
 function render(t){
  document.getElementById('cap').innerHTML=caption(t);
- const k=chipFor(t);const showFaceChip=t>=S.but+0.4&&!(t>=S.comment-0.1);
- document.getElementById('chip').innerHTML=(showFaceChip?face(t,64):'')+(k>=0?`<span class="pill">${String(k+1).padStart(2,'0')} · ${STEPS[k]}</span>`:'');
+ const k=chipFor(t);const showFaceChip=t>=S.but+0.55&&!(t>=S.comment-0.1);
+ document.getElementById('hookface').innerHTML=hookFace(t);
+ document.getElementById('chip').innerHTML=(showFaceChip?face(t,170):'')+(k>=0?`<span class="pill">${String(k+1).padStart(2,'0')} · ${STEPS[k]}</span>`:'');
  document.getElementById('railf').style.height=(1470*cl(t/(S.end-1.4),0,1))+'px';
  document.getElementById('stage').innerHTML=stage(t);
 }
