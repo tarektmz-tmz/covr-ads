@@ -12,3 +12,8 @@ Rebuild of a reference reel (owner asked 16 Dec 2026: same script, our style, ca
 ## Done 16 Dec 2026
 - Voice: Dji Mini, 1 HeyGen credit (owner OK), `voice.wav` (82.8 s), `words_voice.txt`.
 - Final: reels/voice_queue/claude_editing_reel_9x16.mp4 (84.2 s, voice only, no music). Not posted.
+
+## Mouth shapes (16 Dec, v2)
+- Owner's 6 ChatGPT mouths (face/src/mouth_sheet.png: rest, small, AH, EE, OH, OO) are aligned to face_c.png and only the mouth area is blended in: `python3 -I visemes.py <build dir>` (expects <build>/vis/sheet.png and face/face_c.png) → face/v_*.png.
+- reel.html picks the mouth from the letter being spoken (a→AH, e/i/y/s/z/c→EE, o→OH, u/w→OO, m/b/p→rest, others→small); silence = rest.
+- Output: reels/voice_queue/claude_editing_reel_9x16_v2.mp4.
