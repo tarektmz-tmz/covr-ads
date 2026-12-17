@@ -33,7 +33,9 @@
       "name": "dont_just_make_money",
       "views": "45K",
       "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/final_trial1/video.mp4",
-      "status": "todo"
+      "status": "built",
+      "built": "2026-12-17",
+      "note": "cut-out with cutout_mp.py (MediaPipe): cleaner hair than rembg on this source"
     },
     {
       "name": "four_checks",

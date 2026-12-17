@@ -19,3 +19,7 @@ NO music. Avatar stays in ONE corner (SIDE=right default; max 2-3 moves if ever 
 8. Cover 9:16 (new background, new watch layout, round Rolex logo top right, his hook title).
 9. Caption: new first line, same facts, price checked in Shopify, "📍 Dubai, UAE · Available now."
 10. Save to reels/publish/remake_<name>_{reel_9x16.mp4,cover_9x16.jpg,caption.txt}, push, check raw URLs = 200.
+
+Note (17 Dec): when the source is an old finished reel (he sits in a small box), rembg leaves bookshelf patches round his hair.
+Use `cutout_mp.py` instead (MediaPipe selfie_multiclass_256x256.tflite from storage.googleapis.com, ~3 min per reel;
+needs `pip install mediapipe` + `apt-get install libegl1 libgles2`). BiRefNet runs out of memory here.
