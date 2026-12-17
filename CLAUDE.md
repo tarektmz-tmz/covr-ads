@@ -215,3 +215,6 @@ Gotchas:
 - CARDS (image posts): the same image + caption to threads and tiktok (photo post, tiktokData.title = the caption's first line). YouTube can't take images.
 - Stories stay Instagram only.
 - First done: CIA gold Rolex reel 16 Dec (Metricool posts 470793426 TikTok/YouTube, 470792703 Threads).
+
+## Update 17 Dec 2026 (reel ending rule)
+- Every reel about ONE watch ends with him SAYING it is available, in the script itself (not only on screen): "<Model>, <price> dirhams. Available now in Dubai." (as in Long Game). Never end on the reference's last line. Check this before any HeyGen render.
