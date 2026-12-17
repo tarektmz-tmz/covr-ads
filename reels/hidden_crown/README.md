@@ -7,3 +7,7 @@
 - Steps: download the HeyGen mp4 as src.mp4, voice.wav from it; `python3 align.py` (whisper -> words.json); cut-out with
   `BOX=120,560,1000,1460 MODEL=selfie_multiclass_256x256.tflite python3 ../remakes/cutout_mp.py src.mp4 av`; `python3 render.py OUT.mp4`.
 - Output: reels/publish/hidden_crown_reel_9x16.mp4 (35.5 s, voice only, no music). Not posted yet.
+
+## v3 (17 Dec 2026)
+- Crown-on-glass scenes use the owner's 6 reference photos (img/ref1–ref6).
+- Spoken ending added: "Rolex Submariner No-Date, 51,500 dirhams. Available now in Dubai." (HeyGen c5e093da468c6da65e3afc65bdb9c763, look A, same voice; appended after frame 1000; its avatar cut-out frames continue av/ from 01000; voice.wav = main voice trimmed to 33.333 s + ending audio). Price checked in Shopify: AED 51,500.

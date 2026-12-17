@@ -22,7 +22,8 @@ SCRIPT = ("Look closely at this Rolex: there's a crown hidden in the glass. "
           "By 2004 it was on nearly every new Rolex. "
           "The exception: the Milgauss with the green crystal never had one, and Rolex has never explained why. "
           "Fakes have it too, but theirs is usually thicker and much easier to see. "
-          "So if the crown jumps out at you, look again. On a real one, it hides.")
+          "So if the crown jumps out at you, look again. On a real one, it hides. "
+          "Rolex Submariner No-Date, 51,500 dirhams. Available now in Dubai.")
 # caption chunks (spoken order), highlighted word in mint
 CHUNKS = ["Look closely", "at this *Rolex:*", "there's a *crown*", "hidden in the *glass.*",
           "Rolex began *adding* it", "in the *early 2000s*", "to stop *counterfeiters.*",
@@ -32,7 +33,8 @@ CHUNKS = ["Look closely", "at this *Rolex:*", "there's a *crown*", "hidden in th
           "The *exception:*", "the *Milgauss*", "with the *green crystal*", "never had one,", "and Rolex has",
           "never *explained why.*", "*Fakes* have it too,", "but theirs is", "usually *thicker*",
           "and much *easier to see.*", "So if the crown", "*jumps out* at you,", "look *again.*", "On a *real* one,",
-          "it *hides.*"]
+          "it *hides.*",
+          "Rolex *Submariner No-Date,*", "*51,500* dirhams.", "Available *now*", "in *Dubai.*"]
 
 def words_list():
     p = D + 'words.json'
@@ -49,7 +51,7 @@ for c in CHUNKS:
     n = len(c.replace('*', '').split()); s = WORDS[k]['s']; e = WORDS[k + n - 1]['e']; CH.append([s, e, c]); k += n
 assert k == len(WORDS), (k, len(WORDS))
 for i in range(len(CH) - 1): CH[i][1] = CH[i + 1][0]
-END = WORDS[-1]['e']; TOTAL = END + 2.4; CH[-1][1] = TOTAL
+END = WORDS[-1]['e']; TOTAL = END + 1.0; CH[-1][1] = TOTAL
 def at(i): return CH[i][0]
 # scene starts (chunk index)
 SC = dict(intro=0, crown=2, early=4, straight=7, dots=9, six=12, spot=13, loupe=14, y2004=17, milg=20, fakes=26, again=30, end=33)
@@ -142,6 +144,18 @@ def init():
     av = av.resize((500, round(av.height * 500 / av.width)), Image.LANCZOS).crop((0, 0, 500, 470))
     g = np.ones((av.height, av.width), np.float32); n = 110; g[-n:] = np.linspace(1, 0, n)[:, None] ** 1.3
     av.putalpha(Image.fromarray((np.asarray(av.getchannel('A')) * g).astype(np.uint8))); L['av'] = av
+    def ph(name, w, h, c):                                         # cover-crop a reference photo around point c
+        im = Image.open(I + name).convert('RGB'); sc = max(w / im.width, h / im.height) * 1.0
+        im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+        x = min(max(0, c[0] * sc - w / 2), im.width - w); y = min(max(0, c[1] * sc - h / 2), im.height - h)
+        im = im.crop((int(x), int(y), int(x) + w, int(y) + h)).filter(ImageFilter.UnsharpMask(2, 60, 2))
+        return im.convert('RGBA')
+    L['p1'] = ph('ref1_straight.png', 900, 610, (370, 215))
+    L['p2'] = ph('ref2_six.png', 760, 760, (140, 141))
+    L['p3'] = ph('ref3_dots.png', 900, 580, (300, 160))
+    L['p4'] = ph('ref4_light.png', 900, 560, (300, 165))
+    L['p5'] = ph('ref5_macro.png', 520, 520, (150, 120))
+    L['p6'] = ph('ref6_real.png', 420, 580, (200, 260))
     L['logo'] = load('/home/user/covr-ads/reels/engine/ref2/awc_white.png', h=70)
 
 def six_view(w, crown_a=0., zoom=1., fake=False, light=0., hr=None):
@@ -162,6 +176,13 @@ def six_view(w, crown_a=0., zoom=1., fake=False, light=0., hr=None):
                      col=(235, 240, 245) if not fake else (205, 210, 215), glowr=0 if fake else max(1, int(cw_px * .02)))
         im.alpha_composite(cr, (int(px - cr.width / 2), int(py - cr.height / 2)))
     return im
+
+def panel(key, t0, t, z1=1.08, dur=4.):
+    im = L[key]; z = lerp(1, z1, ease((t - t0) / dur))
+    if z > 1:
+        b = im.resize((round(im.width * z), round(im.height * z)), Image.LANCZOS)
+        x, y = (b.width - im.width) // 2, (b.height - im.height) // 2; im = b.crop((x, y, x + im.width, y + im.height))
+    return rounded(im.copy(), 40, border=(255, 255, 255, 60))
 
 def glass_block(t0, t):
     """cross-section of the sapphire crystal with the dots floating inside"""
@@ -237,26 +258,28 @@ def frame(t):
             s = .5 + .5 * math.sin((t - T['crown']) * 5)
             g = coronet(26, dot=1.2, alpha=.9 * s * a, glowr=3); put(fr, g, W / 2, VC + 152 * sc - 20 * k)
         tag(fr, 'EARLY 2000s', W / 2 - 170, 1250, win(t, T['early'], T['straight']))
-    a = win(t, T['straight'], T['dots'] + .6)
-    if a > 0:                                                       # straight on: almost invisible
-        v = rounded(six_view(900, crown_a=.10, zoom=1.0), 40, border=(255, 255, 255, 60)); put(fr, v, W / 2, VC, alpha=a, sh=True)
+    a = win(t, T['straight'], T['dots'] + .3)
+    if a > 0:                                                       # straight on: almost invisible (photo)
+        put(fr, panel('p1', T['straight'], t), W / 2, VC, alpha=a, sh=True)
     a = win(t, T['dots'] + .3, T['six'])
-    if a > 0:
-        put(fr, glass_block(T['dots'] + .5, t), W / 2, VC, alpha=a, scale=1.08); tag(fr, 'LASER DOTS', W / 2, 1200, a)
+    if a > 0:                                                       # laser dots (photo)
+        put(fr, panel('p3', T['dots'], t, 1.15), W / 2, VC, alpha=a, sh=True); tag(fr, 'LASER DOTS', W / 2, VC + 350, a)
     a = win(t, T['six'], T['loupe'])
-    if a > 0:                                                       # six o'clock macro, crown still faint
-        z = lerp(1, 1.6, ease((t - T['six']) / 3)); v = rounded(six_view(900, crown_a=.16, zoom=z), 40, border=(255, 255, 255, 60))
-        put(fr, v, W / 2, VC, alpha=a, sh=True)
-        if t < T['spot']: tag(fr, '6 O\'CLOCK', W / 2, VC + v.height / 2 + 60, a)
+    if a > 0:                                                       # right at six o'clock (photo)
+        v = panel('p2', T['six'], t, 1.12, 3.); put(fr, v, W / 2, VC, alpha=a, sh=True)
+        tag(fr, '6 O\'CLOCK', W / 2, VC - v.height / 2 - 50, a)
     a = win(t, T['loupe'], T['y2004'])
-    if a > 0:                                                       # loupe + side light reveal
+    if a > 0:                                                       # loupe + side light (photos)
         li = eo((t - at(15)) / .8)
-        base = six_view(900, crown_a=.16 + .2 * li, zoom=1.6, light=li)
-        mag = six_view(900, crown_a=.25 + .75 * li, zoom=3.2, light=li)
-        mag = mag.crop(((mag.width - mag.height) // 2, 0, (mag.width + mag.height) // 2, mag.height))
-        k = eo((t - T['loupe']) / .6); r = 250
-        loupe(base, base.width // 2, int(base.height * .58), r, mag)
-        v = rounded(base, 40, border=(255, 255, 255, 60)); put(fr, v, W / 2 + (1 - k) * 600, VC, alpha=a, sh=True)
+        base = L['p4'].copy()
+        if li > 0:
+            lay = Image.new('RGBA', base.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            d.polygon([(0, 120), (330, 250), (330, 300), (0, 440)], fill=(255, 250, 235, int(60 * li)))
+            base.alpha_composite(lay.filter(ImageFilter.GaussianBlur(30)))
+        k = eo((t - T['loupe']) / .6); r = 200
+        loupe(base, 300 + int((1 - k) * 500), 300, r, L['p5'])
+        v = rounded(base, 40, border=(255, 255, 255, 60)); put(fr, v, W / 2, VC, alpha=a, sh=True)
+        tag(fr, 'LOUPE + SIDE LIGHT', W / 2, VC - v.height / 2 - 50, win(t, at(15), T['y2004']))
     a = win(t, T['y2004'], T['milg'])
     if a > 0:                                                       # by 2004: Daytona + GMT
         k = eo((t - T['y2004']) / .7)
@@ -272,11 +295,11 @@ def frame(t):
         f = F(ISB, 20); ImageDraw.Draw(fr).text((W / 2 - 150, 1232), 'Photo: Mweavil, CC BY-SA 3.0', font=f, fill=(190, 200, 196, int(170 * a)))
     a = win(t, T['fakes'], T['again'])
     if a > 0:                                                       # fake vs real
-        fk = rounded(six_view(860, zoom=1.9, fake=True, hr=.40), 32, border=(255, 120, 110, 160))
-        rl = rounded(six_view(860, crown_a=.16, zoom=1.9, hr=.40), 32, border=MINT + (160,))
-        k = eo((t - T['fakes']) / .6)
-        put(fr, fk, W / 2, VC - 170, alpha=a * k, sh=True); put(fr, rl, W / 2, VC + 250, alpha=a * eo((t - at(27)) / .6), sh=True)
-        tag(fr, 'FAKE', W / 2, VC - 170 - fk.height / 2 - 4, a * k); tag(fr, 'REAL', W / 2, VC + 250 - rl.height / 2 - 4, a * eo((t - at(27)) / .6))
+        fk = rounded(six_view(420, zoom=2.6, fake=True, hr=580 / 420), 32, border=(255, 120, 110, 160))
+        rl = rounded(L['p6'].copy(), 32, border=MINT + (160,))
+        k = eo((t - T['fakes']) / .6); k2 = eo((t - at(27)) / .6)
+        put(fr, fk, W / 2 - 225, VC, alpha=a * k, sh=True); put(fr, rl, W / 2 + 225, VC, alpha=a * k2, sh=True)
+        tag(fr, 'FAKE', W / 2 - 225, VC - 340, a * k); tag(fr, 'REAL', W / 2 + 225, VC - 340, a * k2)
     a = win(t, T['again'], TOTAL + 1)
     if a > 0:                                                       # back to our Submariner + price
         put(fr, L['sub'], W / 2, VC, alpha=a, sh=True)
