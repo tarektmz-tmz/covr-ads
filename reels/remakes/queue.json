@@ -41,7 +41,8 @@
       "name": "four_checks",
       "views": "31K",
       "source": "reels/remakes/src/four_checks_avatar.mp4 (HeyGen 3052d62d61ab5e4a74b79eb2443748d1, original voice)",
-      "status": "todo"
+      "status": "built",
+      "built": "2026-12-18"
     },
     {
       "name": "always_going_up",
