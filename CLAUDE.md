@@ -284,3 +284,4 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Every piece of content aims at 3 goals at once: 1) views, 2) new followers and watch buyers, 3) buyers of the Rolex Buying Guide. Each reel must push all 3.
 - Content NEVER stops: build back to back, always have the next sets ready.
 - Weekly loop: every week report what worked and what didn't (views, follows, DMs, guide clicks), then double down on the winners: change them a little (new hook, new watches, new background/cover) and repost in the same format.
+- (21 Dec) Weekly review moved to THIS chat: trig_0155Gc9QQ7jdcPCbqGjeUeeE (Sun 09:47 Dubai, report + double down). Old trig_01GhkYb5jpQGEPi1CFdWA382 is PAUSED.
