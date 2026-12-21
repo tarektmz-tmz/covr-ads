@@ -299,3 +299,7 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 ## Update 21 Dec 2026 (avatar looks to use)
 - Tarek: use ONLY looks 1,2,3,6,7,8 of the sheet reels/avatars/avatar_looks_sheet.jpg = Pool & sofa A 7d666e0f…, Lounge green 5accb4bd…, Grid wall beige E 215bf293…, Grid wall selfie F 16428a88…, Lounge beige a638485b…, Beach window selfie G d7636290…. NOT Lounge black t-shirt or Selfie. Rotation in that order, never the same twice in a row.
 - Look E is ON HOLD: its training clip starts with him holding the mic in both hands and has an angle change. The laptop chat is making a clean clip ("Avatar E clean.mp4" on his Desktop); Tarek uploads it to HeyGen himself (uses 1 digital-twin slot, ask first). Skip E until the new look exists.
+
+## Update 21 Dec 2026 (everything runs from THIS chat session_01VAmQ1Xjp8CiVKhcFJ62FDe)
+- Tarek moved all work from chat 04 to this chat. Active here: grid auto-post trig_01K5sWPUq2HLUVJ5HvHwokwS (19:37), VIDEO stories + comments trig_013i8qSJFBHXWY71KsnHv466 (12:17), remake build trig_0197T3m6DHvEtNbgH3LUcmXC (05:52), weekly review trig_0155Gc9QQ7jdcPCbqGjeUeeE (Sun 09:47). PAUSED in chat 04: stories trig_01VYSQxyZXUc6FTiaDdzUebp, remake build trig_01776SmksZYDY2KJWCoJfivu.
+- Stories are now VIDEO stories: stories/video/day<K>_<n>.mp4 (8 s, animated from the AVAILABLE card, no music) built by stories/video/build_video.py; Windsor create_story takes video_url (MP4, 3-60 s). Card .jpg is the fallback. If a price changes: re-render card AND video.
