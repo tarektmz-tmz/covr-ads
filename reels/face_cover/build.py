@@ -29,8 +29,8 @@ m = remove(fr, session=new_session('u2net_human_seg'), only_mask=True)
 m = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(2))
 me = fr.convert('RGBA'); me.putalpha(m)
 bb = m.getbbox(); me = me.crop((0, bb[1], W, H))
-S = 0.82; me = me.resize((round(me.width * S), round(me.height * S)), Image.LANCZOS)
-x0 = (W - me.width) // 2; y0 = 560
+S = 0.62; me = me.resize((round(me.width * S), round(me.height * S)), Image.LANCZOS)
+x0 = (W - me.width) // 2; y0 = 760
 cv.alpha_composite(me.crop((0, 0, me.width, H - y0)), (x0, y0))
 
 # 2 store watches with a soft glow, either side of him
