@@ -47,3 +47,7 @@ FACE, HeyGen avatar redos of the same topics (Nov): always going up 27K · never
 KNOWLEDGE: Pepsi bezel 249K, 5 best Datejust 137K, then 6-22K. History reels 2-3K.
 AVAILABILITY: Datejust 126334 card 7.5K viewers, Day-Date 228235 2.8K, others ~1K.
 Audience (90 days): 9,306 followers, 92% men, 35-44 biggest (37.5%). US 22.9%, India 9.4%, UAE 7.9%; Dubai top city 5.5%.
+
+## Correction 21 Dec (from LAPTOP_LIBRARY.md frames)
+- The 24 Nov "first Rolex" carousel (102K) and the 30 Nov "never buy at retail" post (16.8K) used his REAL summer footage (4x5 re-cuts), not the avatar.
+- So a real-face re-cut of a summer winner also dropped (573K -> 16.8K). The gap is not only avatar vs real face: re-posting the SAME video/script loses too. New script + real face is the safest bet; avatar redos stay second choice.
