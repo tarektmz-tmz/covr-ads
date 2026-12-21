@@ -262,3 +262,31 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Face reels need a Face-style cover before they count as ready (none built yet).
 - Daytona Panda: the AED 132,000 story was a one-off special price. The card stays at AED 140,000.
 - Rolex Buying Guide: sales + welcome pages LIVE since 19 Dec; paywall = Whop. Not an open item.
+
+## Update 21 Dec 2026 (grid auto-post)
+- Tarek (21 Dec): the grid routine posts each full set of 3 BY ITSELF, with NO confirmation from him. This replaces "Before posting a set, show Tarek the 3 posts and get his OK".
+- Order stays Availability → Knowledge → Face. Post only when all 3 are ready.
+- Availability card: post it only if its price matches the LIVE Shopify store that day. If not, skip that card (don't change it) and use the next one in the queue. Tell him in one line which card was skipped.
+- Face covers: template reels/face_cover/build.py (avatar frame cut-out + 2 store watches, "FORMER ROLEX EMPLOYEE" on top, white headline + yellow bar). A Face reel counts as ready only after Tarek has seen and approved its cover style.
+- The grid routine trig_01PBgp5pyrqgdhEt1fQB4z2S fires into the OLD chat session_01VAmQ1VeZJes244cGQDfrLo. Its prompt can only be changed from that chat; it still says "show Tarek and wait". Update it there (or make a new one from this chat when allowed).
+- (21 Dec, later) DONE: new grid routine trig_01K5sWPUq2HLUVJ5HvHwokwS (auto-post, daily 19:37 Dubai) fires into THIS chat session_01VAmQ1Xjp8CiVKhcFJ62FDe. Old trig_01PBgp5pyrqgdhEt1fQB4z2S is PAUSED; don't restore it.
+- (21 Dec) SELF-CHECK RULE (Tarek): before sending him ANYTHING or posting anything, look at every image/video yourself first: layout balanced (no empty middle), all text inside the safe zone and the grid band, nothing cut off, and every STANDING RULE met (prices vs Shopify, no serials/phone numbers, right brand background, cover style per column). Only send it once it passes.
+- Face cover layout (approved direction 21 Dec): 2 store watches big in the centre, him small (head + shoulders) bottom right just above the headline, like his own Face reels.
+
+## Update 21 Dec 2026 (reels sell the watch AND the Rolex Buying Guide)
+- Goal of every reel (Tarek 21 Dec): 1) views, 2) watch buyers (DM/WhatsApp), 3) buyers for the Rolex Buying Guide (sales page advancewatchco.ae/pages/rolex-buying-guide, paywall Whop). The guide teaches people to think like a dealer: what makes money and what loses money.
+- Main content = his ranking reels and "this Rolex makes / loses money" reels (Face). Develop these first.
+- EVERY reel ends with a guide line (spoken + on-screen end card + caption line "📘 Rolex Buying Guide: link in bio"). Order at the end: watch/availability line first, guide line LAST. Never state a guide price unless Tarek gives it.
+- Default spoken guide line: "I put every Rolex that makes money, and every one that loses it, in my Rolex Buying Guide. Link in bio." Match it to the topic using the guide chapters (hold value like a rock, full gold that pay you back, Datejust picks that make money, Rolex that lost their value, combinations that hurt resale, what to upgrade to).
+- Later (when followers grow): 2 reels a day of each type = 6 posts a day (2 Availability, 2 Knowledge, 2 Face).
+
+## MAIN RULE – GOALS (Tarek 21 Dec 2026, wins over everything else on content)
+- Every piece of content aims at 3 goals at once: 1) views, 2) new followers and watch buyers, 3) buyers of the Rolex Buying Guide. Each reel must push all 3.
+- Content NEVER stops: build back to back, always have the next sets ready.
+- Weekly loop: every week report what worked and what didn't (views, follows, DMs, guide clicks), then double down on the winners: change them a little (new hook, new watches, new background/cover) and repost in the same format.
+- (21 Dec) Weekly review moved to THIS chat: trig_0155Gc9QQ7jdcPCbqGjeUeeE (Sun 09:47 Dubai, report + double down). Old trig_01GhkYb5jpQGEPi1CFdWA382 is PAUSED.
+
+## Update 21 Dec 2026 (TEST AND DOUBLE DOWN mechanism – Tarek)
+- Try different guide lines (end of reel) and hooks (start of reel) all the time. Every week pull a full report: per reel reach, views, skip rate, watch time, and CLICKS. The line/hook with the most clicks becomes the WINNER: use it on 2-3 reels the next week; all other reels keep testing new lines. A new line that beats the winner replaces it. Same for hooks.
+- Clicks: the Instagram API gives no per-reel bio-link clicks, so each guide line ends with a comment keyword ("Comment GUIDE") and we count keyword comments per 1,000 reach, plus Shopify sessions on /pages/rolex-buying-guide per day. Reply to keyword comments with the guide link pointer (bio).
+- Bank, plan and results log: reels/tests/cta_hook_tests.md. The weekly review routine trig_0155Gc9QQ7jdcPCbqGjeUeeE runs this.
