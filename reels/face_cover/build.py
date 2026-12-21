@@ -28,11 +28,12 @@ fr = Image.open(frame).convert('RGB').resize((W, H))
 m = remove(fr, session=new_session('u2net_human_seg'), only_mask=True)
 m = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(2))
 me = fr.convert('RGBA'); me.putalpha(m)
-bb = m.getbbox(); me = me.crop((0, bb[1], W, H))
-S = 0.62; me = me.resize((round(me.width * S), round(me.height * S)), Image.LANCZOS)
-x0 = (W - me.width) // 2; y0 = 760
-cv.alpha_composite(me.crop((0, 0, me.width, H - y0)), (x0, y0))
-
+bb = m.getbbox(); me = me.crop((bb[0], bb[1], bb[2], bb[1] + int((bb[3] - bb[1]) * .62)))  # head + chest
+# him SMALL in the bottom-right corner, like his own Face reels; bottom fades into the headline
+TW = 520; me = me.resize((TW, round(me.height * TW / me.width)), Image.LANCZOS)
+al = np.asarray(me.getchannel('A')).astype(np.float32); n = int(me.height * .2)
+al[-n:] *= np.linspace(1, 0, n)[:, None] ** 1.3; me.putalpha(Image.fromarray(al.astype(np.uint8)))
+ME_POS = (W - TW + 20, 1450 - me.height)
 # 2 store watches with a soft glow, either side of him
 def watch(p, cx, cy, size, ang):
     im = Image.open(p).convert('RGBA'); im = im.crop(im.getbbox())
@@ -47,6 +48,7 @@ def watch(p, cx, cy, size, ang):
     cv.alpha_composite(im, (cx - im.width // 2, cy - im.height // 2))
 watch(w1, 215, 820, 420, 8)
 watch(w2, 865, 820, 420, -8)
+cv.alpha_composite(me, ME_POS)
 
 # dark gradient behind the headline
 gr = np.zeros((H, W), np.float32); a, b = 1080, 1720
