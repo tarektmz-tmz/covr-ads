@@ -295,3 +295,7 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Tarek will NEVER film. Every Face video is made by HeyGen with his avatar from a script (rotate looks per looks_used.txt). reels/scripts/face_scripts_v1.md = 10 avatar scripts.
 - Before ANY HeyGen credit is spent: tell him the exact cost and wait for his yes, every time (credits 21 Dec: 478 left, reset 10 Jan 2027).
 - Learned 21 Dec: reposting the same summer script flopped even with his real face (30 Nov: 16.8K). Avatar videos use NEW scripts in the summer layout (insider kicker, numbered items, bar charts, karaoke captions).
+
+## Update 21 Dec 2026 (avatar looks to use)
+- Tarek: use ONLY looks 1,2,3,6,7,8 of the sheet reels/avatars/avatar_looks_sheet.jpg = Pool & sofa A 7d666e0f…, Lounge green 5accb4bd…, Grid wall beige E 215bf293…, Grid wall selfie F 16428a88…, Lounge beige a638485b…, Beach window selfie G d7636290…. NOT Lounge black t-shirt or Selfie. Rotation in that order, never the same twice in a row.
+- Look E is ON HOLD: its training clip starts with him holding the mic in both hands and has an angle change. The laptop chat is making a clean clip ("Avatar E clean.mp4" on his Desktop); Tarek uploads it to HeyGen himself (uses 1 digital-twin slot, ask first). Skip E until the new look exists.
