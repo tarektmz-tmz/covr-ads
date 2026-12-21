@@ -285,3 +285,8 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Content NEVER stops: build back to back, always have the next sets ready.
 - Weekly loop: every week report what worked and what didn't (views, follows, DMs, guide clicks), then double down on the winners: change them a little (new hook, new watches, new background/cover) and repost in the same format.
 - (21 Dec) Weekly review moved to THIS chat: trig_0155Gc9QQ7jdcPCbqGjeUeeE (Sun 09:47 Dubai, report + double down). Old trig_01GhkYb5jpQGEPi1CFdWA382 is PAUSED.
+
+## Update 21 Dec 2026 (TEST AND DOUBLE DOWN mechanism – Tarek)
+- Try different guide lines (end of reel) and hooks (start of reel) all the time. Every week pull a full report: per reel reach, views, skip rate, watch time, and CLICKS. The line/hook with the most clicks becomes the WINNER: use it on 2-3 reels the next week; all other reels keep testing new lines. A new line that beats the winner replaces it. Same for hooks.
+- Clicks: the Instagram API gives no per-reel bio-link clicks, so each guide line ends with a comment keyword ("Comment GUIDE") and we count keyword comments per 1,000 reach, plus Shopify sessions on /pages/rolex-buying-guide per day. Reply to keyword comments with the guide link pointer (bio).
+- Bank, plan and results log: reels/tests/cta_hook_tests.md. The weekly review routine trig_0155Gc9QQ7jdcPCbqGjeUeeE runs this.
