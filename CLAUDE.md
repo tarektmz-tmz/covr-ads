@@ -290,3 +290,8 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Try different guide lines (end of reel) and hooks (start of reel) all the time. Every week pull a full report: per reel reach, views, skip rate, watch time, and CLICKS. The line/hook with the most clicks becomes the WINNER: use it on 2-3 reels the next week; all other reels keep testing new lines. A new line that beats the winner replaces it. Same for hooks.
 - Clicks: the Instagram API gives no per-reel bio-link clicks, so each guide line ends with a comment keyword ("Comment GUIDE") and we count keyword comments per 1,000 reach, plus Shopify sessions on /pages/rolex-buying-guide per day. Reply to keyword comments with the guide link pointer (bio).
 - Bank, plan and results log: reels/tests/cta_hook_tests.md. The weekly review routine trig_0155Gc9QQ7jdcPCbqGjeUeeE runs this.
+
+## Update 21 Dec 2026 (avatar only, no filming)
+- Tarek will NEVER film. Every Face video is made by HeyGen with his avatar from a script (rotate looks per looks_used.txt). reels/scripts/face_scripts_v1.md = 10 avatar scripts.
+- Before ANY HeyGen credit is spent: tell him the exact cost and wait for his yes, every time (credits 21 Dec: 478 left, reset 10 Jan 2027).
+- Learned 21 Dec: reposting the same summer script flopped even with his real face (30 Nov: 16.8K). Avatar videos use NEW scripts in the summer layout (insider kicker, numbered items, bar charts, karaoke captions).

@@ -1,13 +1,13 @@
-# 10 new FACE scripts for Tarek to FILM himself (21 Dec 2026)
+# 10 new FACE scripts for HeyGen avatar videos (21 Dec 2026)
 
 Built from his summer winners in reels/library/LAPTOP_LIBRARY.md (R1-R5, Hold your money, Ranking availability: 398-573K views each).
 Every claim below is one he already said in those videos. No new specs.
 
-## How to film (same as the summer winners)
-- Real camera, not HeyGen. Green or beige shirt, plain wall, phone vertical, chest up, eye level.
-- 40-60 seconds. Say the hook in the first 2 seconds, no intro.
-- I do the rest: cut-out bottom right, boutique background, watch photos, number titles, karaoke captions, Face cover, caption.
-- PRICES: every [ ] is a price YOU must give me (boutique and market today). I never invent prices. Scripts 1-6 have no prices and can be filmed now.
+## How they are made (Tarek never films)
+- HeyGen avatar of Tarek, rotating looks (reels/avatars/looks_used.txt), DJI Mini voice 1802f0d2ffc84b868c07e11288abca8b speed 1.1, no pauses, no music.
+- Cost is quoted to Tarek and approved BEFORE each render.
+- Then: summer layout (cut-out bottom right, boutique background, watch photos, numbered titles, karaoke captions), Face cover, caption, grid queue.
+- PRICES: every [ ] is a price YOU must give me (boutique and market today). I never invent prices. Scripts 1-6 have no prices and can be made now.
 - Ending order (rule): availability line, then the guide line LAST. Guide lines rotate for the weekly test (reels/tests/cta_hook_tests.md).
 
 ---
