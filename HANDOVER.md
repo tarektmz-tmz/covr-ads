@@ -85,7 +85,7 @@ The old chat was session_01VAmQ1VeZJes244cGQDfrLo.
 | trig_01776SmksZYDY2KJWCoJfivu | Build 1 remake (no posting) | daily 05:52 Dubai | ON |
 | trig_01GhkYb5jpQGEPi1CFdWA382 | Weekly Instagram review | Sunday 09:47 Dubai | ON |
 | trig_01YH25TDaNDr12P5Mewyvu1E | Single Availability card post | 13:25 + 17:25 Dubai | **Still ON: pausing it was blocked. Pause it** (it breaks the grid rule). |
-| trig_01BEoj66s8dNSHgfu11hSvu9 | RM 27-04 reel (single) | 21 Dec 09:00 Dubai | **Still ON: pausing it was blocked. Pause it.** |
+| trig_01BEoj66s8dNSHgfu11hSvu9 | RM 27-04 reel (single) | 21 Dec 09:00 Dubai | PAUSED |
 | trig_01Eyu12uDzq3utukMRL3ay8Y | Root Beer vs Sea-Dweller reel | 22 Dec | PAUSED (grid rule) |
 | trig_01Vm4ZNRn6JDcv6JoNDA91WH | Land-Dweller vs Sky-Dweller reel | 23 Dec | PAUSED |
 | trig_015cZnN3aPUgnEkErEVSH6ss | Datejust box & papers reel | 24 Dec | PAUSED |
@@ -132,7 +132,7 @@ Other routines, not made by this chat: Bank application status trig_01CvTaZMb4uE
 
 ## 8. Unfinished
 - Build the Face cover template, then remake the covers of the Face reels (7 remakes, Rainbow, hidden crown, Datejust box & papers).
-- Replace the single-post routines with one set-of-3 routine, and pause trig_01YH25TDaNDr12P5Mewyvu1E and trig_01BEoj66s8dNSHgfu11hSvu9.
+- Replace the single-post routines with one set-of-3 routine, and pause trig_01YH25TDaNDr12P5Mewyvu1E (single cards, still ON).
 - Cards with outdated prices (re-render before use):
   - 05_royaloak_jumbo: card 360,000, store 368,650.
   - 13_daytona_green: card 309,000, store 300,000.
