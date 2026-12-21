@@ -218,3 +218,41 @@ Gotchas:
 
 ## Update 17 Dec 2026 (reel ending rule)
 - Every reel about ONE watch ends with him SAYING it is available, in the script itself (not only on screen): "<Model>, <price> dirhams. Available now in Dubai." (as in Long Game). Never end on the reference's last line. Check this before any HeyGen render.
+
+## STANDING RULES – Advance Watch Co (handover 21 Dec 2026; these win over older lines above)
+Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
+- Answers: very short, plain words. Don't ask Tarek questions: decide and do. Things he must paste go in a code block.
+- GRID RULE (20 Dec): 3 fixed columns.
+  - LEFT = FACE reels (him talking, value/rankings). Cover: his face + watches, bold white headline with a yellow highlight bar, "FORMER ROLEX EMPLOYEE" small on top.
+  - MIDDLE = KNOWLEDGE reels (no face: models, complications, bezels, history). Cover: green Rolex boutique background, Rolex crown circle top right, watch in the centre, white + mint green headline at the bottom.
+  - RIGHT = AVAILABILITY (beige "Available" cards with AED/USD price boxes).
+- POSTING ORDER: always sets of 3: Availability, then Knowledge, then Face. If one isn't ready, wait and post the set together. No single extra posts. Stories anytime.
+- Before posting a set, show Tarek the 3 posts and get his OK.
+- PRICES: no price on any post unless Tarek confirms it. Always check it against Shopify first. USD = AED / 3.6725.
+- CAPTIONS:
+  - Line 1 is the hook.
+  - Then the watch line: "<Model> · <Ref> · <material> · <dial>".
+  - Then "🇦🇪 AED x | 🇺🇸 $y".
+  - Then "📍 Dubai, UAE · Available now."
+  - Then "📲 DM me or WhatsApp (link in bio)".
+  - Hashtags: #rolex #<collection> #<ref> … #rolexdubai #dubaiwatches #luxurywatches #advancewatchco. Cards end with #dubaiwatches #advancewatchco.
+  - Remind Tarek to add the "Dubai, United Arab Emirates" location tag in the app.
+- CTA: "DM me or WhatsApp (link in bio)". Hot deal stories say "DM to order".
+- HEYGEN: max 50 credits per video. Tell him the cost and get his yes BEFORE any credit is spent. Voice = DJI Mini voice ONLY (1802f0d2ffc84b868c07e11288abca8b, speed 1.1). No artificial pauses. NO music in any video.
+- AVATAR LOOKS: a different look every time, never the same twice in a row, logged in reels/avatars/looks_used.txt. Rotation: Pool & sofa A → Lounge green → Grid wall beige E → Lounge black t-shirt → Selfie → Grid wall selfie F → Lounge beige → Beach window selfie G (IDs in HANDOVER.md).
+- One-watch reels end with him SAYING: "<Model>, <price> dirhams. Available now in Dubai."
+- Every Instagram post also goes to TikTok + YouTube + Threads through Metricool:
+  - Reels: TikTok + YouTube short, plus a Threads post under 500 characters.
+  - Cards: Threads + TikTok.
+  - Stories: Instagram only.
+- "Post this" about a watch photo or offer = an Instagram STORY.
+- Other dealers' posts are references only: use our own store photos and prices.
+- Never: ads, invented specs or prices, phone numbers on images, unblurred serials. He types passwords and makes payments himself.
+- Comments:
+  - Delete spam, replica and other-dealer promos without asking.
+  - Natural replies: don't agree, argue or apologize.
+  - Negotiations, complaints and price accusations go to Tarek, with no reply.
+- Repo:
+  - Work branch claude/amazing-archimedes-nqhbup.
+  - CLAUDE.md is append-only.
+  - Never commit stories/auto/, course/, or private course text.
