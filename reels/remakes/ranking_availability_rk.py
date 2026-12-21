@@ -41,7 +41,7 @@ for (k, t1, t2, im, ti, ph, vp, vl) in SC:
     s0 = at(ph, after=S[-1]['v'] if S else 5)
     S.append(dict(s=s0, v=at(vp, after=s0 - .01)))
 T_IMP = at('impossible'); T_EASY = at('easy.', 1); T_START = at("Let's start.")
-T_LAST = words[-1]['e']; T_CARD = T_LAST + 1.0; TOTAL = T_CARD + 2.8
+T_LAST = words[-1]['e']; T_CARD = T_LAST + 1.0; T_GUIDE = T_CARD + 2.6; TOTAL = T_GUIDE + 3.6
 for i, x in enumerate(S): x['end'] = S[i + 1]['s'] if i + 1 < len(S) else T_CARD
 def cl(x): return max(0.0, min(1.0, x))
 def e(x): return ease_io(cl(x))
@@ -211,20 +211,38 @@ def stage(cv, i, t):
             d.rounded_rectangle([x0, y0, x0 + 64, y0 + 22], radius=8, fill=(255, 255, 255, int(55 * ka)))
             if kj > 0: d.rounded_rectangle([x0, y0, x0 + 64, y0 + 22], radius=8, fill=col + (int(250 * ka * kj),))
 
+G1 = text_img([('I SPENT YEARS INSIDE ROLEX.', WHITE)], osw(50, b'SemiBold'))
+G2 = text_img([('EVERYTHING I LEARNED IS IN MY', GREY)], osw(42, b'Medium'))
+G3 = text_img([('ROLEX BUYING GUIDE', GOLD)], FS(70))
+def _pill():
+    ti = text_img([('COMMENT ', (14, 14, 14)), ('ROLEX', (14, 14, 14))], osw(58, b'Bold'), shadow=False)
+    im = rr(ti.width + 60, ti.height + 10, 22, (255, 214, 0, 255)); im.alpha_composite(ti, (30, 5)); return im
+G4 = _pill()
+G5 = text_img([('LINK IN BIO', WHITE)], osw(40, b'SemiBold'))
+def guide(cv, t):
+    k = e((t - T_GUIDE) / .45)
+    if k <= 0: return
+    paste(cv, L['bigl'], W / 2, 1000, alpha=k * .45, scale=.7)
+    paste(cv, G1, W / 2, 830, alpha=k)
+    paste(cv, G2, W / 2, 905, alpha=e((t - T_GUIDE - .2) / .4))
+    k3 = e((t - T_GUIDE - .4) / .4); paste(cv, G3, W / 2, 1010, alpha=k3, scale=.9 + .1 * k3)
+    k4 = e((t - T_GUIDE - .8) / .35); paste(cv, G4, W / 2, 1150, alpha=k4, scale=.85 + .15 * k4)
+    paste(cv, G5, W / 2, 1250, alpha=e((t - T_GUIDE - 1.0) / .4))
+
 def endcard(cv, t):
-    k = e((t - T_CARD) / .45)
+    k = e((t - T_CARD) / .45) * (1 - e((t - T_GUIDE + .3) / .3))
     if k <= 0: return
     paste(cv, TOPC, W / 2, 830, alpha=k, scale=.92 + .08 * k)
     paste(cv, L['bigl'], W / 2, 1020, alpha=k * .5, scale=.6)
-    paste(cv, LOGO_B, W / 2, 1035, alpha=e((t - T_CARD - .3) / .4), scale=.8)
-    paste(cv, CARD3, W / 2, 1250, alpha=e((t - T_CARD - .5) / .4))
+    paste(cv, LOGO_B, W / 2, 1035, alpha=k * e((t - T_CARD - .3) / .4), scale=.8)
+    paste(cv, CARD3, W / 2, 1250, alpha=k * e((t - T_CARD - .5) / .4))
 
 def frame(t):
     cv = bg_at(t).convert('RGBA')
     cv.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, 50)))
     hook(cv, t); board(cv, t)
     for i in range(len(SC)): stage(cv, i, t)
-    endcard(cv, t)
+    endcard(cv, t); guide(cv, t)
     avatar(cv, t)
     cw_ = [w for w in words if w['s'] - .02 <= t < w['e'] + .12]
     if not cw_:

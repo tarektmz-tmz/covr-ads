@@ -57,7 +57,7 @@
    "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/ranking_availability/video.mp4 / HeyGen 75f8793f64a6bac9e381b2be4eecfa29",
    "status": "built",
    "built": "2026-12-21",
-   "note": "Face-style cover (yellow bar, FORMER ROLEX EMPLOYEE); Tiger Eye Daytona not in store, shown as off-catalog card (no photo)"
+   "note": "Cover from reels/face_cover/build.py (approved Face layout). Guide line G3 (Comment ROLEX) on end card + caption; not spoken (zero credits). Tiger Eye Daytona not in store: off-catalog card, no photo."
   },
   {
    "name": "never_buy_retail",
