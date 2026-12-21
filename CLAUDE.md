@@ -256,3 +256,9 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
   - Work branch claude/amazing-archimedes-nqhbup.
   - CLAUDE.md is append-only.
   - Never commit stories/auto/, course/, or private course text.
+
+## Update 21 Dec 2026 (grid routine, Panda, guide)
+- All single-post routines are PAUSED (cards trig_01YH25TDaNDr12P5Mewyvu1E, RM27, Root Beer, LD vs SD, Datejust box, Rainbow, hairspring, remake posts). Feed posting runs ONLY through trig_01PBgp5pyrqgdhEt1fQB4z2S "Grid set of 3" (daily 19:37 Dubai, fires into this chat). Queue: reels/grid_queue.json. It builds Availability → Knowledge → Face, price-checks, shows Tarek the 3, posts in that order only after his OK, then cross-posts via Metricool. If one of the 3 is not ready, nothing is posted. Stories (trig_01VYSQxyZXUc6FTiaDdzUebp) stay free.
+- Face reels need a Face-style cover before they count as ready (none built yet).
+- Daytona Panda: the AED 132,000 story was a one-off special price. The card stays at AED 140,000.
+- Rolex Buying Guide: sales + welcome pages LIVE since 19 Dec; paywall = Whop. Not an open item.

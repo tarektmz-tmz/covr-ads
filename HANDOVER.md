@@ -84,7 +84,8 @@ The old chat was session_01VAmQ1VeZJes244cGQDfrLo.
 | trig_01VYSQxyZXUc6FTiaDdzUebp | 6 Available stories (day K) + comment replies/spam delete | daily 12:17 Dubai | ON (stories are OK under the grid rule) |
 | trig_01776SmksZYDY2KJWCoJfivu | Build 1 remake (no posting) | daily 05:52 Dubai | ON |
 | trig_01GhkYb5jpQGEPi1CFdWA382 | Weekly Instagram review | Sunday 09:47 Dubai | ON |
-| trig_01YH25TDaNDr12P5Mewyvu1E | Single Availability card post | 13:25 + 17:25 Dubai | **Still ON: pausing it was blocked. Pause it** (it breaks the grid rule). |
+| **trig_01PBgp5pyrqgdhEt1fQB4z2S** | **Grid set of 3: Availability → Knowledge → Face** (queue reels/grid_queue.json; shows Tarek the set, posts only after his OK; no single posts; Metricool cross-post) | daily 19:37 Dubai | **ON (new 21 Dec)** |
+| trig_01YH25TDaNDr12P5Mewyvu1E | Single Availability card post | 13:25 + 17:25 Dubai | PAUSED 21 Dec (grid rule) |
 | trig_01BEoj66s8dNSHgfu11hSvu9 | RM 27-04 reel (single) | 21 Dec 09:00 Dubai | PAUSED |
 | trig_01Eyu12uDzq3utukMRL3ay8Y | Root Beer vs Sea-Dweller reel | 22 Dec | PAUSED (grid rule) |
 | trig_01Vm4ZNRn6JDcv6JoNDA91WH | Land-Dweller vs Sky-Dweller reel | 23 Dec | PAUSED |
@@ -95,7 +96,7 @@ The old chat was session_01VAmQ1VeZJes244cGQDfrLo.
 
 Other routines, not made by this chat: Bank application status trig_01CvTaZMb4uEbpzWx5sgcu1W, Morning brief trig_01XFpKdoeCtuQEXFFea2ierR, Heartbeat trig_01Vy8AV1NzLSgn6NbwXaemB5.
 
-**Next step:** replace the paused single-post routines with ONE "post a set of 3" routine (Availability → Knowledge → Face) once Tarek approves the next set.
+All feed posting now goes through the set-of-3 routine only. Paused single-post routines stay paused (their content is in reels/grid_queue.json). Stories stay free (daily routine).
 
 ## 6. Posting tools and accounts
 - **Windsor** (Instagram, free plan, 1 account): connector `instagram`, account **17841447657748130**.
@@ -126,13 +127,13 @@ Other routines, not made by this chat: Bank application status trig_01CvTaZMb4uE
 - **20 Dec:** nothing posted (the chat was idle). The 20 Dec stories, cards, Saros reel, weekly review and remake build were all missed.
 
 **Next 3 posts in grid order (not posted, waiting for his OK):**
-1. **Availability:** card 01_daytona_panda (AED 140,000, matches the store).
+1. **Availability:** card 01_daytona_panda (AED 140,000, matches the store). The AED 132,000 Panda story was a one-off special price; the card stays at AED 140,000.
 2. **Knowledge:** sky_dweller_saros reel (AED 93,000, matches the store).
 3. **Face:** remake_airport (his avatar). **It needs a new Face-style cover first** (his face + watches, yellow highlight bar, "FORMER ROLEX EMPLOYEE").
 
 ## 8. Unfinished
 - Build the Face cover template, then remake the covers of the Face reels (7 remakes, Rainbow, hidden crown, Datejust box & papers).
-- Replace the single-post routines with one set-of-3 routine, and pause trig_01YH25TDaNDr12P5Mewyvu1E (single cards, still ON).
+- Grid routine waits until the Face reel has a Face-style cover: nothing gets posted until then (Face cover style to confirm with Tarek).
 - Cards with outdated prices (re-render before use):
   - 05_royaloak_jumbo: card 360,000, store 368,650.
   - 13_daytona_green: card 309,000, store 300,000.
@@ -144,7 +145,7 @@ Other routines, not made by this chat: Bank application status trig_01CvTaZMb4uE
   - Draft pages are hidden, with noindex.
   - The sales page is in theme 162411380807, sections/rolex-guide-sales.liquid. That theme is not published.
   - Artifact: https://claude.ai/artifact/WZd1Ym2UfQx9NGqvEumWAV
-  - Waiting on him: publish the theme? Which paywall?
+  - Sales and welcome pages went LIVE on 19 Dec. Paywall = Whop. Nothing open here.
 - From before:
   - Prices for the batch-4 "price on request" watches.
   - Day-Date 128238-0105/-0128.
