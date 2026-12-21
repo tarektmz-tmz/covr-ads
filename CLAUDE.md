@@ -279,3 +279,8 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - EVERY reel ends with a guide line (spoken + on-screen end card + caption line "📘 Rolex Buying Guide: link in bio"). Order at the end: watch/availability line first, guide line LAST. Never state a guide price unless Tarek gives it.
 - Default spoken guide line: "I put every Rolex that makes money, and every one that loses it, in my Rolex Buying Guide. Link in bio." Match it to the topic using the guide chapters (hold value like a rock, full gold that pay you back, Datejust picks that make money, Rolex that lost their value, combinations that hurt resale, what to upgrade to).
 - Later (when followers grow): 2 reels a day of each type = 6 posts a day (2 Availability, 2 Knowledge, 2 Face).
+
+## MAIN RULE – GOALS (Tarek 21 Dec 2026, wins over everything else on content)
+- Every piece of content aims at 3 goals at once: 1) views, 2) new followers and watch buyers, 3) buyers of the Rolex Buying Guide. Each reel must push all 3.
+- Content NEVER stops: build back to back, always have the next sets ready.
+- Weekly loop: every week report what worked and what didn't (views, follows, DMs, guide clicks), then double down on the winners: change them a little (new hook, new watches, new background/cover) and repost in the same format.
