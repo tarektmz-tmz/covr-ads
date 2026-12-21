@@ -262,3 +262,10 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Face reels need a Face-style cover before they count as ready (none built yet).
 - Daytona Panda: the AED 132,000 story was a one-off special price. The card stays at AED 140,000.
 - Rolex Buying Guide: sales + welcome pages LIVE since 19 Dec; paywall = Whop. Not an open item.
+
+## Update 21 Dec 2026 (grid auto-post)
+- Tarek (21 Dec): the grid routine posts each full set of 3 BY ITSELF, with NO confirmation from him. This replaces "Before posting a set, show Tarek the 3 posts and get his OK".
+- Order stays Availability → Knowledge → Face. Post only when all 3 are ready.
+- Availability card: post it only if its price matches the LIVE Shopify store that day. If not, skip that card (don't change it) and use the next one in the queue. Tell him in one line which card was skipped.
+- Face covers: template reels/face_cover/build.py (avatar frame cut-out + 2 store watches, "FORMER ROLEX EMPLOYEE" on top, white headline + yellow bar). A Face reel counts as ready only after Tarek has seen and approved its cover style.
+- The grid routine trig_01PBgp5pyrqgdhEt1fQB4z2S fires into the OLD chat session_01VAmQ1VeZJes244cGQDfrLo. Its prompt can only be changed from that chat; it still says "show Tarek and wait". Update it there (or make a new one from this chat when allowed).
