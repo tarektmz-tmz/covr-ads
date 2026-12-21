@@ -272,3 +272,16 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - (21 Dec, later) DONE: new grid routine trig_01K5sWPUq2HLUVJ5HvHwokwS (auto-post, daily 19:37 Dubai) fires into THIS chat session_01VAmQ1Xjp8CiVKhcFJ62FDe. Old trig_01PBgp5pyrqgdhEt1fQB4z2S is PAUSED; don't restore it.
 - (21 Dec) SELF-CHECK RULE (Tarek): before sending him ANYTHING or posting anything, look at every image/video yourself first: layout balanced (no empty middle), all text inside the safe zone and the grid band, nothing cut off, and every STANDING RULE met (prices vs Shopify, no serials/phone numbers, right brand background, cover style per column). Only send it once it passes.
 - Face cover layout (approved direction 21 Dec): 2 store watches big in the centre, him small (head + shoulders) bottom right just above the headline, like his own Face reels.
+
+## Update 21 Dec 2026 (reels sell the watch AND the Rolex Buying Guide)
+- Goal of every reel (Tarek 21 Dec): 1) views, 2) watch buyers (DM/WhatsApp), 3) buyers for the Rolex Buying Guide (sales page advancewatchco.ae/pages/rolex-buying-guide, paywall Whop). The guide teaches people to think like a dealer: what makes money and what loses money.
+- Main content = his ranking reels and "this Rolex makes / loses money" reels (Face). Develop these first.
+- EVERY reel ends with a guide line (spoken + on-screen end card + caption line "📘 Rolex Buying Guide: link in bio"). Order at the end: watch/availability line first, guide line LAST. Never state a guide price unless Tarek gives it.
+- Default spoken guide line: "I put every Rolex that makes money, and every one that loses it, in my Rolex Buying Guide. Link in bio." Match it to the topic using the guide chapters (hold value like a rock, full gold that pay you back, Datejust picks that make money, Rolex that lost their value, combinations that hurt resale, what to upgrade to).
+- Later (when followers grow): 2 reels a day of each type = 6 posts a day (2 Availability, 2 Knowledge, 2 Face).
+
+## MAIN RULE – GOALS (Tarek 21 Dec 2026, wins over everything else on content)
+- Every piece of content aims at 3 goals at once: 1) views, 2) new followers and watch buyers, 3) buyers of the Rolex Buying Guide. Each reel must push all 3.
+- Content NEVER stops: build back to back, always have the next sets ready.
+- Weekly loop: every week report what worked and what didn't (views, follows, DMs, guide clicks), then double down on the winners: change them a little (new hook, new watches, new background/cover) and repost in the same format.
+- (21 Dec) Weekly review moved to THIS chat: trig_0155Gc9QQ7jdcPCbqGjeUeeE (Sun 09:47 Dubai, report + double down). Old trig_01GhkYb5jpQGEPi1CFdWA382 is PAUSED.
