@@ -52,9 +52,12 @@ cv.alpha_composite(me, ME_POS)
 
 # Rolex crown + wordmark, wide, under "FORMER ROLEX EMPLOYEE" (no circle)
 lg = Image.open('/home/user/covr-ads/reels/publish/awc-logo4-rolex.png').convert('RGBA'); lg = lg.crop(lg.getbbox())
-LW = 420; lg = lg.resize((LW, round(lg.height * LW / lg.width)), Image.LANCZOS); ly = 352
-gl = Image.new('L', (W, H), 0); ImageDraw.Draw(gl).ellipse((W / 2 - LW * .7, ly - 40, W / 2 + LW * .7, ly + lg.height + 40), fill=150)
-cv.alpha_composite(Image.composite(Image.new('RGBA', (W, H), (245, 232, 205, 255)), Image.new('RGBA', (W, H), 0), gl.filter(ImageFilter.GaussianBlur(60))))
+LW = 340; lg = lg.resize((LW, round(lg.height * LW / lg.width)), Image.LANCZOS); ly = 362
+# white box behind the logo (Tarek 21 Dec), soft shadow
+PX, PY = 46, 22; bx0, by0, bx1, by1 = (W - LW) // 2 - PX, ly - PY, (W + LW) // 2 + PX, ly + lg.height + PY
+shd = Image.new('L', (W, H), 0); ImageDraw.Draw(shd).rounded_rectangle((bx0, by0 + 8, bx1, by1 + 8), radius=18, fill=140)
+cv.alpha_composite(Image.composite(Image.new('RGBA', (W, H), (0, 0, 0, 255)), Image.new('RGBA', (W, H), 0), shd.filter(ImageFilter.GaussianBlur(14))))
+ImageDraw.Draw(cv).rounded_rectangle((bx0, by0, bx1, by1), radius=18, fill=(255, 255, 255))
 cv.alpha_composite(lg, ((W - LW) // 2, ly))
 print('logo y', ly, '->', ly + lg.height)
 
