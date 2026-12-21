@@ -39,3 +39,11 @@ Weak: history reels (Royal Oak 3.6K, meteorite 3.7K, CIA 3.0K, buy borrow die 2.
 - Face: "Former Rolex employee" insider lists and rankings (value, availability, first Rolex, checks).
 - Knowledge: one feature explained on a popular watch (bezel, tachymeter), and "the N best <model>" with store prices.
 - Availability: Rolex under ~AED 120K beat Patek/AP by 2-10x.
+
+## All-time (Tarek's Instagram dashboard screenshots, 21 Dec)
+FACE, his own filmed videos (summer): never buy at retail 573K (3.1K shares) · lose money the second 482K (1.4K follows) · going up in value 477K (1K follows) · lost their value 464K · make you money 433K (1.5K follows, most) · ranking availability tier list 398K · first Rolex 108K · availability at retail 97K · 4 to make money 84K · 3 Datejust that never lose value 80K · 4 going down in price 79K · 10 in-demand Day-Dates 74K · under $20K 49K/43K.
+FACE, HeyGen avatar redos of the same topics (Nov): always going up 27K · never buy 13K · lost value 6.3K. Airport 122K and first Rolex 102K were the avatar exceptions.
+=> Money/value topics with his REAL face are the account's engine (5 posts over 430K). Avatar redos of them got 5-20x less.
+KNOWLEDGE: Pepsi bezel 249K, 5 best Datejust 137K, then 6-22K. History reels 2-3K.
+AVAILABILITY: Datejust 126334 card 7.5K viewers, Day-Date 228235 2.8K, others ~1K.
+Audience (90 days): 9,306 followers, 92% men, 35-44 biggest (37.5%). US 22.9%, India 9.4%, UAE 7.9%; Dubai top city 5.5%.
