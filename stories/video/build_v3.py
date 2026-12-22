@@ -57,10 +57,10 @@ def price_tile(lab, num, fl, w=440, h=138):
     nf = F('ExtraBold', 52); tw = fl.width + 14 + nf.getlength(num); x = P + (w - tw) / 2
     im.alpha_composite(fl, (int(x), P + 60)); d.text((x + fl.width + 14, P + 50), num, font=nf, fill=INK); return im
 def avail_pill():
-    f = F('ExtraBold', 32); txt = 'AVAILABLE'; sp = 8
-    tw = sum(f.getlength(ch) for ch in txt) + sp * (len(txt) - 1); w, h = int(tw + 72), 64
-    im = Image.new('RGBA', (w, h), 0); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 0, w - 1, h - 1), 32, fill=GREEN)
-    spaced(d, w / 2 + 4, 13, txt, f, (255, 255, 255), sp); return im
+    f = F('ExtraBold', 42); txt = 'AVAILABLE NOW'; sp = 7
+    tw = sum(f.getlength(ch) for ch in txt) + sp * (len(txt) - 1); w, h = int(tw + 90), 82
+    im = Image.new('RGBA', (w, h), 0); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 0, w - 1, h - 1), 41, fill=GREEN)
+    spaced(d, w / 2 + 3, 15, txt, f, (255, 255, 255), sp); return im
 def place(fr, im, cx, cy, s=1.0, a=1.0):
     if s <= .01 or a <= .01: return
     if abs(s - 1) > .005: im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.BICUBIC)
@@ -127,7 +127,7 @@ def build(sid):
             place(fr, im, x, y, sc)
         k = t - TA  # AVAILABLE pill pops in its card place, then CTA
         if k >= 0:
-            place(fr, pill, 540, 392, pop(k / .35))
+            place(fr, pill, 540, 384, pop(k / .35))
             e = ease((k - .3) / .5)
             if e > 0:
                 for txt, ff, col, yy in [('DM to order · WhatsApp in bio', F('ExtraBold', 27), INK, 1618),
