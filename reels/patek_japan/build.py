@@ -39,6 +39,13 @@ T = []; t = 0
 for sc, txt in LINES:
     d = len(txt.split()) / WPS + .35; T.append((sc, txt, t, t + d)); t += d
 DUR = t + 1.0
+AV = os.environ.get('AV')  # final: his HeyGen voice + faded cut-out bottom right
+if AV:
+    import json as _j
+    S = _j.load(open(D + '/starts.json')) + [89.56 + .4]
+    T = [(sc, txt, S[i], S[i + 1]) for i, (sc, txt) in enumerate(LINES)]; DUR = S[-1]
+    CUT = os.environ.get('CUT', '/tmp/claude-0/s/761297756048/scratchpad/cut')
+    AVW = 540; AVX, AVY = 520, H - round(620 * AVW / 640)
 
 def ease(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
 def kb(name, k, dark=.28):  # ken burns background, darkened
@@ -163,9 +170,17 @@ def chunks(txt, n=7):
         w = part.split(); k = max(1, -(-len(w) // n)); m = -(-len(w) // k)
         out += [' '.join(w[i:i + m]) for i in range(0, len(w), m)]
     return out
-def caption(fr, txt, k, dur):
-    cs = chunks(txt); wc = np.cumsum([len(c.split()) for c in cs]) / len(txt.split()); i = min(int(np.searchsorted(wc, k / dur, side='right')), len(cs) - 1); s = cs[i]
-    d = ImageDraw.Draw(fr); f = F('ExtraBold', 50); y = 1450
+WST = None
+def caption(fr, txt, k, dur, a0=None):
+    global WST
+    cs = chunks(txt); wc = np.cumsum([len(c.split()) for c in cs]) / len(txt.split())
+    p = k / dur
+    if AV and a0 is not None:  # follow his real voice (whisper word starts)
+        if WST is None: import json as _j; WST = np.array([w[1] for w in _j.load(open(D + '/words.json'))])
+        inl = WST[(WST >= a0 - .05) & (WST < a0 + dur - .05)]
+        p = (np.sum(inl <= a0 + k) - .5) / max(len(inl), 1)
+    i = min(int(np.searchsorted(wc, p, side='right')), len(cs) - 1); s = cs[i]
+    d = ImageDraw.Draw(fr); f = F('ExtraBold', 50); y = 1230 if AV else 1450
     lines = []; cur = ''
     for wd in s.split():
         tt = (cur + ' ' + wd).strip()
@@ -226,7 +241,13 @@ def frame(t):
         fr = kb(BGS[sc], k / max(L, 1)); scene(fr, sc, k, L)
     if k < .3 and i > 0:  # quick fade from black between scenes
         fr = Image.blend(Image.new('RGBA', fr.size, (0, 0, 0, 255)), fr, .35 + .65 * k / .3)
-    caption(fr, txt, k, b - a); return fr
+    if AV:
+        fi = min(int(t * 30), NCUT - 1)
+        av = Image.open(f'{CUT}/{fi:05d}.png'); av = av.resize((AVW, round(av.height * AVW / av.width)), Image.LANCZOS)
+        fr.alpha_composite(av, (AVX, AVY))
+    if not (AV and sc == 'watch'): caption(fr, txt, k, b - a, a)
+    return fr
+if AV: NCUT = len(os.listdir(CUT))
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else D + '/preview.mp4'
     if len(sys.argv) > 2:
@@ -234,6 +255,6 @@ if __name__ == '__main__':
         sys.exit()
     tmp = D + '/_fr'; os.makedirs(tmp, exist_ok=True)
     for f in range(int(DUR * FPS)): frame(f / FPS).convert('RGB').save(f'{tmp}/{f:05d}.jpg', quality=90)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{tmp}/%05d.jpg', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{tmp}/%05d.jpg', *(['-i', D + '/voice.m4a', '-shortest'] if AV else ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest']),
                     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '21', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', out], check=True)
     subprocess.run(['rm', '-rf', tmp]); print(out, round(DUR, 1), 's')

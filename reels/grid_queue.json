@@ -57,6 +57,11 @@
       "name": "hairspring",
       "status": "ready",
       "price_check": "Explorer II 226570 white AED 45,000"
+    },
+    {
+      "name": "patek_japan_part1",
+      "status": "building",
+      "note": "His HeyGen avatar (Lounge green) + voice; Patek photos. Caption/cover pending."
     }
   ],
   "face": [
@@ -74,27 +79,33 @@
     },
     {
       "name": "remake_pepsi_bezel",
-      "status": "needs_face_cover"
+      "status": "ready",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
     },
     {
       "name": "remake_top5_first_rolex",
-      "status": "needs_face_cover"
+      "status": "ready",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
     },
     {
       "name": "remake_datejust_top5",
-      "status": "needs_face_cover"
+      "status": "ready",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
     },
     {
       "name": "remake_dont_just_make_money",
-      "status": "needs_face_cover"
+      "status": "ready",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
     },
     {
       "name": "remake_four_checks",
-      "status": "needs_face_cover"
+      "status": "ready",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
     },
     {
       "name": "remake_always_going_up",
-      "status": "needs_face_cover"
+      "status": "ready",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
     },
     {
       "name": "daytona_rainbow_avatar",
