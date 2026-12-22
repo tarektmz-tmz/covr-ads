@@ -190,7 +190,7 @@ def caption(fr, txt, k, dur, a0=None):
     for j, ln in enumerate(lines):
         x = (W - d.textlength(ln, font=f)) / 2
         for ox, oy in [(3, 3), (0, 3)]: d.text((x + ox, y + j * 64 + oy), ln, font=f, fill=(0, 0, 0, 160))
-        d.text((x, y + j * 64), ln, font=f, fill=WHITE)
+        d.text((x, y + j * 64), ln, font=f, fill=WHITE, stroke_width=4 if AV else 0, stroke_fill=(0, 0, 0))
 
 # ---- Tarek 22 Dec: use the reference photos (cleaned by clean.py: no Instagram UI, captions or logo)
 PH = {i: Image.open(f'{D}/photos/{i:02d}.jpg').convert('RGB') for i in range(1, 12)}

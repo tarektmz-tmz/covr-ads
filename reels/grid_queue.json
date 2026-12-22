@@ -39,6 +39,12 @@
       "date": "2026-12-22"
     },
     {
+      "name": "patek_japan_part1",
+      "status": "ready",
+      "note": "His HeyGen avatar (Lounge green 13bb0235ac326e3c6e6a6c4d6dc70582) + voice; Patek photos; Tarek asked 22 Dec to schedule it",
+      "price_check": "Patek Nautilus 5712/1A-001 AED 800,700 (product 7259887861831)"
+    },
+    {
       "name": "rm27_04_strings",
       "status": "ready",
       "price_check": "none in caption"
@@ -57,11 +63,6 @@
       "name": "hairspring",
       "status": "ready",
       "price_check": "Explorer II 226570 white AED 45,000"
-    },
-    {
-      "name": "patek_japan_part1",
-      "status": "building",
-      "note": "His HeyGen avatar (Lounge green) + voice; Patek photos. Caption/cover pending."
     }
   ],
   "face": [
