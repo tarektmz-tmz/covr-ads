@@ -311,3 +311,12 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 
 ## Update 22 Dec 2026 (video stories v3 APPROVED)
 - Tarek approved video story v3: stories/video/build_v3.py → stories/video/v3_day<K>_<n>.mp4 (13 s, no music). Each box pops in front of the watch then slides to its place on the AVAILABLE card (Condition → Included → Warranty/Brand → AED rolls up → USD rolls up → big "AVAILABLE NOW" pill + CTA); last frame = the card. Stories now post these videos (create_story video_url). If a price changes: rebuild that video (python3 build_v3.py day<K>_<n>) AND re-render the card. v1 (day*.mp4) and v2 (v2_*.mp4) are rejected; never post them.
+
+## Update 22 Dec 2026 (schedules moved to chat 04, posts spaced)
+- Why posts stopped 21-22 Dec: every schedule fired into the main chat (session_01VAmQ1Xjp8CiVKhcFJ62FDe), which scheduled tasks can't reach (ACCESS_DENIED). They are now in chat 04 (session_01VAmQ1VeZJes244cGQDfrLo):
+  - Grid set trig_01HXmPYnxbE4JbFJXLAvKCQd: card 17:37, Knowledge reel 19:37, Face reel 21:37 Dubai (Tarek: 1-2 h between posts).
+  - Video stories v3 + comments trig_01N5tXax61irXCVGgaqFv5tw (12:17).
+  - Weekly review trig_01Rd3VukwmDdEg1WXKQupcNV (Sun 09:47). Remake build trig_01776SmksZYDY2KJWCoJfivu (05:52).
+  - Disabled (main chat, dead): trig_01K5sWPUq2HLUVJ5HvHwokwS, trig_013i8qSJFBHXWY71KsnHv466, trig_0197T3m6DHvEtNbgH3LUcmXC, trig_0155Gc9QQ7jdcPCbqGjeUeeE.
+- Never create a schedule that fires into the main chat.
+- 22 Dec set posted by hand: Panda card 18103510718659287, Saros 18107566319382514, Airport 17919256743581193 (+ Metricool TikTok/YouTube/Threads).
