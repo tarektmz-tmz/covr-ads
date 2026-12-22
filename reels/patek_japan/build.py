@@ -176,11 +176,54 @@ def caption(fr, txt, k, dur):
         x = (W - d.textlength(ln, font=f)) / 2
         for ox, oy in [(3, 3), (0, 3)]: d.text((x + ox, y + j * 64 + oy), ln, font=f, fill=(0, 0, 0, 160))
         d.text((x, y + j * 64), ln, font=f, fill=WHITE)
+
+# ---- Tarek 22 Dec: use the reference photos (cleaned by clean.py: no Instagram UI, captions or logo)
+PH = {i: Image.open(f'{D}/photos/{i:02d}.jpg').convert('RGB') for i in range(1, 12)}
+SHOTS = {'title': [(0, 1)], 'closed': [(0, 2)], 'register': [(0, 3)], 'iwakura': [(0, 4)], 'patek': [(0, 5)],
+         'meiji': [(0, 6)], 'y1957': [(0, 7)], 'henri': [(0, 8), (.62, 9)], 'philippe': [(0, 10), (.6, 11)]}
+TOPG = (1 - np.linspace(0, 1, 640))[:, None] ** .9 * .93
+BOTG = np.clip((np.linspace(0, 1, 640)), 0, 1)[:, None] ** 1.2 * .85
+def photo_bg(i, p, top=True):
+    im = PH[i]; s = 1.0 + .07 * p; w, h = int(W * s), int(H * s)
+    im = im.resize((w, h), Image.BICUBIC).crop(((w - W) // 2, int((h - H) * .4), (w - W) // 2 + W, int((h - H) * .4) + H))
+    a = np.asarray(im).astype(np.float32)
+    if top: a[:640] *= (1 - TOPG)[..., None] if TOPG.ndim == 2 else 1
+    a[-640:] *= (1 - BOTG)[..., None]
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert('RGBA')
+def toplabel(fr0, k, label, name=None, sub=None, year=None):
+    fr = Image.new('RGBA', (W, H), (0, 0, 0, 0)); _toplabel(fr, k, label, name, sub, year)
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sh.putalpha(fr.getchannel('A').filter(ImageFilter.GaussianBlur(9)).point(lambda v: min(255, v * 2)))
+    fr0.alpha_composite(sh); fr0.alpha_composite(fr)
+def _toplabel(fr, k, label, name=None, sub=None, year=None):
+    d = ImageDraw.Draw(fr); e = ease(k / .6); a = int(255 * e); y = 262 + 20 * (1 - e)
+    if year: ctext(d, y - 20, year, OSW(150), GOLD, a); y += 165
+    if label: ctext(d, y, label, F('SemiBold', 26), GOLD, a, 6); y += 48
+    if name: ctext(d, y, name, SER(64, True), WHITE, a); y += 78
+    if sub: ctext(d, y, sub, SER(36), CREAM, int(255 * ease((k - .4) / .6)))
+LABELS = {
+    'closed': lambda fr, k: toplabel(fr, k, 'JAPAN · 1850s', 'Samurai & tradition', 'closed to the Western world'),
+    'register': lambda fr, k: toplabel(fr, k, 'WATCH REGISTER · FROM 1867', 'The first known contact'),
+    'iwakura': lambda fr, k: toplabel(fr, k, 'THE IWAKURA DELEGATION', 'Tomomi Iwakura', 'Ambassador Extraordinary and Plenipotentiary', '1873'),
+    'patek': lambda fr, k: toplabel(fr, k, 'THEIR GUIDE IN GENEVA', 'Antoine Norbert de Patek', 'founder of the manufacture'),
+    'meiji': lambda fr, k: toplabel(fr, k, 'WORN BY', 'The Meiji Emperor'),
+    'y1957': lambda fr, k: toplabel(fr, k, 'OFFICIAL DISTRIBUTION BEGINS', None, 'almost a century later', '1957'),
+    'henri': lambda fr, k: toplabel(fr, k, 'OWNER & PRESIDENT', 'Henri Stern', 'with his wife Elin'),
+    'philippe': lambda fr, k: toplabel(fr, k, 'HIS SON', 'Philippe Stern', 'first ever visit to Japan'),
+}
 def frame(t):
     for i, (sc, txt, a, b) in enumerate(T):
         if a <= t < b or i == len(T) - 1: break
-    k = t - a; fr = kb(BGS[sc], min(1, t / DUR * 4 % 1 if False else k / max(b - a, 1)))
-    scene(fr, sc, k, b - a)
+    k = t - a; L = b - a
+    if sc in SHOTS:
+        j = max(n for n, (st, _) in enumerate(SHOTS[sc]) if k >= st * L); st, pi = SHOTS[sc][j]
+        st0 = st * L; en = SHOTS[sc][j + 1][0] * L if j + 1 < len(SHOTS[sc]) else L
+        fr = photo_bg(pi, (k - st0) / max(en - st0, 1), top=sc != 'title')
+        if sc in LABELS: LABELS[sc](fr, k)
+        if j > 0 and k - st0 < .25: fr = Image.blend(Image.new('RGBA', fr.size, (0, 0, 0, 255)), fr, .4 + .6 * (k - st0) / .25)
+    elif sc == 'tokyo':
+        fr = Image.blend(photo_bg(9, k / L).filter(ImageFilter.GaussianBlur(6)), Image.new('RGBA', (W, H), (8, 6, 4, 255)), .55); scene(fr, sc, k, L)
+    else:
+        fr = kb(BGS[sc], k / max(L, 1)); scene(fr, sc, k, L)
     if k < .3 and i > 0:  # quick fade from black between scenes
         fr = Image.blend(Image.new('RGBA', fr.size, (0, 0, 0, 255)), fr, .35 + .65 * k / .3)
     caption(fr, txt, k, b - a); return fr
