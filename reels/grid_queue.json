@@ -1,105 +1,116 @@
 {
- "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
- "availability": {
-  "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
-  "order": [
-   "01_daytona_panda",
-   "05_royaloak_jumbo",
-   "13_daytona_green",
-   "08_aquanaut_5168g",
-   "02_aquanaut_5167a",
-   "12_royaloak_chrono_green",
-   "06_daydate_iceblue",
-   "14_offshore_diver_khaki",
-   "09_nautilus_5811",
-   "04_offshore_26238st",
-   "07_gmt_sprite",
-   "03_nautilus_5711",
-   "11_gmt_pepsi",
-   "10_daydate_olive"
+  "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
+  "availability": {
+    "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
+    "order": [
+      "01_daytona_panda",
+      "05_royaloak_jumbo",
+      "13_daytona_green",
+      "08_aquanaut_5168g",
+      "02_aquanaut_5167a",
+      "12_royaloak_chrono_green",
+      "06_daydate_iceblue",
+      "14_offshore_diver_khaki",
+      "09_nautilus_5811",
+      "04_offshore_26238st",
+      "07_gmt_sprite",
+      "03_nautilus_5711",
+      "11_gmt_pepsi",
+      "10_daydate_olive"
+    ],
+    "needs_rerender": {
+      "05_royaloak_jumbo": "card 360,000 vs store 368,650 (21 Dec)",
+      "13_daytona_green": "card 309,000 vs store 300,000 (21 Dec)"
+    },
+    "posted": [
+      {
+        "id": "01_daytona_panda",
+        "media_id": "18103510718659287",
+        "date": "2026-12-22"
+      }
+    ]
+  },
+  "knowledge": [
+    {
+      "name": "sky_dweller_saros",
+      "status": "posted",
+      "price_check": "Sky-Dweller 336934 black Jubilee AED 93,000",
+      "media_id": "18107566319382514",
+      "date": "2026-12-22"
+    },
+    {
+      "name": "rm27_04_strings",
+      "status": "ready",
+      "price_check": "none in caption"
+    },
+    {
+      "name": "rootbeer_vs_seadweller",
+      "status": "ready",
+      "price_check": "126711CHNR and 126603 AED 85,000 each"
+    },
+    {
+      "name": "landdweller_vs_skydweller",
+      "status": "ready",
+      "price_check": "owner: post unchanged, no price check"
+    },
+    {
+      "name": "hairspring",
+      "status": "ready",
+      "price_check": "Explorer II 226570 white AED 45,000"
+    }
   ],
-  "needs_rerender": {
-   "05_royaloak_jumbo": "card 360,000 vs store 368,650 (21 Dec)",
-   "13_daytona_green": "card 309,000 vs store 300,000 (21 Dec)"
-  }
- },
- "knowledge": [
-  {
-   "name": "sky_dweller_saros",
-   "status": "ready",
-   "price_check": "Sky-Dweller 336934 black Jubilee AED 93,000"
-  },
-  {
-   "name": "rm27_04_strings",
-   "status": "ready",
-   "price_check": "none in caption"
-  },
-  {
-   "name": "rootbeer_vs_seadweller",
-   "status": "ready",
-   "price_check": "126711CHNR and 126603 AED 85,000 each"
-  },
-  {
-   "name": "landdweller_vs_skydweller",
-   "status": "ready",
-   "price_check": "owner: post unchanged, no price check"
-  },
-  {
-   "name": "hairspring",
-   "status": "ready",
-   "price_check": "Explorer II 226570 white AED 45,000"
-  }
- ],
- "face": [
-  {
-   "name": "remake_airport",
-   "status": "ready",
-   "note": "Face cover approved by Tarek 21 Dec (reels/face_cover/build.py v8)"
-  },
-  {
-   "name": "remake_ranking_availability",
-   "status": "ready",
-   "note": "Built 21 Dec by remake task (commit 9451925); Face cover via build.py, self-checked 21 Dec; guide line G3 'Comment ROLEX' (end card + caption)"
-  },
-  {
-   "name": "remake_pepsi_bezel",
-   "status": "needs_face_cover"
-  },
-  {
-   "name": "remake_top5_first_rolex",
-   "status": "needs_face_cover"
-  },
-  {
-   "name": "remake_datejust_top5",
-   "status": "needs_face_cover"
-  },
-  {
-   "name": "remake_dont_just_make_money",
-   "status": "needs_face_cover"
-  },
-  {
-   "name": "remake_four_checks",
-   "status": "needs_face_cover"
-  },
-  {
-   "name": "remake_always_going_up",
-   "status": "needs_face_cover"
-  },
-  {
-   "name": "daytona_rainbow_avatar",
-   "status": "needs_face_cover",
-   "note": "video daytona_rainbow_avatar_reel_9x16.mp4, caption daytona_rainbow_caption.txt"
-  },
-  {
-   "name": "hidden_crown",
-   "status": "needs_face_cover",
-   "note": "video hidden_crown_reel_9x16.mp4, no caption file checked"
-  },
-  {
-   "name": "datejust_box_papers",
-   "status": "needs_face_cover",
-   "note": "his own video"
-  }
- ],
- "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)"
+  "face": [
+    {
+      "name": "remake_airport",
+      "status": "posted",
+      "note": "Face cover approved by Tarek 21 Dec (reels/face_cover/build.py v8)",
+      "media_id": "17919256743581193",
+      "date": "2026-12-22"
+    },
+    {
+      "name": "remake_ranking_availability",
+      "status": "ready",
+      "note": "Built 21 Dec by remake task (commit 9451925); Face cover via build.py, self-checked 21 Dec; guide line G3 'Comment ROLEX' (end card + caption)"
+    },
+    {
+      "name": "remake_pepsi_bezel",
+      "status": "needs_face_cover"
+    },
+    {
+      "name": "remake_top5_first_rolex",
+      "status": "needs_face_cover"
+    },
+    {
+      "name": "remake_datejust_top5",
+      "status": "needs_face_cover"
+    },
+    {
+      "name": "remake_dont_just_make_money",
+      "status": "needs_face_cover"
+    },
+    {
+      "name": "remake_four_checks",
+      "status": "needs_face_cover"
+    },
+    {
+      "name": "remake_always_going_up",
+      "status": "needs_face_cover"
+    },
+    {
+      "name": "daytona_rainbow_avatar",
+      "status": "needs_face_cover",
+      "note": "video daytona_rainbow_avatar_reel_9x16.mp4, caption daytona_rainbow_caption.txt"
+    },
+    {
+      "name": "hidden_crown",
+      "status": "needs_face_cover",
+      "note": "video hidden_crown_reel_9x16.mp4, no caption file checked"
+    },
+    {
+      "name": "datejust_box_papers",
+      "status": "needs_face_cover",
+      "note": "his own video"
+    }
+  ],
+  "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)"
 }
