@@ -201,3 +201,23 @@ Paused, don't restore: trig_01HXmPYnxbE4JbFJXLAvKCQd, trig_01N5tXax61irXCVGgaqFv
 - Cards re-made at live store prices: 13_daytona_green AED 300,000, 05_royaloak_jumbo AED 368,650 (next after 08_aquanaut_5168g). 02_aquanaut_5167a was already right (AED 398,000).
 - reels/cards/build.py: `python3 reels/cards/build.py <ID> ...` re-makes only those cards; captions keep the "📍 Dubai, UAE" line.
 - Queue: reels/grid_queue.json. Waiting for Tarek: prices in remake_never_buy_retail (on hold) and remake_always_going_up.
+
+## 11. Top 10 redo plan to mid-January (added 23 Dec, for chat 05)
+- **Insights:** reels/remakes/INSIGHTS_23dec.md has the account numbers, new followers a day, the audience, every post of the last 30 days ranked by views (views, reach, likes, comments, saves, shares, media id), the all-time top 18, and what wins.
+- **Top 10 to redo:** reels/remakes/queue.json → `redo_top10`, with rank, original views, column, existing remake, redo plan, suggested slot, price OK needed and status. Each reel has a file in reels/remakes/scripts/NN_<key>.md with the full original script, word for word, plus the redo rules.
+  1. Never buy at retail, 573K: 30 Dec, after Tarek OKs prices
+  2. Lose money when you walk out, 482K: 31 Dec
+  3. Always going up, 477K: 3 Jan
+  4. Lost their value, 464K: 1 Jan
+  5. Make you money, 433K: 2 Jan
+  6. Ranking availability, 398K: 4 Jan
+  7. Pepsi bezel, 257K: Knowledge bezel series from 30 Dec
+  8. 5 best Datejust, 147K: Knowledge "5 best" series from 31 Dec
+  9. Airport, 122K: 5 Jan
+  10. First Rolex, 108K: 6 Jan
+- **Order:**
+  - The 6 built Face remakes left run 24–29 Dec. Today's 23 Dec Face is remake_top5_first_rolex.
+  - Then the redo round. From 7 to 15 Jan: the long_game and ranking_12_tier_list remakes, the face_scripts_v1 avatar scripts, and 2nd variants of each week's winners.
+- **Every new HeyGen render:** tell Tarek the exact credit cost first and wait for his yes. About 410 credits are left, and they reset 10 Jan.
+- **Prices:** every price in the old scripts is OLD and never reused. Store prices come from Shopify; boutique and market prices only from Tarek.
+- **Routines:** not changed.

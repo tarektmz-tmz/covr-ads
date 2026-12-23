@@ -79,5 +79,143 @@
    "source": "origin/claude/relaxed-curie-4cx06p:reels/publish/ranking_availability_12_4x5.mp4 / HeyGen 1618b1737884de1f50f7b93a79933e5b+a474bf2ef7e59bd1bd89005561221064+eb8d9d2b3eaa1b8f55a5a9f76da0a433",
    "status": "todo"
   }
- ]
+ ],
+ "redo_top10": {
+  "made": "23 Dec 2026",
+  "insights": "reels/remakes/INSIGHTS_23dec.md",
+  "rule": "Top 10 posts of all time by views, each with its full original script in reels/remakes/scripts/. The built remakes in reels/grid_queue.json post first (Face slot to about 30 Dec). This redo round fills the Face and Knowledge slots from 31 Dec to mid-January. New HeyGen renders need Tarek's yes on the exact cost. Prices come from Shopify (store) or Tarek (boutique/market); old prices in the scripts are never reused.",
+  "items": [
+   {
+    "rank": 1,
+    "key": "never_buy_retail",
+    "title": "5 Rolex you should never buy at retail",
+    "original_views": "573K (summer, real face; 3.1K shares)",
+    "column": "Face",
+    "script_file": "reels/remakes/scripts/01_never_buy_retail.md",
+    "existing": "remake_never_buy_retail (built 23 Dec from the Nov avatar redo; status needs_price_ok)",
+    "redo_plan": "New 2027 list in the same 5-item structure. Old boutique/market prices are never reused: Tarek gives boutique + market prices, store price from Shopify.",
+    "suggested_slot": "30 Dec (only after Tarek OKs prices; else swap with #4)",
+    "needs_price_ok": true,
+    "status": "todo"
+   },
+   {
+    "rank": 2,
+    "key": "lose_money_walk_out",
+    "title": "You lose money the second you walk out",
+    "original_views": "482K (summer, real face; 1.4K follows)",
+    "column": "Face",
+    "script_file": "reels/remakes/scripts/02_lose_money_walk_out.md",
+    "existing": "none yet",
+    "redo_plan": "New HeyGen avatar render, same structure (\"you lose $X the second you walk out\" x5), new watches where possible; every price from Tarek/Shopify.",
+    "suggested_slot": "31 Dec",
+    "needs_price_ok": true,
+    "status": "todo"
+   },
+   {
+    "rank": 3,
+    "key": "always_going_up",
+    "title": "5 Rolex always going up in value",
+    "original_views": "477K (summer, real face; 1K follows)",
+    "column": "Face",
+    "script_file": "reels/remakes/scripts/03_always_going_up.md",
+    "existing": "remake_always_going_up (built, ready in grid Face queue, guide line G6; chat 05 asked Tarek to check its prices)",
+    "redo_plan": "After the remake posts: a 2027 version with new picks; boutique/market numbers from Tarek, store price from Shopify.",
+    "suggested_slot": "3 Jan",
+    "needs_price_ok": true,
+    "status": "todo"
+   },
+   {
+    "rank": 4,
+    "key": "lost_their_value",
+    "title": "6 Rolex that lost their value",
+    "original_views": "464K (summer, real face)",
+    "column": "Face",
+    "script_file": "reels/remakes/scripts/04_lost_their_value.md",
+    "existing": "none yet",
+    "redo_plan": "New avatar render, same 6-item structure, only the reasons he gave (no new specs); prices only if Tarek confirms. Watch line = a store watch that HOLDS value, then guide line.",
+    "suggested_slot": "1 Jan",
+    "needs_price_ok": false,
+    "status": "todo"
+   },
+   {
+    "rank": 5,
+    "key": "make_you_money",
+    "title": "These Rolex make you money and hold your money",
+    "original_views": "433K (summer, real face; 1.5K follows, the most of any post)",
+    "column": "Face",
+    "script_file": "reels/remakes/scripts/05_make_you_money.md",
+    "existing": "remake_dont_just_make_money (built from the Nov avatar trial, ready, guide line G1)",
+    "redo_plan": "After the remake posts: new avatar render of the same list (no prices in the script), new hook, store photos of each model.",
+    "suggested_slot": "2 Jan",
+    "needs_price_ok": false,
+    "status": "todo"
+   },
+   {
+    "rank": 6,
+    "key": "ranking_availability",
+    "title": "Ranking Rolex availability at retail, impossible to easy",
+    "original_views": "398K (summer, real face)",
+    "column": "Face",
+    "script_file": "reels/remakes/scripts/06_ranking_availability.md",
+    "existing": "remake_ranking_availability (built, ready, guide line G3); remake ranking_12_tier_list still todo (remake build routine)",
+    "redo_plan": "2027 tier list, new models, same impossible-to-easy format, no prices.",
+    "suggested_slot": "4 Jan",
+    "needs_price_ok": false,
+    "status": "todo"
+   },
+   {
+    "rank": 7,
+    "key": "pepsi_bezel",
+    "title": "Turn this bezel. The time stays, the city changes",
+    "original_views": "257K (9 Dec; best post of the last 30 days; 1,518 saves)",
+    "column": "Knowledge (original had no face; the remake has his face)",
+    "script_file": "reels/remakes/scripts/07_pepsi_bezel.md",
+    "existing": "remake_pepsi_bezel (built, ready in Face queue, guide line G8); related Knowledge reel pepsi_1954 (ready)",
+    "redo_plan": "Same \"how this bezel works\" format on other popular watches: Batman/Batgirl GMT, Submariner one-way bezel, Yacht-Master II, Daytona tachymeter v2. Facts only from real sources.",
+    "suggested_slot": "Knowledge slots from 30 Dec, one every 2-3 days",
+    "needs_price_ok": false,
+    "status": "todo"
+   },
+   {
+    "rank": 8,
+    "key": "datejust_top5",
+    "title": "The 5 best Rolex Datejust models",
+    "original_views": "147K (3 Dec; 980 shares)",
+    "column": "Face (remake) / Knowledge format",
+    "script_file": "reels/remakes/scripts/08_datejust_top5.md",
+    "existing": "remake_datejust_top5 (built, ready, guide line G4)",
+    "redo_plan": "\"5 best <model>\" series with live store prices: Submariner, Daytona, Day-Date, Datejust 36.",
+    "suggested_slot": "Knowledge slots from 31 Dec, alternating with bezel reels",
+    "needs_price_ok": true,
+    "status": "todo"
+   },
+   {
+    "rank": 9,
+    "key": "airport",
+    "title": "The one Rolex counter with no waiting list",
+    "original_views": "122K (24 Nov carousel); remake 76K on 22 Dec",
+    "column": "Face",
+    "script_file": "reels/remakes/scripts/09_airport.md",
+    "existing": "remake_airport (POSTED 22 Dec, 17919256743581193)",
+    "redo_plan": "Part 2 in January built only on facts from his own scripts (display watches, why you cannot buy a Panda).",
+    "suggested_slot": "5 Jan",
+    "needs_price_ok": false,
+    "status": "todo"
+   },
+   {
+    "rank": 10,
+    "key": "first_rolex",
+    "title": "Top 5 picks for your first Rolex",
+    "original_views": "108K (summer) / 102K (24 Nov carousel)",
+    "column": "Face",
+    "script_file": "reels/remakes/scripts/10_first_rolex.md",
+    "existing": "remake_top5_first_rolex (built, ready, guide line G7)",
+    "redo_plan": "Variants with store prices: \"first Rolex under AED 60,000\", \"first Rolex for her\".",
+    "suggested_slot": "6 Jan",
+    "needs_price_ok": true,
+    "status": "todo"
+   }
+  ],
+  "schedule": "Face 21:37 slot: built remakes 23-29 Dec (top5_first_rolex 23 Dec, then datejust_top5, pepsi_bezel, four_checks, dont_just_make_money, ranking_availability, always_going_up). Redo round 30 Dec-6 Jan (dates per item). 7-15 Jan: remakes long_game + ranking_12_tier_list, then reels/scripts/face_scripts_v1.md avatar scripts and 2nd variants of the week winners. Knowledge 19:37 slot: patek_japan_part1, pepsi_1954, rm27, rootbeer, landdweller, hairspring (to ~29 Dec), then bezel + 5-best redos."
+ }
 }
