@@ -326,3 +326,8 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - PAUSED, don't restore: trig_01HXmPYnxbE4JbFJXLAvKCQd, trig_01N5tXax61irXCVGgaqFv5tw, trig_01776SmksZYDY2KJWCoJfivu, trig_01Rd3VukwmDdEg1WXKQupcNV (chat 04) and the chat 05 ones.
 - Double down: the airport remake got 75K views in its first day. Face queue is ordered by the original's views; each remake caption has its own guide line (guide_line in reels/grid_queue.json).
 - remake_never_buy_retail is on hold (needs_price_ok): boutique/market prices are from the old summer script.
+
+## Update 23 Dec 2026 (handover to "Advance Watch 05")
+- Full handover: HANDOVER.md (rewritten 23 Dec): every video with HeyGen ids, Instagram numbers, double-down plan, grid queue, build steps, open items.
+- New Knowledge reel pepsi_1954 (reference script, his voice + face, look F 3bc63f65111c38d65b0dcfd09d5ece29) is ready and queued after patek_japan_part1. Next avatar look: Lounge beige, then G, then A.
+- Knowledge reels now carry his face in the bottom-right corner (template reels/pepsi_1954/build.py). History reels without his face got only 2-6K views.
