@@ -46,6 +46,8 @@ else:
     for sc, txt in LINES:
         d = len(txt.split()) / WPS + .35; T.append((sc, txt, t, t + d)); t += d
     DUR = t + 1.0
+CUT = os.environ.get('CUT', '/tmp/claude-0/s/761297756048/scratchpad/cutp'); AVW = 500
+NCUT = len(os.listdir(CUT)) if VOICE and os.path.isdir(CUT) else 0
 BGS = {sc: BGN[i % len(BGN)] for i, (sc, _) in enumerate(LINES)}
 
 def ease(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
@@ -114,12 +116,12 @@ def scene(fr, sc, k, L):
     d = ImageDraw.Draw(fr)
     if sc == 'hook':
         e = ease(k / .7)
-        glow(fr, 540, 860, 360, e * (.7 + .3 * np.sin(k * 4)), LUME); put_watch(fr, 760, 540, 860, e)
+        glow(fr, 540, 770, 330, e * (.7 + .3 * np.sin(k * 4)), LUME); put_watch(fr, 680, 540, 770, e)
         d = ImageDraw.Draw(fr)
-        ctext(d, 190, '1954', OSW(210), WHITE, 255 * e)
+        ctext(d, 140, '1954', OSW(200), WHITE, 255 * e); label(d, 395, 'GMT-MASTER  ·  REF. 6542', 255 * ease((k - .6) / .5), CREAM)
         a = 255 * ease((k - 2.2) / .5); f = OSW(150)
-        for o in (8, 4): ctext(d, 1250 - o, 'RADIOACTIVE', f, (40, 120, 60), a * .5)
-        ctext(d, 1250, 'RADIOACTIVE', f, LUME, a); label(d, 1440, 'GMT-MASTER  ·  REF. 6542', a, CREAM)
+        for o in (8, 4): ctext(d, 1110 - o, 'RADIOACTIVE', f, (40, 120, 60), a * .5)
+        ctext(d, 1110, 'RADIOACTIVE', f, LUME, a)
     elif sc == 'panam':
         a0, b0 = (170, 820), (910, 820); p = ease((k - .2) / (L * .8))
         for P, n, t in [(a0, 'NEW YORK', '08:00'), (b0, 'PARIS', '14:00')]:
@@ -165,20 +167,20 @@ def scene(fr, sc, k, L):
             if p > 0: d.line(pts[:max(2, int(len(pts) * p) + 1)], fill=WHITE + (255,), width=6)
             ctext(d, 1180, 'BAKELITE CRACKED', F('Bold', 52), WHITE, 255 * ease((k - .8) / .5), 3)
         else:
-            kk = k - L * .45; trefoil(fr, 540, 800, 250, ease(kk / .5)); d = ImageDraw.Draw(fr)
-            ctext(d, 1110, 'RADIOACTIVE', OSW(140), LUME, 255 * ease((kk - .3) / .5))
-            ctext(d, 1290, 'RADIUM-226  ·  HALF-LIFE 1,600 YEARS', F('SemiBold', 30), CREAM, 255 * ease((kk - .7) / .5), 3)
+            kk = k - L * .45; trefoil(fr, 540, 760, 240, ease(kk / .5)); d = ImageDraw.Draw(fr)
+            ctext(d, 1040, 'RADIOACTIVE', OSW(140), LUME, 255 * ease((kk - .3) / .5))
+            ctext(d, 1220, 'RADIUM-226  ·  HALF-LIFE 1,600 YEARS', F('SemiBold', 30), CREAM, 255 * ease((kk - .7) / .5), 3)
     elif sc == 'alu':
         p = ease((k - .6) / 1.4); col = tuple(int((1 - p) * c0 + p * c1) for c0, c1 in zip((120, 70, 40), (170, 175, 180)))
         bezel(d, 540, 800, 300, 64, 255, col, col, nums=False)
         label(d, 360, 'WITHIN A FEW YEARS', 255 * ease(k / .5))
         ctext(d, 1180, 'BAKELITE  →  ALUMINIUM', F('Bold', 50), WHITE, 255 * ease((k - .8) / .6), 2)
     elif sc == 'colors':
-        p = ease(k / 1.0); bezel(d, 540, 800, 300, 70, 255 * p)
-        sx, sy = 540, 1220; ms = 255 * ease((k - 1) / .6)
+        p = ease(k / 1.0); bezel(d, 540, 760, 300, 70, 255 * p)
+        sx, sy = 540, 1140; ms = 255 * ease((k - 1) / .6)
         d.ellipse((sx - 40, sy - 40, sx + 40, sy + 40), fill=(255, 200, 80, int(ms)))
         mx, my = 540, 380; d.ellipse((mx - 40, my - 40, mx + 40, my + 40), fill=(220, 225, 240, int(ms))); d.ellipse((mx - 18, my - 52, mx + 58, my + 24), fill=(4, 8, 6, int(ms)))
-        ctext(d, 1300, 'BLUE = NIGHT  ·  RED = DAY', F('Bold', 44), WHITE, 255 * ease((k - 1.4) / .6), 3)
+        ctext(d, 1220, 'BLUE = NIGHT  ·  RED = DAY', F('Bold', 44), WHITE, 255 * ease((k - 1.4) / .6), 3)
     elif sc == 'pepsi':
         e = ease(k / .5); bezel(d, 540, 760, 260, 60, 150, nums=False)
         label(d, 380, 'COLLECTORS CALLED IT', 255 * e)
@@ -198,16 +200,16 @@ def scene(fr, sc, k, L):
         ctext(d, 200, 'CERACHROM', OSW(150), WHITE, 255 * e); label(d, 410, 'CERAMIC  ·  RED & BLUE  ·  ONE PIECE', 255 * ease((k - .5) / .5))
     elif sc == 'invent':
         e = ease(k / .6); bezel(d, 540, 780, 300, 76, 255 * e, rot=k * 18)
-        ctext(d, 1180, 'One piece.', F('Bold', 64), WHITE, 255 * ease((k - .4) / .5))
-        ctext(d, 1260, 'Two colours.', F('Bold', 64), WHITE, 255 * ease((k - .8) / .5))
+        ctext(d, 1130, 'One piece.', F('Bold', 64), WHITE, 255 * ease((k - .4) / .5))
+        ctext(d, 1210, 'Two colours.', F('Bold', 64), WHITE, 255 * ease((k - .8) / .5))
         label(d, 380, 'A NEW PROCESS, INVENTED BY ROLEX', 255 * e)
     elif sc == 'watch':
-        e = ease(k / .8); glow(fr, 540, 780, 380, e); rv = ease((k - .6) / 1.2)
-        put_watch(fr, 860, 540, 780, rv, sketch=1); d = ImageDraw.Draw(fr); a = 255 * ease((k - 1.2) / .6)
-        ctext(d, 1240, 'Rolex GMT-Master II "Pepsi"', F('Bold', 50), WHITE, a)
-        ctext(d, 1306, '126710BLRO  ·  Jubilee', F('Medium', 36), CREAM, a)
-        ctext(d, 1370, f'AED {PRICE_AED:,}  |  ${PRICE_USD:,}', F('Bold', 46), GOLD, a)
-        ctext(d, 1440, 'DUBAI  ·  AVAILABLE NOW', F('Bold', 34), CREAM, 255 * ease((k - 1.8) / .6), 3)
+        e = ease(k / .8); glow(fr, 540, 680, 360, e); rv = ease((k - .6) / 1.2)
+        put_watch(fr, 820, 540, 680, rv, sketch=1); d = ImageDraw.Draw(fr); a = 255 * ease((k - 1.2) / .6)
+        ctext(d, 1130, 'Rolex GMT-Master II "Pepsi"', F('Bold', 50), WHITE, a)
+        ctext(d, 1196, '126710BLRO  ·  Jubilee', F('Medium', 36), CREAM, a)
+        ctext(d, 1260, f'AED {PRICE_AED:,}  |  ${PRICE_USD:,}', F('Bold', 46), GOLD, a)
+        ctext(d, 1330, 'DUBAI  ·  AVAILABLE NOW', F('Bold', 34), CREAM, 255 * ease((k - 1.8) / .6), 3)
     elif sc == 'guide':
         e = ease(k / .6); ctext(d, 560, 'ROLEX BUYING GUIDE', F('Bold', 60), WHITE, 255 * e, 4)
         ctext(d, 650, 'what makes money · what loses it', F('Medium', 40), CREAM, 255 * ease((k - .4) / .6))
@@ -227,7 +229,7 @@ def caption(fr, txt, k, dur, a0):
         if WST is None: WST = np.array([w[1] for w in json.load(open(D + '/words.json'))])
         inl = WST[(WST >= a0 - .05) & (WST < a0 + dur - .05)]; p = (np.sum(inl <= a0 + k) - .5) / max(len(inl), 1)
     s = cs[min(int(np.searchsorted(wc, p, side='right')), len(cs) - 1)]
-    d = ImageDraw.Draw(fr); f = F('ExtraBold', 54); y = 1530
+    d = ImageDraw.Draw(fr); f = F('ExtraBold', 50); y = 1330 if VOICE else 1530
     lines = []; cur = ''
     for wd in s.split():
         tt = (cur + ' ' + wd).strip()
@@ -235,7 +237,7 @@ def caption(fr, txt, k, dur, a0):
         else: cur = tt
     lines.append(cur)
     for j, ln in enumerate(lines):
-        d.text((W / 2, y + j * 66), ln, font=f, fill=WHITE, anchor='ma', stroke_width=5, stroke_fill=(0, 0, 0))
+        d.text((W / 2, y + j * 62), ln, font=f, fill=WHITE, anchor='ma', stroke_width=5, stroke_fill=(0, 0, 0))
 
 def frame(t):
     for i, (sc, txt, a, b) in enumerate(T):
@@ -243,6 +245,10 @@ def frame(t):
     k = t - a; L = b - a
     fr = kb(BGS[sc], k / max(L, 1)); scene(fr, sc, k, L)
     if k < .25 and i > 0: fr = Image.blend(Image.new('RGBA', fr.size, (0, 0, 0, 255)), fr, .35 + .65 * k / .25)
+    if VOICE:
+        fi = min(int(t * 30), NCUT - 1)
+        av = Image.open(f'{CUT}/{fi:05d}.png'); av = av.resize((AVW, round(av.height * AVW / av.width)), Image.LANCZOS)
+        fr.alpha_composite(av, (W - AVW - 20, H - av.height))
     if sc not in ('watch', 'guide'): caption(fr, txt, k, L, a)
     return fr
 
