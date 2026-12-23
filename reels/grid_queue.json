@@ -80,39 +80,56 @@
    "date": "2026-12-22"
   },
   {
-   "name": "remake_ranking_availability",
-   "status": "ready",
-   "note": "Built 21 Dec by remake task (commit 9451925); Face cover via build.py, self-checked 21 Dec; guide line G3 'Comment ROLEX' (end card + caption)"
-  },
-  {
-   "name": "remake_pepsi_bezel",
-   "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
-  },
-  {
    "name": "remake_top5_first_rolex",
    "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
+   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+   "guide_line": "G7",
+   "original_views": "102K (24 Nov)"
   },
   {
    "name": "remake_datejust_top5",
    "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
+   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+   "guide_line": "G4",
+   "original_views": "147K (3 Dec)"
   },
   {
-   "name": "remake_dont_just_make_money",
+   "name": "remake_pepsi_bezel",
    "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
+   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+   "guide_line": "G8",
+   "original_views": "256K (9 Dec)"
   },
   {
    "name": "remake_four_checks",
    "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
+   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+   "guide_line": "G2",
+   "original_views": "52K (4 Dec)"
+  },
+  {
+   "name": "remake_dont_just_make_money",
+   "status": "ready",
+   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+   "guide_line": "G1"
+  },
+  {
+   "name": "remake_ranking_availability",
+   "status": "ready",
+   "note": "Built 21 Dec by remake task (commit 9451925); Face cover via build.py, self-checked 21 Dec; guide line G3 'Comment ROLEX' (end card + caption)",
+   "guide_line": "G3"
   },
   {
    "name": "remake_always_going_up",
    "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)"
+   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+   "guide_line": "G6"
+  },
+  {
+   "name": "remake_never_buy_retail",
+   "status": "needs_price_ok",
+   "guide_line": "G5",
+   "note": "Built 23 Dec. Boutique/market prices come from his old summer script: Tarek must confirm them before it is set to ready"
   },
   {
    "name": "daytona_rainbow_avatar",
@@ -130,5 +147,6 @@
    "note": "his own video"
   }
  ],
- "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)"
+ "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
+ "face_order_note": "23 Dec: ordered by views of the original (double down). Airport remake: 75K views in its first day."
 }

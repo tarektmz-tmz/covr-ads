@@ -320,3 +320,9 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
   - Disabled (main chat, dead): trig_01K5sWPUq2HLUVJ5HvHwokwS, trig_013i8qSJFBHXWY71KsnHv466, trig_0197T3m6DHvEtNbgH3LUcmXC, trig_0155Gc9QQ7jdcPCbqGjeUeeE.
 - Never create a schedule that fires into the main chat.
 - 22 Dec set posted by hand: Panda card 18103510718659287, Saros 18107566319382514, Airport 17919256743581193 (+ Metricool TikTok/YouTube/Threads).
+
+## Update 23 Dec 2026 (new main chat session_01VAmQ1Vt3R586jE4Au4i3WU)
+- All schedules now fire into this chat (delivery tested OK 23 Dec): grid set trig_01VY2ysgtX2f8RGaBAXGppTu (17:37/19:37/21:37), video stories + comments trig_01GcHvM4MW9SN8r2VagL3ruZ (12:17), remake build trig_01PrK4GPndDTXAQjWGv7sqwg (05:52), weekly review trig_01KKyLtiRVuaVSsUPyykt5NQ (Sun 09:47).
+- PAUSED, don't restore: trig_01HXmPYnxbE4JbFJXLAvKCQd, trig_01N5tXax61irXCVGgaqFv5tw, trig_01776SmksZYDY2KJWCoJfivu, trig_01Rd3VukwmDdEg1WXKQupcNV (chat 04) and the chat 05 ones.
+- Double down: the airport remake got 75K views in its first day. Face queue is ordered by the original's views; each remake caption has its own guide line (guide_line in reels/grid_queue.json).
+- remake_never_buy_retail is on hold (needs_price_ok): boutique/market prices are from the old summer script.

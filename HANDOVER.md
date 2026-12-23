@@ -78,6 +78,8 @@ The old chat was session_01VAmQ1VeZJes244cGQDfrLo.
 - **Older work:** branch claude/relaxed-curie-4cx06p (stories queue, shop/WATCH_LISTING_TEMPLATE.md, AVIF images a/).
 - **Private Shopify pages:** awc-handoff-private, awc-reel-quality-rules-private, awc-knowledge-base-private, awc-reel-ideas-inbox-private, awc-reel-queue-private, awc-course-knowledge-private, awc-pricing-rules-private.
 
+> **23 Dec: section 5 is out of date.** Current routines: last section of CLAUDE.md. Queue: reels/grid_queue.json.
+
 ## 5. Scheduled routines (all fire into the OLD chat session_01VAmQ1VeZJes244cGQDfrLo)
 | ID | What | When | State 21 Dec |
 |---|---|---|---|
