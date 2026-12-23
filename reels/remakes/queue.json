@@ -63,7 +63,9 @@
    "name": "never_buy_retail",
    "views": "17K",
    "source": "origin/claude/relaxed-curie-4cx06p:reels/drafts/r1_never_buy/video.mp4 / HeyGen ea9787a4b5ca854f9e6b45a510295d41",
-   "status": "todo"
+   "status": "built",
+   "built": "2026-12-23",
+   "note": "Cover from reels/face_cover/build.py (approved Face layout). Guide line G5 (Comment GUIDE) on end card + caption; not spoken (zero credits). All 5 watches are price-on-request in the store: no store price shown. Chair + shelf patch removed from the cut-out (scratchpad fixav.py colour rules)."
   },
   {
    "name": "long_game",
