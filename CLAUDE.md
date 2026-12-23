@@ -331,3 +331,9 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Full handover: HANDOVER.md (rewritten 23 Dec): every video with HeyGen ids, Instagram numbers, double-down plan, grid queue, build steps, open items.
 - New Knowledge reel pepsi_1954 (reference script, his voice + face, look F 3bc63f65111c38d65b0dcfd09d5ece29) is ready and queued after patek_japan_part1. Next avatar look: Lounge beige, then G, then A.
 - Knowledge reels now carry his face in the bottom-right corner (template reels/pepsi_1954/build.py). History reels without his face got only 2-6K views.
+
+## Update 23 Dec 2026 (full history + plan to 15 Jan, chat "Advance Watch 05 N")
+- Everything about his Instagram is in reels/FULL_HISTORY_05.md (orders, plans, insights, all scripts, status, open items). Don't ask him to repeat any of it.
+- Day-by-day plan 24 Dec to 15 Jan: reels/grid_queue.json → plan_to_15_jan. Never leave a day empty: pull forward the next finished reel.
+- Tarek 23 Dec: "Reels should not stop. It should be going back to back... I should have reels planned till mid-January at least."
+- Waiting on him: HeyGen yes (first new reel 31 Dec), boutique/market prices, Land-Dweller vs Sky-Dweller reel (prices no longer equal: 85,000 / 89,500).

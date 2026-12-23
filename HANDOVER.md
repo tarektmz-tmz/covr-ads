@@ -221,3 +221,8 @@ Paused, don't restore: trig_01HXmPYnxbE4JbFJXLAvKCQd, trig_01N5tXax61irXCVGgaqFv
 - **Every new HeyGen render:** tell Tarek the exact credit cost first and wait for his yes. About 410 credits are left, and they reset 10 Jan.
 - **Prices:** every price in the old scripts is OLD and never reused. Store prices come from Shopify; boutique and market prices only from Tarek.
 - **Routines:** not changed.
+
+## 12. Full history (23 Dec, 18:00 Dubai)
+- reels/FULL_HISTORY_05.md: Tarek's orders, plans, numbers, every reel and script, open items, day-by-day plan to 15 Jan.
+- Queue changes: landdweller_vs_skydweller on hold (Land-Dweller 40 is now AED 85,000, so "same price" is wrong); datejust_box_papers moved to Knowledge, needs a price fix (store AED 70,000).
+- reels/remakes/engine2.py is an untested first draft; half-finished remakes are in reels/remakes/wip_23dec/.

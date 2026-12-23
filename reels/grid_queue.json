@@ -64,13 +64,19 @@
   },
   {
    "name": "landdweller_vs_skydweller",
-   "status": "ready",
-   "price_check": "owner: post unchanged, no price check"
+   "status": "needs_price_ok",
+   "price_check": "owner: post unchanged, no price check",
+   "note": "23 Dec: store price of Land-Dweller 40 127334 is now AED 85,000, Sky-Dweller 336934 blue Oyster AED 89,500. The reel says \"same price to the dirham\", so it is on hold until Tarek decides."
   },
   {
    "name": "hairspring",
    "status": "ready",
    "price_check": "Explorer II 226570 white AED 45,000"
+  },
+  {
+   "name": "datejust_box_papers",
+   "status": "needs_price_fix",
+   "note": "No face in it, Knowledge cover exists: moved from the Face list 23 Dec. End card + caption say AED 74,500; store price 7583571312711 is AED 70,000."
   }
  ],
  "face": [
@@ -142,11 +148,6 @@
    "name": "hidden_crown",
    "status": "needs_face_cover",
    "note": "video hidden_crown_reel_9x16.mp4, no caption file checked"
-  },
-  {
-   "name": "datejust_box_papers",
-   "status": "needs_face_cover",
-   "note": "his own video"
   }
  ],
  "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
@@ -156,5 +157,218 @@
   "card": "08_aquanaut_5168g",
   "knowledge": "patek_japan_part1",
   "face": "remake_top5_first_rolex"
+ },
+ "plan_to_15_jan": {
+  "made": "2026-12-23",
+  "note": "Plan only. The grid routine still posts the first \"ready\" item of each list. If a planned reel is not ready on its day, pull forward the next free finished one, never leave a day empty: Face backups = remake_long_game, remake_ranking_12_tier_list, hidden_crown, daytona_rainbow_avatar.",
+  "days": [
+   {
+    "date": "2026-12-24",
+    "card": "13_daytona_green",
+    "card_status": "made",
+    "knowledge": "pepsi_1954",
+    "knowledge_status": "ready",
+    "face": "remake_datejust_top5",
+    "face_status": "ready"
+   },
+   {
+    "date": "2026-12-25",
+    "card": "05_royaloak_jumbo",
+    "card_status": "made",
+    "knowledge": "rm27_04_strings",
+    "knowledge_status": "ready",
+    "face": "remake_pepsi_bezel",
+    "face_status": "ready"
+   },
+   {
+    "date": "2026-12-26",
+    "card": "02_aquanaut_5167a",
+    "card_status": "made",
+    "knowledge": "rootbeer_vs_seadweller",
+    "knowledge_status": "ready",
+    "face": "remake_four_checks",
+    "face_status": "ready"
+   },
+   {
+    "date": "2026-12-27",
+    "card": "12_royaloak_chrono_green",
+    "card_status": "made",
+    "knowledge": "hairspring",
+    "knowledge_status": "ready",
+    "face": "remake_dont_just_make_money",
+    "face_status": "ready"
+   },
+   {
+    "date": "2026-12-28",
+    "card": "06_daydate_iceblue",
+    "card_status": "made",
+    "knowledge": "datejust_box_papers",
+    "knowledge_status": "fix end-card price: store is AED 70,000, reel says 74,500 (free)",
+    "face": "remake_ranking_availability",
+    "face_status": "ready"
+   },
+   {
+    "date": "2026-12-29",
+    "card": "14_offshore_diver_khaki",
+    "card_status": "made",
+    "knowledge": "landdweller_vs_skydweller",
+    "knowledge_status": "waiting on Tarek: no longer the same price",
+    "face": "remake_always_going_up",
+    "face_status": "built; waiting on Tarek for prices"
+   },
+   {
+    "date": "2026-12-30",
+    "card": "09_nautilus_5811",
+    "card_status": "made",
+    "knowledge": "remake_sky_dweller_bezel",
+    "knowledge_status": "to build, free (his voice is clean)",
+    "face": "remake_never_buy_retail",
+    "face_status": "built; waiting on Tarek for prices"
+   },
+   {
+    "date": "2026-12-31",
+    "card": "04_offshore_26238st",
+    "card_status": "made",
+    "knowledge": "Submariner one-way bezel",
+    "knowledge_status": "to script + HeyGen",
+    "face": "redo #2 lose money when you walk out",
+    "face_status": "prices from Tarek + HeyGen"
+   },
+   {
+    "date": "2027-01-01",
+    "card": "07_gmt_sprite",
+    "card_status": "made",
+    "knowledge": "5 best Submariner",
+    "knowledge_status": "to script + HeyGen",
+    "face": "redo #4 lost their value",
+    "face_status": "HeyGen"
+   },
+   {
+    "date": "2027-01-02",
+    "card": "03_nautilus_5711",
+    "card_status": "made",
+    "knowledge": "Submariner vs Datejust",
+    "knowledge_status": "voice needed (HeyGen speech); silent preview exists",
+    "face": "redo #5 make you money",
+    "face_status": "HeyGen"
+   },
+   {
+    "date": "2027-01-03",
+    "card": "11_gmt_pepsi",
+    "card_status": "made",
+    "knowledge": "GMT Batgirl/Batman bezel",
+    "knowledge_status": "to script + HeyGen",
+    "face": "redo #3 always going up, 2027",
+    "face_status": "prices from Tarek + HeyGen"
+   },
+   {
+    "date": "2027-01-04",
+    "card": "10_daydate_olive",
+    "card_status": "made",
+    "knowledge": "remake_gmt6_best",
+    "knowledge_status": "to build, free only if the old music can be removed from the voice",
+    "face": "redo #6 ranking availability, 2027",
+    "face_status": "HeyGen"
+   },
+   {
+    "date": "2027-01-05",
+    "card": "NEW Submariner Date 126610LN",
+    "card_status": "to make, free",
+    "knowledge": "5 best Daytona",
+    "knowledge_status": "to script + HeyGen",
+    "face": "redo #9 airport part 2",
+    "face_status": "HeyGen"
+   },
+   {
+    "date": "2027-01-06",
+    "card": "NEW GMT Batman 126710BLNR",
+    "card_status": "to make, free",
+    "knowledge": "remake_tachymeter",
+    "knowledge_status": "to build, free only if the music can be removed",
+    "face": "redo #10 first Rolex variant",
+    "face_status": "HeyGen"
+   },
+   {
+    "date": "2027-01-07",
+    "card": "NEW Datejust 41 126334 mint green",
+    "card_status": "to make, free",
+    "knowledge": "Yacht-Master II bezel",
+    "knowledge_status": "to script + HeyGen",
+    "face": "remake_long_game",
+    "face_status": "building, free (spoken old price already cut)"
+   },
+   {
+    "date": "2027-01-08",
+    "card": "NEW GMT Bruce Wayne 126710GRNR",
+    "card_status": "to make, free",
+    "knowledge": "5 best Day-Date",
+    "knowledge_status": "to script + HeyGen",
+    "face": "remake_ranking_12_tier_list",
+    "face_status": "building, free"
+   },
+   {
+    "date": "2027-01-09",
+    "card": "NEW Submariner Starbucks 126610LV",
+    "card_status": "to make, free",
+    "knowledge": "Daytona 126508 vs Day-Date 228238",
+    "knowledge_status": "voice needed (HeyGen speech); silent preview exists",
+    "face": "hidden_crown",
+    "face_status": "needs cover + caption, free"
+   },
+   {
+    "date": "2027-01-10",
+    "card": "NEW Daytona 126500LN black",
+    "card_status": "to make, free",
+    "knowledge": "remake_batman_bezel",
+    "knowledge_status": "to build, free only if the music can be removed",
+    "face": "daytona_rainbow_avatar",
+    "face_status": "needs Face cover, free"
+   },
+   {
+    "date": "2027-01-11",
+    "card": "NEW Datejust 41 Wimbledon 126334",
+    "card_status": "to make, free",
+    "knowledge": "5 best Datejust 36",
+    "knowledge_status": "to script + HeyGen",
+    "face": "face script 1: the Rolex the boutique offers first",
+    "face_status": "HeyGen"
+   },
+   {
+    "date": "2027-01-12",
+    "card": "NEW GMT Root Beer 126711CHNR",
+    "card_status": "to make, free",
+    "knowledge": "patek_japan part 2",
+    "knowledge_status": "to script + HeyGen",
+    "face": "face script 2: same watch, wrong dial",
+    "face_status": "HeyGen"
+   },
+   {
+    "date": "2027-01-13",
+    "card": "NEW Sky-Dweller 336934 blue Oyster",
+    "card_status": "to make, free",
+    "knowledge": "new version of the best Knowledge reel (week 27 Dec)",
+    "knowledge_status": "after weekly review",
+    "face": "face script 3: steel beats gold",
+    "face_status": "HeyGen"
+   },
+   {
+    "date": "2027-01-14",
+    "card": "NEW Oyster Perpetual 36 candy pink",
+    "card_status": "to make, free",
+    "knowledge": "new version of the best Knowledge reel (week 3 Jan)",
+    "knowledge_status": "after weekly review",
+    "face": "face script 4: never to always",
+    "face_status": "HeyGen"
+   },
+   {
+    "date": "2027-01-15",
+    "card": "NEW GMT Batgirl 126710BLNR",
+    "card_status": "to make, free",
+    "knowledge": "new version of the best Knowledge reel (week 10 Jan)",
+    "knowledge_status": "after weekly review",
+    "face": "face script 6: diamonds cost the most",
+    "face_status": "HeyGen"
+   }
+  ]
  }
 }
