@@ -154,3 +154,11 @@ All feed posting now goes through the set-of-3 routine only. Paused single-post 
   - Duplicate White 126231 listing 7307788976199 (AED 73,000).
   - Patek 5990/1R-001, 15510ST duplicate, 5261R dial, 15720ST price swap.
 - Local only, not in git: stories/auto/replied_comments.txt (comment ids already answered) and posted_<date>.txt.
+
+
+## 9. Update 23 Dec 2026 (handover finished, 17:30 Dubai)
+- All 4 routines fire into session_01VAmQ1Vt3R586jE4Au4i3WU (IDs: last section of CLAUDE.md).
+- Old chat 05 pushed its last work: pepsi_1954 (his voice + face, HeyGen 3bc63f65111c38d65b0dcfd09d5ece29), queued in Knowledge after patek_japan_part1. The "Patek render" was this video; patek_japan_part1 was already finished.
+- Cards re-made at live store prices: 13_daytona_green AED 300,000, 05_royaloak_jumbo AED 368,650 (next after 08_aquanaut_5168g). 02_aquanaut_5167a was already right (AED 398,000).
+- reels/cards/build.py: `python3 reels/cards/build.py <ID> ...` re-makes only those cards; captions keep the "📍 Dubai, UAE" line.
+- Queue: reels/grid_queue.json. Waiting for Tarek: prices in remake_never_buy_retail (on hold) and remake_always_going_up.

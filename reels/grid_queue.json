@@ -4,9 +4,9 @@
   "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
   "order": [
    "01_daytona_panda",
-   "05_royaloak_jumbo",
-   "13_daytona_green",
    "08_aquanaut_5168g",
+   "13_daytona_green",
+   "05_royaloak_jumbo",
    "02_aquanaut_5167a",
    "12_royaloak_chrono_green",
    "06_daydate_iceblue",
@@ -18,10 +18,7 @@
    "11_gmt_pepsi",
    "10_daydate_olive"
   ],
-  "needs_rerender": {
-   "05_royaloak_jumbo": "card 360,000 vs store 368,650 (21 Dec)",
-   "13_daytona_green": "card 309,000 vs store 300,000 (21 Dec)"
-  },
+  "needs_rerender": {},
   "posted": [
    {
     "id": "01_daytona_panda",

@@ -1,11 +1,12 @@
 """AVAILABLE product card (1080x1350) + caption, same design as the Datejust 41 post of 6 Dec."""
-import json, os, subprocess, urllib.request
+import json, os, sys, subprocess, urllib.request
 from PIL import Image
 D = os.path.dirname(os.path.abspath(__file__)); T = D + '/../howtobuy_template'
 cards = json.load(open(D + '/cards.json'))
+if sys.argv[1:]: cards = [c for c in cards if c['id'] in sys.argv[1:]]  # python3 build.py <ID> ... = only these
 def money(x): return f'{x:,}'
 for c in cards:
-    src = f"{D}/img/{c['id']}.png"
+    os.makedirs(D + '/img', exist_ok=True); src = f"{D}/img/{c['id']}.png"
     if not os.path.exists(src):
         raw = f"{D}/img/{c['id']}.avif"; urllib.request.urlretrieve(c['img'], raw)
         im = Image.open(raw).convert('RGBA'); im = im.crop(im.getbbox()); im.save(src); os.remove(raw)
@@ -50,7 +51,7 @@ body{{width:1080px;height:1350px;overflow:hidden;font-family:I,'Noto Color Emoji
 AED {money(c['aed'])} (≈ ${money(usd)})
 Brand new, unworn · Original box & certificates
 
-Available now. DM to order or WhatsApp (link in bio).
+📍 Dubai, UAE · Available now. DM to order or WhatsApp (link in bio).
 
 {c['tags']}"""
     open(f"{D}/{c['id']}.txt", 'w').write(cap)
