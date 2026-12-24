@@ -117,18 +117,18 @@
    "original_views": "147K (3 Dec)"
   },
   {
-   "name": "remake_pepsi_bezel",
-   "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
-   "guide_line": "G8",
-   "original_views": "256K (9 Dec)"
-  },
-  {
    "name": "remake_four_checks",
    "status": "ready",
    "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
    "guide_line": "G2",
    "original_views": "52K (4 Dec)"
+  },
+  {
+   "name": "remake_pepsi_bezel",
+   "status": "ready",
+   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+   "guide_line": "G8",
+   "original_views": "256K (9 Dec)"
   },
   {
    "name": "remake_dont_just_make_money",
@@ -178,7 +178,7 @@
   "card": "13_daytona_green",
   "knowledge": "pepsi_1954",
   "face": "remake_datejust_top5",
-  "note": "Prices checked vs Shopify 17:40; visuals + spoken audio of both reels checked."
+  "note": "Card posted. pepsi_1954 and remake_datejust_top5 NOT posted 24 Dec (approval declined; Tarek: reschedule for later). Moved to Fri 25 Dec 13:37 and 15:37 Dubai, before that day's 17:37 card, so the grid order stays right."
  },
  "plan_to_15_jan": {
   "made": "2026-12-23",
@@ -199,7 +199,7 @@
     "card_status": "made",
     "knowledge": "rm27_04_strings",
     "knowledge_status": "ready",
-    "face": "remake_pepsi_bezel",
+    "face": "remake_four_checks",
     "face_status": "ready"
    },
    {
@@ -208,7 +208,7 @@
     "card_status": "made",
     "knowledge": "rootbeer_vs_seadweller",
     "knowledge_status": "ready",
-    "face": "remake_four_checks",
+    "face": "remake_pepsi_bezel",
     "face_status": "ready"
    },
    {
@@ -403,5 +403,10 @@
    "13_daytona_green (TikTok, Threads)"
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
+ },
+ "carry_over": {
+  "date": "2026-12-25",
+  "13:37": "pepsi_1954",
+  "15:37": "remake_datejust_top5"
  }
 }
