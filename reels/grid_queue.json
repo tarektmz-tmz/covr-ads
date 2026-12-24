@@ -42,12 +42,12 @@
   },
   {
    "name": "patek_japan_part1",
-   "status": "posted",
+   "status": "deleted",
    "note": "His HeyGen avatar (Lounge green 13bb0235ac326e3c6e6a6c4d6dc70582) + voice; Patek photos; Tarek asked 22 Dec to schedule it",
    "price_check": "Patek Nautilus 5712/1A-001 AED 800,700 (product 7259887861831)",
    "media_id": "17971582890236575",
    "posted": "2026-12-24",
-   "correction": "Voice says \"mid 1850 seconds\" instead of \"mid 1850s\" at 0:03-0:06. Corrected copy patek_japan_part1_v2_reel_9x16.mp4 (phrase cut, 0 credits), checked 24 Dec. NOT reposted: waiting for Tarek. For new scripts write \"eighteen fifties\", never \"1850s\"."
+   "correction": "Voice says \"mid 1850 seconds\" instead of \"mid 1850s\" at 0:03-0:06. Corrected copy patek_japan_part1_v2_reel_9x16.mp4 (phrase cut, 0 credits), checked 24 Dec. NOT reposted: waiting for Tarek. For new scripts write \"eighteen fifties\", never \"1850s\". Tarek deleted the live reel himself 24 Dec."
   },
   {
    "name": "pepsi_1954",
@@ -75,6 +75,11 @@
    "name": "hairspring",
    "status": "ready",
    "price_check": "Explorer II 226570 white AED 45,000"
+  },
+  {
+   "name": "patek_japan_part1_v2",
+   "status": "ready",
+   "note": "Corrected repost (voice fixed). Planned Mon 28 Dec 19:37 Dubai, not earlier (Tarek 24 Dec: nothing now, schedule it for later)."
   },
   {
    "name": "datejust_box_papers",
@@ -214,8 +219,8 @@
     "date": "2026-12-28",
     "card": "06_daydate_iceblue",
     "card_status": "made",
-    "knowledge": "datejust_box_papers",
-    "knowledge_status": "fix end-card price: store is AED 70,000, reel says 74,500 (free)",
+    "knowledge": "patek_japan_part1_v2",
+    "knowledge_status": "ready",
     "face": "remake_ranking_availability",
     "face_status": "ready"
    },
@@ -223,8 +228,8 @@
     "date": "2026-12-29",
     "card": "14_offshore_diver_khaki",
     "card_status": "made",
-    "knowledge": "landdweller_vs_skydweller",
-    "knowledge_status": "waiting on Tarek: no longer the same price",
+    "knowledge": "datejust_box_papers",
+    "knowledge_status": "fix end-card price first: store is AED 70,000, reel says 74,500 (free). Moved from 28 Dec; landdweller_vs_skydweller still waits on Tarek",
     "face": "remake_long_game",
     "face_status": "ready"
    },
