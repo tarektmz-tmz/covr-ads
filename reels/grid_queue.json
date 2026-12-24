@@ -29,6 +29,11 @@
     "id": "08_aquanaut_5168g",
     "media_id": "17925272838463843",
     "date": "2026-12-23"
+   },
+   {
+    "id": "13_daytona_green",
+    "media_id": "17899895055438309",
+    "date": "2026-12-24"
    }
   ]
  },
@@ -169,11 +174,11 @@
  "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
  "face_order_note": "23 Dec: ordered by views of the original (double down). Airport remake: 75K views in its first day.",
  "today": {
-  "date": "2026-12-23",
-  "card": "08_aquanaut_5168g",
-  "knowledge": "patek_japan_part1",
-  "face": "remake_top5_first_rolex",
-  "note": "23 Dec set complete: card 17925272838463843, Knowledge 17971582890236575 (24 Dec 04:27), Face 18186954199439489 (24 Dec 09:00)."
+  "date": "2026-12-24",
+  "card": "13_daytona_green",
+  "knowledge": "pepsi_1954",
+  "face": "remake_datejust_top5",
+  "note": "Prices checked vs Shopify 17:40; visuals + spoken audio of both reels checked."
  },
  "plan_to_15_jan": {
   "made": "2026-12-23",
@@ -394,7 +399,8 @@
   "owed": [
    "08_aquanaut_5168g (TikTok, Threads)",
    "patek_japan_part1 (TikTok, YouTube, Threads)",
-   "remake_top5_first_rolex (TikTok, YouTube, Threads)"
+   "remake_top5_first_rolex (TikTok, YouTube, Threads)",
+   "13_daytona_green (TikTok, Threads)"
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  }
