@@ -59,12 +59,13 @@ def title(lines, y, t0, t1, gap=.25):
 CTX = {}
 def ending(line, keyword, names, t0, avail=True):
     """availability card then guide card (rule: guide line LAST)"""
-    scene(t0, 'rolex_05_wave_wall.jpg', .26); t1 = t0 + 2.6
-    el(text([('DUBAI, UAE  ·  AVAILABLE NOW', MINT)], osw(56)), W / 2, 330, t0, t1)
+    t1 = t0 + 2.6 if names else t0
+    if names: scene(t0, 'rolex_05_wave_wall.jpg', .26)
+    if names: el(text([('DUBAI, UAE  ·  AVAILABLE NOW', MINT)], osw(56)), W / 2, 330, t0, t1)
     n = len(names)
     for i, a in enumerate(names): show(a, W / 2 + (i - (n - 1) / 2) * (300 if n < 4 else 220), 700, 520 if n < 4 else 400, t0 + .1 * i, t1)
-    if avail: el(text([('BRAND NEW  ·  BOX & PAPERS', GOLD)], osw(46)), W / 2, 1030, t0 + .3, t1)
-    el(text('DM OR WHATSAPP  ·  LINK IN BIO', osw(44)), W / 2, 1115, t0 + .5, t1)
+    if avail and names: el(text([('BRAND NEW  ·  BOX & PAPERS', GOLD)], osw(46)), W / 2, 1030, t0 + .3, t1)
+    if names: el(text('DM OR WHATSAPP  ·  LINK IN BIO', osw(44)), W / 2, 1115, t0 + .5, t1)
     scene(t1, 'rolex_05_wave_wall.jpg', .2); y = 420
     for i, s in enumerate(line): el(text([(s, WHITE)], osw(56)), W / 2, y, t1 + .15 * i); y += 84
     el(text([('ROLEX BUYING GUIDE', GOLD)], ser(84)), W / 2, y + 40, t1 + .4)
@@ -96,7 +97,7 @@ def frame(t):
     if i and t - S[i][0] < .3: k = ease((t - S[i][0]) / .3); fr = kb(i - 1, t) * (1 - k) + fr * k
     for e in E:
         if t < e['t0'] or t >= e['t1']: continue
-        p = ease((t - e['t0']) / .35); q = ease((e['t1'] - t) / .2) if e['t1'] < TOTAL else 1; im = e['im']; y = e['y'] - e['d'] * (t - e['t0'])
+        p = 1 if e['a'] == 'cut' else ease((t - e['t0']) / .35); q = ease((e['t1'] - t) / .2) if e['t1'] < TOTAL and e['a'] != 'cut' else 1; im = e['im']; y = e['y'] - e['d'] * (t - e['t0'])
         if e['a'] == 'rise': y += 36 * (1 - p)
         if e['a'] in ('pop', 'stamp') and p < .995:
             s = .8 + .2 * p if e['a'] == 'pop' else 1.5 - .5 * p; im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR)

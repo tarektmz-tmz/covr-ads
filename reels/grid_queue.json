@@ -130,9 +130,15 @@
    "guide_line": "G3"
   },
   {
-   "name": "remake_always_going_up",
+   "name": "remake_long_game",
    "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+   "guide_line": "G2",
+   "note": "Built 24 Dec. Land-Dweller 40 127334 AED 85,000 (Shopify 24 Dec). Original posted 11 Dec: keep it for 29 Dec."
+  },
+  {
+   "name": "remake_always_going_up",
+   "status": "needs_price_ok",
+   "note": "Built. Boutique/market prices come from his old summer script: Tarek must confirm them before it is set to ready (24 Dec: held, it was still marked ready)",
    "guide_line": "G6"
   },
   {
@@ -216,8 +222,8 @@
     "card_status": "made",
     "knowledge": "landdweller_vs_skydweller",
     "knowledge_status": "waiting on Tarek: no longer the same price",
-    "face": "remake_always_going_up",
-    "face_status": "built; waiting on Tarek for prices"
+    "face": "remake_long_game",
+    "face_status": "ready"
    },
    {
     "date": "2026-12-30",
