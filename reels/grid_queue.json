@@ -42,9 +42,11 @@
   },
   {
    "name": "patek_japan_part1",
-   "status": "ready",
+   "status": "posted",
    "note": "His HeyGen avatar (Lounge green 13bb0235ac326e3c6e6a6c4d6dc70582) + voice; Patek photos; Tarek asked 22 Dec to schedule it",
-   "price_check": "Patek Nautilus 5712/1A-001 AED 800,700 (product 7259887861831)"
+   "price_check": "Patek Nautilus 5712/1A-001 AED 800,700 (product 7259887861831)",
+   "media_id": "17971582890236575",
+   "posted": "2026-12-24"
   },
   {
    "name": "pepsi_1954",
@@ -156,7 +158,8 @@
   "date": "2026-12-23",
   "card": "08_aquanaut_5168g",
   "knowledge": "patek_japan_part1",
-  "face": "remake_top5_first_rolex"
+  "face": "remake_top5_first_rolex",
+  "note": "Knowledge went out late (24 Dec 04:27 Dubai). Face remake_top5_first_rolex still to post, 24 Dec 09:00, before the 24 Dec card at 17:37."
  },
  "plan_to_15_jan": {
   "made": "2026-12-23",
