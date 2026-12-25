@@ -77,7 +77,9 @@
    "name": "ranking_12_tier_list",
    "views": "14K",
    "source": "origin/claude/relaxed-curie-4cx06p:reels/publish/ranking_availability_12_4x5.mp4 / HeyGen 1618b1737884de1f50f7b93a79933e5b+a474bf2ef7e59bd1bd89005561221064+eb8d9d2b3eaa1b8f55a5a9f76da0a433",
-   "status": "todo"
+   "status": "built",
+   "built": "2026-12-25",
+   "note": "engine2.py + reels/remakes/ranking_12_tier_list/. Spoken 'last year' cut (Pepsi was discontinued April 2026). Guide line G7 on end card + caption, not spoken (zero credits)."
   }
  ],
  "redo_top10": {
