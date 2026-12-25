@@ -187,12 +187,12 @@
   "note": "Card posted. pepsi_1954 and remake_datejust_top5 NOT posted 24 Dec (approval declined; Tarek: reschedule for later). Moved to Fri 25 Dec 13:37 and 15:37 Dubai, before that day's 17:37 card, so the grid order stays right."
  },
  "plan_to_15_jan": {
-  "made": "2026-12-23",
+  "made": "2026-12-25 (moved: nothing posted 25 Dec, starts 26 Dec)",
   "note": "Plan only. The grid routine still posts the first \"ready\" item of each list. If a planned reel is not ready on its day, pull forward the next free finished one, never leave a day empty: Face backups = remake_long_game, remake_ranking_12_tier_list, hidden_crown, daytona_rainbow_avatar.",
   "days": [
    {
-    "date": "2026-12-24",
-    "card": "13_daytona_green",
+    "date": "2026-12-26",
+    "card": "05_royaloak_jumbo",
     "card_status": "made",
     "knowledge": "pepsi_1954",
     "knowledge_status": "ready",
@@ -200,8 +200,8 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-25",
-    "card": "05_royaloak_jumbo",
+    "date": "2026-12-27",
+    "card": "02_aquanaut_5167a",
     "card_status": "made",
     "knowledge": "rm27_04_strings",
     "knowledge_status": "ready",
@@ -209,8 +209,8 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-26",
-    "card": "02_aquanaut_5167a",
+    "date": "2026-12-28",
+    "card": "12_royaloak_chrono_green",
     "card_status": "made",
     "knowledge": "rootbeer_vs_seadweller",
     "knowledge_status": "ready",
@@ -218,8 +218,8 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-27",
-    "card": "12_royaloak_chrono_green",
+    "date": "2026-12-29",
+    "card": "06_daydate_iceblue",
     "card_status": "made",
     "knowledge": "hairspring",
     "knowledge_status": "ready",
@@ -227,8 +227,8 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-28",
-    "card": "06_daydate_iceblue",
+    "date": "2026-12-30",
+    "card": "14_offshore_diver_khaki",
     "card_status": "made",
     "knowledge": "patek_japan_part1_v2",
     "knowledge_status": "ready",
@@ -236,8 +236,8 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-29",
-    "card": "14_offshore_diver_khaki",
+    "date": "2026-12-31",
+    "card": "09_nautilus_5811",
     "card_status": "made",
     "knowledge": "datejust_box_papers",
     "knowledge_status": "fix end-card price first: store is AED 70,000, reel says 74,500 (free). Moved from 28 Dec; landdweller_vs_skydweller still waits on Tarek",
@@ -245,17 +245,17 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-30",
-    "card": "09_nautilus_5811",
+    "date": "2027-01-01",
+    "card": "04_offshore_26238st",
     "card_status": "made",
     "knowledge": "remake_sky_dweller_bezel",
     "knowledge_status": "to build, free (his voice is clean)",
-    "face": "remake_never_buy_retail",
-    "face_status": "built; waiting on Tarek for prices"
+    "face": "remake_ranking_12_tier_list",
+    "face_status": "ready"
    },
    {
-    "date": "2026-12-31",
-    "card": "04_offshore_26238st",
+    "date": "2027-01-02",
+    "card": "07_gmt_sprite",
     "card_status": "made",
     "knowledge": "Submariner one-way bezel",
     "knowledge_status": "to script + HeyGen",
@@ -263,8 +263,8 @@
     "face_status": "prices from Tarek + HeyGen"
    },
    {
-    "date": "2027-01-01",
-    "card": "07_gmt_sprite",
+    "date": "2027-01-03",
+    "card": "03_nautilus_5711",
     "card_status": "made",
     "knowledge": "5 best Submariner",
     "knowledge_status": "to script + HeyGen",
@@ -272,8 +272,8 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-02",
-    "card": "03_nautilus_5711",
+    "date": "2027-01-04",
+    "card": "11_gmt_pepsi",
     "card_status": "made",
     "knowledge": "Submariner vs Datejust",
     "knowledge_status": "voice needed (HeyGen speech); silent preview exists",
@@ -281,8 +281,8 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-03",
-    "card": "11_gmt_pepsi",
+    "date": "2027-01-05",
+    "card": "10_daydate_olive",
     "card_status": "made",
     "knowledge": "GMT Batgirl/Batman bezel",
     "knowledge_status": "to script + HeyGen",
@@ -290,17 +290,17 @@
     "face_status": "prices from Tarek + HeyGen"
    },
    {
-    "date": "2027-01-04",
-    "card": "10_daydate_olive",
-    "card_status": "made",
+    "date": "2027-01-06",
+    "card": "NEW Submariner Date 126610LN",
+    "card_status": "to make, free",
     "knowledge": "remake_gmt6_best",
     "knowledge_status": "to build, free only if the old music can be removed from the voice",
     "face": "redo #6 ranking availability, 2027",
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-05",
-    "card": "NEW Submariner Date 126610LN",
+    "date": "2027-01-07",
+    "card": "NEW GMT Batman 126710BLNR",
     "card_status": "to make, free",
     "knowledge": "5 best Daytona",
     "knowledge_status": "to script + HeyGen",
@@ -308,8 +308,8 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-06",
-    "card": "NEW GMT Batman 126710BLNR",
+    "date": "2027-01-08",
+    "card": "NEW Datejust 41 126334 mint green",
     "card_status": "to make, free",
     "knowledge": "remake_tachymeter",
     "knowledge_status": "to build, free only if the music can be removed",
@@ -317,26 +317,26 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-07",
-    "card": "NEW Datejust 41 126334 mint green",
+    "date": "2027-01-09",
+    "card": "NEW GMT Bruce Wayne 126710GRNR",
     "card_status": "to make, free",
     "knowledge": "Yacht-Master II bezel",
     "knowledge_status": "to script + HeyGen",
-    "face": "remake_long_game",
-    "face_status": "building, free (spoken old price already cut)"
+    "face": "free Face slot",
+    "face_status": "long_game moved to its earlier slot; pull forward the next finished one"
    },
    {
-    "date": "2027-01-08",
-    "card": "NEW GMT Bruce Wayne 126710GRNR",
+    "date": "2027-01-10",
+    "card": "NEW Submariner Starbucks 126610LV",
     "card_status": "to make, free",
     "knowledge": "5 best Day-Date",
     "knowledge_status": "to script + HeyGen",
-    "face": "remake_ranking_12_tier_list",
-    "face_status": "building, free"
+    "face": "remake_never_buy_retail",
+    "face_status": "built; waiting on Tarek for prices"
    },
    {
-    "date": "2027-01-09",
-    "card": "NEW Submariner Starbucks 126610LV",
+    "date": "2027-01-11",
+    "card": "NEW Daytona 126500LN black",
     "card_status": "to make, free",
     "knowledge": "Daytona 126508 vs Day-Date 228238",
     "knowledge_status": "voice needed (HeyGen speech); silent preview exists",
@@ -344,8 +344,8 @@
     "face_status": "needs cover + caption, free"
    },
    {
-    "date": "2027-01-10",
-    "card": "NEW Daytona 126500LN black",
+    "date": "2027-01-12",
+    "card": "NEW Datejust 41 Wimbledon 126334",
     "card_status": "to make, free",
     "knowledge": "remake_batman_bezel",
     "knowledge_status": "to build, free only if the music can be removed",
@@ -353,8 +353,8 @@
     "face_status": "needs Face cover, free"
    },
    {
-    "date": "2027-01-11",
-    "card": "NEW Datejust 41 Wimbledon 126334",
+    "date": "2027-01-13",
+    "card": "NEW GMT Root Beer 126711CHNR",
     "card_status": "to make, free",
     "knowledge": "5 best Datejust 36",
     "knowledge_status": "to script + HeyGen",
@@ -362,8 +362,8 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-12",
-    "card": "NEW GMT Root Beer 126711CHNR",
+    "date": "2027-01-14",
+    "card": "NEW Sky-Dweller 336934 blue Oyster",
     "card_status": "to make, free",
     "knowledge": "patek_japan part 2",
     "knowledge_status": "to script + HeyGen",
@@ -371,8 +371,8 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-13",
-    "card": "NEW Sky-Dweller 336934 blue Oyster",
+    "date": "2027-01-15",
+    "card": "NEW Oyster Perpetual 36 candy pink",
     "card_status": "to make, free",
     "knowledge": "new version of the best Knowledge reel (week 27 Dec)",
     "knowledge_status": "after weekly review",
@@ -380,8 +380,8 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-14",
-    "card": "NEW Oyster Perpetual 36 candy pink",
+    "date": "2027-01-16",
+    "card": "NEW GMT Batgirl 126710BLNR",
     "card_status": "to make, free",
     "knowledge": "new version of the best Knowledge reel (week 3 Jan)",
     "knowledge_status": "after weekly review",
@@ -389,9 +389,9 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-15",
-    "card": "NEW GMT Batgirl 126710BLNR",
-    "card_status": "to make, free",
+    "date": "2027-01-17",
+    "card": "next card in rotation",
+    "card_status": "pick on the day",
     "knowledge": "new version of the best Knowledge reel (week 10 Jan)",
     "knowledge_status": "after weekly review",
     "face": "face script 6: diamonds cost the most",
@@ -410,5 +410,5 @@
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
- "PAUSED": "24 Dec 23:50 Dubai, Tarek: \"I want to wait, let's push first the course, I will plan what to post next.\" No feed posts until he says so. Grid routine trig_01VY2ysgtX2f8RGaBAXGppTu and the two moved reels (trig_01Rr32K45hRKNQ9kCFLmZphH pepsi_1954, trig_0185JedqBrj9WcFahBeDbTaG remake_datejust_top5) are off. Stories + comments stay on. When he restarts: pepsi_1954 then remake_datejust_top5 first (the Daytona green card is already up), then the normal sets."
+ "RESCHEDULED": "25 Dec, Tarek: 'schedule everything. Don't post anything today... focus on the course. Just reschedule it.' No feed post and no story on 25 Dec; everything restarts 26 Dec per plan_to_15_jan. Routines trig_01VY2ysgtX2f8RGaBAXGppTu (grid) and trig_01GcHvM4MW9SN8r2VagL3ruZ (stories) have a cron that skips day 25: from 26 Dec put the plain daily cron back (37 17,19,21 * * * and 17 12 * * *). If he says wait again: disable the grid routine."
 }
