@@ -187,11 +187,11 @@
   "note": "Card posted. pepsi_1954 and remake_datejust_top5 NOT posted 24 Dec (approval declined; Tarek: reschedule for later). Moved to Fri 25 Dec 13:37 and 15:37 Dubai, before that day's 17:37 card, so the grid order stays right."
  },
  "plan_to_15_jan": {
-  "made": "2026-12-25 (moved: nothing posted 25 Dec, starts 26 Dec)",
+  "made": "2026-12-25 (moved: feed restarts Sunday 27 Dec)",
   "note": "Plan only. The grid routine still posts the first \"ready\" item of each list. If a planned reel is not ready on its day, pull forward the next free finished one, never leave a day empty: Face backups = remake_long_game, remake_ranking_12_tier_list, hidden_crown, daytona_rainbow_avatar.",
   "days": [
    {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "card": "05_royaloak_jumbo",
     "card_status": "made",
     "knowledge": "pepsi_1954",
@@ -200,7 +200,7 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "card": "02_aquanaut_5167a",
     "card_status": "made",
     "knowledge": "rm27_04_strings",
@@ -209,7 +209,7 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "card": "12_royaloak_chrono_green",
     "card_status": "made",
     "knowledge": "rootbeer_vs_seadweller",
@@ -218,7 +218,7 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "card": "06_daydate_iceblue",
     "card_status": "made",
     "knowledge": "hairspring",
@@ -227,7 +227,7 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "card": "14_offshore_diver_khaki",
     "card_status": "made",
     "knowledge": "patek_japan_part1_v2",
@@ -236,7 +236,7 @@
     "face_status": "ready"
    },
    {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "card": "09_nautilus_5811",
     "card_status": "made",
     "knowledge": "datejust_box_papers",
@@ -245,7 +245,7 @@
     "face_status": "ready"
    },
    {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "card": "04_offshore_26238st",
     "card_status": "made",
     "knowledge": "remake_sky_dweller_bezel",
@@ -254,7 +254,7 @@
     "face_status": "ready"
    },
    {
-    "date": "2027-01-02",
+    "date": "2027-01-03",
     "card": "07_gmt_sprite",
     "card_status": "made",
     "knowledge": "Submariner one-way bezel",
@@ -263,7 +263,7 @@
     "face_status": "prices from Tarek + HeyGen"
    },
    {
-    "date": "2027-01-03",
+    "date": "2027-01-04",
     "card": "03_nautilus_5711",
     "card_status": "made",
     "knowledge": "5 best Submariner",
@@ -272,7 +272,7 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-04",
+    "date": "2027-01-05",
     "card": "11_gmt_pepsi",
     "card_status": "made",
     "knowledge": "Submariner vs Datejust",
@@ -281,7 +281,7 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-05",
+    "date": "2027-01-06",
     "card": "10_daydate_olive",
     "card_status": "made",
     "knowledge": "GMT Batgirl/Batman bezel",
@@ -290,7 +290,7 @@
     "face_status": "prices from Tarek + HeyGen"
    },
    {
-    "date": "2027-01-06",
+    "date": "2027-01-07",
     "card": "NEW Submariner Date 126610LN",
     "card_status": "to make, free",
     "knowledge": "remake_gmt6_best",
@@ -299,7 +299,7 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-07",
+    "date": "2027-01-08",
     "card": "NEW GMT Batman 126710BLNR",
     "card_status": "to make, free",
     "knowledge": "5 best Daytona",
@@ -308,7 +308,7 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-08",
+    "date": "2027-01-09",
     "card": "NEW Datejust 41 126334 mint green",
     "card_status": "to make, free",
     "knowledge": "remake_tachymeter",
@@ -317,7 +317,7 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-09",
+    "date": "2027-01-10",
     "card": "NEW GMT Bruce Wayne 126710GRNR",
     "card_status": "to make, free",
     "knowledge": "Yacht-Master II bezel",
@@ -326,7 +326,7 @@
     "face_status": "long_game moved to its earlier slot; pull forward the next finished one"
    },
    {
-    "date": "2027-01-10",
+    "date": "2027-01-11",
     "card": "NEW Submariner Starbucks 126610LV",
     "card_status": "to make, free",
     "knowledge": "5 best Day-Date",
@@ -335,7 +335,7 @@
     "face_status": "built; waiting on Tarek for prices"
    },
    {
-    "date": "2027-01-11",
+    "date": "2027-01-12",
     "card": "NEW Daytona 126500LN black",
     "card_status": "to make, free",
     "knowledge": "Daytona 126508 vs Day-Date 228238",
@@ -344,7 +344,7 @@
     "face_status": "needs cover + caption, free"
    },
    {
-    "date": "2027-01-12",
+    "date": "2027-01-13",
     "card": "NEW Datejust 41 Wimbledon 126334",
     "card_status": "to make, free",
     "knowledge": "remake_batman_bezel",
@@ -353,7 +353,7 @@
     "face_status": "needs Face cover, free"
    },
    {
-    "date": "2027-01-13",
+    "date": "2027-01-14",
     "card": "NEW GMT Root Beer 126711CHNR",
     "card_status": "to make, free",
     "knowledge": "5 best Datejust 36",
@@ -362,7 +362,7 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-14",
+    "date": "2027-01-15",
     "card": "NEW Sky-Dweller 336934 blue Oyster",
     "card_status": "to make, free",
     "knowledge": "patek_japan part 2",
@@ -371,7 +371,7 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-15",
+    "date": "2027-01-16",
     "card": "NEW Oyster Perpetual 36 candy pink",
     "card_status": "to make, free",
     "knowledge": "new version of the best Knowledge reel (week 27 Dec)",
@@ -380,7 +380,7 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-16",
+    "date": "2027-01-17",
     "card": "NEW GMT Batgirl 126710BLNR",
     "card_status": "to make, free",
     "knowledge": "new version of the best Knowledge reel (week 3 Jan)",
@@ -389,7 +389,7 @@
     "face_status": "HeyGen"
    },
    {
-    "date": "2027-01-17",
+    "date": "2027-01-18",
     "card": "next card in rotation",
     "card_status": "pick on the day",
     "knowledge": "new version of the best Knowledge reel (week 10 Jan)",
@@ -410,5 +410,5 @@
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
- "RESCHEDULED": "25 Dec, Tarek: 'schedule everything. Don't post anything today... focus on the course. Just reschedule it.' No feed post and no story on 25 Dec; everything restarts 26 Dec per plan_to_15_jan. Routines trig_01VY2ysgtX2f8RGaBAXGppTu (grid) and trig_01GcHvM4MW9SN8r2VagL3ruZ (stories) have a cron that skips day 25: from 26 Dec put the plain daily cron back (37 17,19,21 * * * and 17 12 * * *). If he says wait again: disable the grid routine."
+ "RESCHEDULED": "25 Dec, Tarek: 'dont post anything today only stories, everything else reschedule till Sunday, start again the normal reels and posts'. Feed restarts Sunday 27 Dec per plan_to_15_jan; stories + comments run every day (cron normal). Grid routine trig_01VY2ysgtX2f8RGaBAXGppTu has a cron that skips days 25 and 26: from 27 Dec put the plain daily cron back (37 17,19,21 * * *). Tarek is finishing a new reel himself (course/guide push): post it when he sends it and says so. GUIDE commenters: list to Tarek, reply 'Just sent you the link in your DMs' only after he confirms."
 }
