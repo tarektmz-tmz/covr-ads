@@ -21,3 +21,6 @@ guide_browse_v6_iphone_voice.mp4 (28.6 s). Voice = the v4 take at its natural sp
 
 ## v7 (Tarek 26 Dec: show the watch on the Daytona / Submariner / GMT list covers) = CURRENT, not posted
 guide_browse_v7_iphone_voice.mp4 (28.6 s) = v6 with those three list covers not blurred. stage7.html + r7.js, voice_v6.wav. 0 credits.
+
+## v8 (Tarek 26 Dec: a version with sound effects) = not posted, v7 kept
+guide_browse_v8_iphone_sfx.mp4 = v7 picture + sound effects under the voice (v8.py lists every sound, time and level). Sounds: HeyGen sound-effects search (free, 0 credits) + a two-note "down" tone made in v8.py. No music.
