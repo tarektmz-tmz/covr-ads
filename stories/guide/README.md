@@ -24,3 +24,6 @@ guide_browse_v7_iphone_voice.mp4 (28.6 s) = v6 with those three list covers not 
 
 ## v8 (Tarek 26 Dec: a version with sound effects) = not posted, v7 kept
 guide_browse_v8_iphone_sfx.mp4 = v7 picture + sound effects under the voice (v8.py lists every sound, time and level). Sounds: HeyGen sound-effects search (free, 0 credits) + a two-note "down" tone made in v8.py. No music.
+
+## v9 (Tarek 26 Dec: the tap sound was childish, use a mouse click) = CURRENT with sounds, not posted
+guide_browse_v9_iphone_sfx.mp4 = v8 with a real mouse click on every tap and a soft plain click on BUY / SKIP (v9.py). Never use cartoon "pop" sounds. 0 credits.
