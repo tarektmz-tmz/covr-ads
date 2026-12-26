@@ -1,0 +1,48 @@
+<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href=fonts.css><style>
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;background:#0b5b3c;font-family:Oswald}
+.bg{position:absolute;inset:-40px;background-size:cover;background-position:center;opacity:0}
+#cap{position:absolute;left:90px;right:90px;top:236px;text-align:center}
+#cap .c{display:inline-block;background:#006039;color:#fff;border-radius:26px;padding:18px 44px 22px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+#cap .a{font-weight:700;font-size:86px;line-height:1.08;white-space:nowrap}#cap .b{font-weight:500;font-size:38px;color:#F5C518;line-height:1.25;white-space:nowrap}
+#ph{position:absolute;left:126px;top:478px;width:828px;height:1560px;border-radius:70px;background:#111;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform-origin:50% 40%}
+#sc{position:relative;width:800px;height:1532px;border-radius:58px;overflow:hidden;background:#F6F1E8}
+iframe{position:absolute;left:0;top:0;border:0;width:390px;height:747px;transform-origin:0 0}
+#end{position:absolute;inset:0;opacity:0;text-align:center}
+#end .k{position:absolute;left:90px;right:90px;top:300px;background:#fff;border-radius:36px;padding:60px 40px 56px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#end h1{font:400 100px/1.04 'Source Serif 4';margin:0;color:#181814}#end h1 em{font-style:normal;color:#7A4A2C}
+#end small{display:block;font:700 26px Inter;letter-spacing:.14em;color:#167A4E;margin-bottom:22px}
+#end .l{position:absolute;left:90px;right:90px;top:760px;background:#006039;color:#fff;border-radius:36px;padding:44px 40px 50px;font-weight:600;font-size:66px;line-height:1.22;box-shadow:0 24px 60px rgba(0,0,0,.4)}#end .l b{color:#F5C518;font-weight:700}
+#end .br{position:absolute;left:0;right:0;top:1566px;color:#fff;font:400 58px 'Source Serif 4';text-shadow:0 4px 18px rgba(0,0,0,.6)}#end .br i{display:block;font:600 20px Inter;color:#D6B260;letter-spacing:.1em;margin-top:4px}
+#end .w{position:absolute;top:1130px;height:400px;filter:drop-shadow(0 16px 22px rgba(0,0,0,.5))}#end .m{left:412px;top:1085px;height:470px}#end .br span{display:inline-block;background:#181814;border-radius:28px;padding:16px 60px 20px;box-shadow:0 14px 34px rgba(0,0,0,.4)}</style><div class=bg id=b0 style="background-image:url(rolex_01_wave_counter.jpg)"></div><div class=bg id=b1 style="background-image:url(rolex_02_round_table.jpg)"></div><div class=bg id=b2 style="background-image:url(rolex_05_wave_wall.jpg);background-size:auto 131%;background-position:50% 100%"></div>
+<div id=ph><div id=sc></div></div><div id=cap></div>
+<div id=end><div class=k><small>MEMBERS ONLY</small><h1>Rolex <em>Buying Guide</em></h1></div><div class=l>THE ONLY GUIDE YOU WILL EVER NEED TO <b>MAKE MONEY</b> BUYING AND SELLING WATCHES</div><img class=w src=img/pepsi.webp style='left:150px'><img class=w src=img/gmtrg.webp style='left:680px'><img class='w m' src=img/panda.webp><div class=br><span>ADVANCE<i>WATCH CO</i></span></div></div>
+<script>
+const $=i=>document.getElementById(i),c01=x=>Math.max(0,Math.min(1,x)),eo=x=>1-(1-c01(x))**3,ei=x=>c01(x)**3,io=x=>{x=c01(x);return x<.5?4*x*x*x:1-(-2*x+2)**3/2};
+const topOf=(w,t)=>{const h=[...w.document.querySelectorAll('h1,h2')].find(x=>x.textContent.includes(t));return h.getBoundingClientRect().top+w.scrollY};
+const BEATS=[
+ {d:3.2,h:'home',a:'INSIDE THE GUIDE',b:'What you get when you join',bg:0,f:(w,t)=>w.scrollTo(0,io((t-1.5)/1.6)*150)},
+ {d:4,h:'live',a:"TODAY'S MARKET",b:'What every watch really sells for',bg:0,f:(w,t)=>w.scrollTo(0,150)},
+ {d:3.8,h:'verdicts',a:'BUY OR SKIP?',b:'A verdict on every watch',bg:1,i:w=>{for(let k=0;k<43;k++)w.__adv(100)},f:(w,t)=>w.scrollTo(0,0)},
+ {d:3.4,h:'home',a:'GOING UP IN VALUE',b:'The watches to invest in, ranked',bg:2,i:w=>w.Y=topOf(w,'Going up')-118,f:(w,t)=>w.scrollTo(0,w.Y+io((t-1)/.9)*170)},
+ {d:3.4,h:'home',a:'LOSING VALUE',b:'Know before you pay',bg:2,i:w=>{w.Y=topOf(w,'Watches that')-118},f:(w,t)=>w.scrollTo(0,w.Y+io((t-1)/.9)*215)},
+ {d:4,h:'watches',a:'STORE VS RETAIL',b:'Every watch, side by side',bg:1,i:w=>w.Y=(w.document.querySelector('.gd').getBoundingClientRect().top+w.scrollY)-80,f:(w,t)=>w.scrollTo(0,w.Y*io((t-.7)/1)+io((t-2)/1.9)*230)},
+ {d:3,h:'lists',a:'RANKED LISTS',b:'Open one before you buy',bg:0,f:(w,t)=>{w.scrollTo(0,172);w.document.querySelectorAll('.lane').forEach((l,i)=>{l.style.scrollSnapType='none';l.scrollLeft=(i%2?1-io(t/2.8):io(t/2.8))*560})}},
+ {d:4.2,end:1,bg:2}];
+let T0=0;BEATS.forEach(b=>{b.s=T0;T0+=b.d});window.TOTAL=T0;window.BEATS=BEATS;
+let cur=-1,fr,lt=0;const raf=()=>new Promise(r=>requestAnimationFrame(r));
+window.show=async t=>{let n=BEATS.findIndex(b=>t<b.s+b.d);if(n<0)n=BEATS.length-1;const b=BEATS[n],u=t-b.s;
+ if(n!==cur){cur=n;$('sc').innerHTML='';fr=null;lt=0;if(!b.end){fr=document.createElement('iframe');fr.style.transform='scale('+800/390+')';const l=new Promise(r=>fr.onload=r);fr.src='guide.html?'+n+'#'+b.h;$('sc').append(fr);await l;const w=fr.contentWindow;await w.document.fonts.ready;w.document.body.classList.add('reel');
+   await Promise.all([...w.document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>0)}));
+   if(n===4){const sec=[...w.document.querySelectorAll('section')].find(s=>s.querySelector('h2')?.textContent.includes('Watches that'));const r=[...sec.querySelectorAll('.row')];r.forEach(x=>x.classList.add('hide'));(r.find(x=>x.querySelector('img'))||r[0]).classList.remove('hide')}
+   if(n===3){const sec=[...w.document.querySelectorAll('section')].find(s=>s.querySelector('h2')?.textContent.includes('Going up'));sec.querySelectorAll('.row').forEach(x=>x.classList.toggle('hide',!x.textContent.includes('Panda')))}
+   if(b.i)b.i(w);b.f(w,0);await raf();await raf()}
+   $('cap').innerHTML=b.a?`<div class=c><div class=a>${b.a}</div><div class=b>${b.b}</div></div>`:''}
+ if(fr){const w=fr.contentWindow;while(lt<u-1e-6){const s=Math.min(1/30,u-lt);lt+=s;b.f(w,lt);w.__adv(s*1000);await raf();await raf()}}
+ const L=b.d,o=ei((u-L+.2)/.2),i=eo(u/.38);
+ if(fr)fr.style.left=(n?(1-i)*800:0)-o*800+'px';
+ const pin=n?1:eo(t/.7),out=b.end?ei(u/.35):0;$('ph').style.transform=`translateY(${(1-pin)*1500+out*1500}px) scale(${1+.02*io(u/L)})`;
+ const q=$('cap').firstChild;if(q){const k=eo((u-(n?.05:.25))/.32);q.style.opacity=k*(1-o);q.style.transform=`translateY(${(1-k)*-40}px) scale(${.92+.08*k})`}
+ const pb=n?BEATS[n-1].bg:b.bg;[0,1,2].forEach(j=>{const e=$('b'+j);e.style.opacity=j===b.bg?(pb===b.bg?1:c01(u/.4)):j===pb?1:0;e.style.zIndex=j===b.bg?0:-1;e.style.transform=`scale(${1.03+.0022*t})`});
+ const E=$('end');E.style.opacity=b.end?1:0;if(b.end){[['.k',.15],['.l',.55],['.w',.85],['.br',1.15]].forEach(([s,d])=>{const k=eo((u-d)/.45);E.querySelectorAll(s).forEach(x=>{x.style.opacity=k;x.style.transform=`translateY(${(1-k)*90}px)`})})}
+ await raf();await raf()};
+</script>
