@@ -162,9 +162,10 @@
   },
   {
    "name": "remake_never_buy_retail",
-   "status": "needs_price_ok",
+   "status": "dropped",
    "guide_line": "G5",
-   "note": "Built 23 Dec. Boutique/market prices come from his old summer script: Tarek must confirm them before it is set to ready"
+   "note": "Built 23 Dec. Boutique/market prices come from his old summer script: Tarek must confirm them before it is set to ready",
+   "dropped": "26 Dec: Tarek agreed; another chat (session_01VAmQ1Yq9d7F83qekie3QTN) makes the 'never buy at retail' reel with the Guide pitch. Files kept."
   },
   {
    "name": "daytona_rainbow_avatar",
@@ -331,8 +332,8 @@
     "card_status": "to make, free",
     "knowledge": "5 best Day-Date",
     "knowledge_status": "to script + HeyGen",
-    "face": "remake_never_buy_retail",
-    "face_status": "built; waiting on Tarek for prices"
+    "face": "free Face slot",
+    "face_status": "never_buy_retail dropped 26 Dec; pull forward the next finished one"
    },
    {
     "date": "2027-01-12",
