@@ -9,3 +9,6 @@ stage.html = device frames + browse timeline (TL), r2.js = renderer (m or d). Th
 
 ## v3 (Tarek 26 Dec): phone + his voice, one clear watch per section - DRAFT, not posted
 guide_browse_v3_iphone_voice.mp4 (26 s). Voice voice_v3.wav = DJI Mini, speed 1.1, 1 HeyGen credit. cues.json = second each section starts; stage3.html + r3.js render it. No music.
+
+## v4 (Tarek 26 Dec, his own script text) = CURRENT, not posted
+guide_browse_v4_iphone_voice.mp4 (24.8 s), voice_v4.wav (1 HeyGen credit). Same look as v3; cues.json holds the v4 timing. v3 is replaced.
