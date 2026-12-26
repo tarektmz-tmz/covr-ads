@@ -407,9 +407,19 @@
    "08_aquanaut_5168g (TikTok, Threads)",
    "patek_japan_part1 (TikTok, YouTube, Threads)",
    "remake_top5_first_rolex (TikTok, YouTube, Threads)",
-   "13_daytona_green (TikTok, Threads)"
+   "13_daytona_green (TikTok, Threads)",
+   "never_buy_retail_v4 (TikTok, YouTube, Threads)"
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
- "RESCHEDULED": "25 Dec, Tarek: 'dont post anything today only stories, everything else reschedule till Sunday, start again the normal reels and posts'. Feed restarts Sunday 27 Dec per plan_to_15_jan; stories + comments run every day (cron normal). Grid routine trig_01VY2ysgtX2f8RGaBAXGppTu has a cron that skips days 25 and 26: from 27 Dec put the plain daily cron back (37 17,19,21 * * *). Tarek is finishing a new reel himself (course/guide push): post it when he sends it and says so. GUIDE commenters: list to Tarek, reply 'Just sent you the link in your DMs' only after he confirms."
+ "RESCHEDULED": "25 Dec, Tarek: 'dont post anything today only stories, everything else reschedule till Sunday, start again the normal reels and posts'. Feed restarts Sunday 27 Dec per plan_to_15_jan; stories + comments run every day (cron normal). Grid routine trig_01VY2ysgtX2f8RGaBAXGppTu has a cron that skips days 25 and 26: from 27 Dec put the plain daily cron back (37 17,19,21 * * *). Tarek is finishing a new reel himself (course/guide push): post it when he sends it and says so. GUIDE commenters: list to Tarek, reply 'Just sent you the link in your DMs' only after he confirms.",
+ "posted_outside_grid": [
+  {
+   "name": "never_buy_retail_v4",
+   "date": "2026-12-26",
+   "media": "18113850623349695",
+   "url": "https://www.instagram.com/reel/DhZndajsXLn/",
+   "type": "trial reel (SS_PERFORMANCE), Comment GUIDE"
+  }
+ ]
 }
