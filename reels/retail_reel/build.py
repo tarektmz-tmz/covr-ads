@@ -3,6 +3,7 @@ BRIGHT boutique background (never dark/faded), clean store cut-outs (soft shadow
 usage: python3 build.py OUT.mp4 [t1,t2 stills]   (voice.wav + words.json [[word,start,end],...] next to this file)"""
 import sys, os, re, math, json, subprocess
 from multiprocessing import Pool
+import screens
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'; R = HERE + '../'
 W, H, FPS, TOTAL = 1080, 1920, 30, 81.0
@@ -47,9 +48,9 @@ def paste(cv, im, x, y, a=1.0, s=1.0):
 
 # name on screen, sub line, file, boutique, market, spoken boutique, spoken market, spoken loss
 SC = [('GMT-MASTER II', 'FULL ROSE GOLD', '1_gmt_126715chnr_black', 58100, 47000, '$58,100', '$47,000', '$11,000'),
+      ('SKY-DWELLER', 'WHITE GOLD · OYSTERFLEX', '4_skydweller_336239_black_oysterflex', 58340, 45100, '$58,340', '$45,100', '$13,000'),
       ('SKY-DWELLER', 'FULL YELLOW GOLD', '2_skydweller_336938_black_jubilee', 67200, 53900, '$67,200', '$53,900', '$13,000'),
       ('SUBMARINER', 'FULL YELLOW GOLD', '3_submariner_126618ln_black', 55640, 43400, '$55,640', '$43,400', '$12,000'),
-      ('SKY-DWELLER', 'WHITE GOLD · OYSTERFLEX', '4_skydweller_336239_black_oysterflex', 58340, 45100, '$58,340', '$45,100', '$13,000'),
       ('DAY-DATE', 'FULL GOLD · DIAMOND DIAL & BEZEL', '5_daydate40_228348rbr_black_diamond', 85100, 71980, '$85,100', '$71,980', '$13,000')]
 S = []; k = 3.0
 for sc, n in zip(SC, ('One', 'Two', 'Three', 'Four', 'Five')):
@@ -123,15 +124,15 @@ def init():
     A['com'] = comment("AND WE'LL SEND YOU THE LINK"); A['pop'] = comment('TO GET ACCESS TO THE WATCH', 'INVESTING EDUCATION SYSTEM', 470)
     # his guide page (real screenshots of advancewatchco.ae/pages/rolex-buying-guide, 26 Dec) in a phone frame
     def phone(n, h=None):
-        im = Image.open(HERE + f'guide/g{n}.png').convert('RGB'); im = im.resize((620, round(im.height * 620 / im.width)), Image.LANCZOS).crop((0, 0, 620, h or 1030))
+        im = n if h == 0 else Image.open(HERE + f'guide/g{n}.png'); im = im.convert('RGB'); im = im.resize((620, round(im.height * 620 / im.width)), Image.LANCZOS).crop((0, 0, 620, h or 1030))
         c = box(620 + 28, im.height + 28, (18, 18, 16), 46); m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 34, fill=255); c.paste(im, (44, 44), m); return c
-    for n in (1, 3, 4, 5): A[f'g{n}'] = phone(n)
+    A['g1'] = phone(1); A['phone'] = phone
     A['g1s'] = phone(1, 560)
     # hook: 5 hidden watches, nothing given away
     c = box(156, 300, WHITE, 26); d = ImageDraw.Draw(c); put(c, txt('?', F(190), GREEN), c.height / 2); A['mys'] = c
     # recap list (text only)
     c = box(900, 520, WHITE, 34)
-    for j, (n, sc) in enumerate(zip(('ROSE GOLD GMT', 'YELLOW GOLD SKY-DWELLER', 'YELLOW GOLD SUBMARINER', 'WHITE GOLD SKY-DWELLER', 'DIAMOND DAY-DATE'), SC)):
+    for j, (n, sc) in enumerate(zip(('ROSE GOLD GMT', 'WHITE GOLD SKY-DWELLER', 'YELLOW GOLD SKY-DWELLER', 'YELLOW GOLD SUBMARINER', 'DIAMOND DAY-DATE'), SC)):
         a = txt(n, F(50, 'SemiBold'), INK); b = txt(f'-{money(sc[3] - sc[4])}', F(56), RED); y = 30 + 65 + j * 98
         c.alpha_composite(a, (30 + 45, y - a.height // 2)); c.alpha_composite(b, (30 + 855 - b.width, y - b.height // 2))
     A['list'] = c
@@ -196,11 +197,13 @@ def frame(t):
             a = (t - t0) / .3
             if a > 0 and t < t1: paste(cv, A[k], x, y, o * e(a) * (1 - cl((t - t1 + .2) / .2)), .85 + .15 * back(a))
         g = P['edu'] - .5; w = P['want'] - .05; y = 945
-        C('q', 570, P0 - .1, g); C('real', 860, P['real'] - .1, g); C('mkt', 1150, P['market'], g)
-        ts = [g, at('which watch', P0) - .1, at('which watches', P0) - .1, at('which ones', P0) - .1, w]
-        for k, a0, a1 in zip(('g1', 'g5', 'g3', 'g4'), ts, ts[1:]):   # the page slides in like a swipe
+        mk = P['market'] - .15; C('q', 570, P0 - .1, mk); C('real', 860, P['real'] - .1, mk)
+        # inside the guide: moving screens, each one matched to the words
+        t1, t2, t3 = at('which watch', P0) - .1, at('which watches', P0) - .1, at('which ones', P0) - .1
+        for k, a0, a1 in ((lambda u: screens.market(u), mk, g), (None, g, t1), (lambda u: screens.verdict(u, P['buy'] - t1, P['avoid'] - t1), t1, t2), (lambda u: screens.winners(u), t2, t3), (lambda u: screens.losers(u), t3, w)):
             if a0 <= t < a1 + .25:
-                q = e((t - a0) / .35); z = e((t - a1) / .35); paste(cv, A[k], W / 2 + (1 - q) * 900 - z * 900, y, o * q * (1 - z), 1 + .012 * (t - a0))
+                q = e((t - a0) / .35); z = e((t - a1) / .35)
+                paste(cv, A['g1'] if k is None else A['phone'](k(t - a0), 0), W / 2 + (1 - q) * 900 - z * 900, y, o * q * (1 - z), 1 if k else 1 + .012 * (t - a0))
         C('com', 625, w, 999); C('g1s', 1160, w + .15, 999)
     if t >= SEND - .1:
         d = t - SEND + .1; o = 1 - cl((t - POP + .1) / .2)
