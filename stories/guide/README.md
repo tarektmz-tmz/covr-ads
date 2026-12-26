@@ -15,3 +15,6 @@ guide_browse_v4_iphone_voice.mp4 (24.8 s), voice_v4.wav (1 HeyGen credit). Same 
 
 ## v5 (Tarek 26 Dec: "go slow, slow and clear") = CURRENT, not posted
 guide_browse_v5_iphone_voice.mp4 (43.6 s). Voice = the v4 take slowed to 86% with pauses between lines (v5.py, 0 credits). One slow scroll down the home page, then Watches > Panda > Lists. stage5.html + r5.js render it; the scene times are inside stage5.html.
+
+## v6 (Tarek 26 Dec: "don't slow down my voice, just the screens a tiny bit") = CURRENT, not posted
+guide_browse_v6_iphone_voice.mp4 (28.6 s). Voice = the v4 take at its natural speed (NEVER slow his voice down), short gaps between lines; v5 route with 1.2 s scrolls. v6.py + stage6.html + r6.js. 0 credits.
