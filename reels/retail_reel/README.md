@@ -10,7 +10,7 @@ Structure (keep this order):
 5. END: total lost + text list, then the pop-up "Comment GUIDE to get access to the watch investing education system" (last 3 s).
 
 Look: boutique at FULL brightness (never dark or faded), store PNGs with soft shadow only (no glow, no box), ONE Rolex logo with the name, white/green cards.
-Cover: one Rolex logo, popular watches that are NOT in the reel (Panda, Pepsi, Batman) so people stay curious.
+Cover: one Rolex logo, watches BLURRED, title in RED, one white line under it (what you lose). Nothing recognisable, so people stay curious.
 Prices: only from Tarek (this one: his viral script, market minus $1,500). Phone screens: no invented numbers, unknown names stay blurred, "example prices" label stays.
 
-Files: recut.py (re-orders the voice, 0 credits) -> build.py OUT.mp4 (config SC / BGN at the top) ; screens.py (phone screens) ; cover.py OUT.jpg ["LINE 1" "LINE 2"] ; guide/ (page screenshots).
+Files: recut.py (re-orders the voice, 0 credits) -> build.py OUT.mp4 (config SC / BGN at the top) ; screens.py (phone screens) ; cover.py OUT.jpg ; guide/ (page screenshots).
