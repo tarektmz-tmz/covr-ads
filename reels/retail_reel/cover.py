@@ -8,8 +8,7 @@ cv = b.ImageEnhance.Brightness(im).enhance(1.55).convert('RGBA')
 # ONE Rolex logo only (crown + the word ROLEX), big and clear (Tarek 26 Dec)
 t = b.txt('FORMER ROLEX EMPLOYEE', b.F(52, 'SemiBold'), b.WHITE, 5); b.paste(cv, t, W / 2, 272)
 b.paste(cv, b.plaque(400), W / 2, 455)
-for i, x, h, a in ((1, 235, 560, 7), (4, 845, 560, -7), (0, 540, 690, 0)):
-    b.paste(cv, b.cut(b.SC[i][2], h).rotate(a, expand=True, resample=Image.BICUBIC), x, 950 + (30 if a else 0))
+b.paste(cv, b.cut(b.SC[0][2], 690), W / 2, 950)   # one watch only: the list stays hidden
 b.paste(cv, b.fit('NEVER BUY THESE', 900, 160, b.WHITE, stroke=9), W / 2, 1375)
 y = b.box(860, 170, b.YEL + (255,), 18); b.put(y, b.fit('AT RETAIL', 780, 150, b.INK), y.height / 2); b.paste(cv, y, W / 2, 1555)
 cv.convert('RGB').save(sys.argv[1], quality=93)

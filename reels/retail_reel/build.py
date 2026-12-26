@@ -85,7 +85,7 @@ def bgload(n):
     return ImageEnhance.Brightness(im).enhance(1.45 if n == 'rolex_05_wave_wall' else 1.06)
 def init():
     A['bg'] = {n: bgload(n) for n in set(BGN)}
-    A['w'] = [cut(sc[2], 660) for sc in SC]; A['m'] = [cut(sc[2], 400) for sc in SC]
+    A['w'] = [cut(sc[2], 660) for sc in SC]; pass
     A['plq'] = plaque()
     A['name'] = []
     for i, sc in enumerate(SC):
@@ -121,6 +121,20 @@ def init():
         for j, t in enumerate([l1] + ([l2] if l2 else [])): put(c, fit(t, 830, 52, GREEN, 'SemiBold'), 30 + 325 + 70 * j)
         return c
     A['com'] = comment("AND WE'LL SEND YOU THE LINK"); A['pop'] = comment('TO GET ACCESS TO THE WATCH', 'INVESTING EDUCATION SYSTEM', 470)
+    # his guide page (real screenshots of advancewatchco.ae/pages/rolex-buying-guide, 26 Dec) in a phone frame
+    def phone(n, h=None):
+        im = Image.open(HERE + f'guide/g{n}.png').convert('RGB'); im = im.resize((620, round(im.height * 620 / im.width)), Image.LANCZOS).crop((0, 0, 620, h or 1030))
+        c = box(620 + 28, im.height + 28, (18, 18, 16), 46); m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 34, fill=255); c.paste(im, (44, 44), m); return c
+    for n in (1, 3, 4, 5): A[f'g{n}'] = phone(n)
+    A['g1s'] = phone(1, 560)
+    # hook: 5 hidden watches, nothing given away
+    c = box(156, 300, WHITE, 26); d = ImageDraw.Draw(c); put(c, txt('?', F(190), GREEN), c.height / 2); A['mys'] = c
+    # recap list (text only)
+    c = box(900, 520, WHITE, 34)
+    for j, (n, sc) in enumerate(zip(('ROSE GOLD GMT', 'YELLOW GOLD SKY-DWELLER', 'YELLOW GOLD SUBMARINER', 'WHITE GOLD SKY-DWELLER', 'DIAMOND DAY-DATE'), SC)):
+        a = txt(n, F(50, 'SemiBold'), INK); b = txt(f'-{money(sc[3] - sc[4])}', F(56), RED); y = 30 + 65 + j * 98
+        c.alpha_composite(a, (30 + 45, y - a.height // 2)); c.alpha_composite(b, (30 + 855 - b.width, y - b.height // 2))
+    A['list'] = c
     # ending
     c = box(900, 290, RED + (255,), 34); put(c, txt('TOTAL LOST ON 5 WATCHES', F(54, 'SemiBold'), WHITE), 30 + 66); put(c, txt(f'-{money(sum(s[3] - s[4] for s in SC))}', F(150), WHITE), 30 + 188); A['tot'] = c
     c = box(900, 140, WHITE, 28); put(c, fit('SEND THIS TO SOMEONE ABOUT TO OVERPAY', 830, 60, INK), c.height / 2); A['send'] = c
@@ -167,31 +181,32 @@ def stage(cv, i, t):
         a = (t - at('diamonds', s['l'])) / .3
         if a > 0: paste(cv, A['dia'], W / 2, 640, out * e(a), .8 + .2 * back(a))
 
-def row(cv, t, y, s=1.0, a=1.0, d=.1):
-    for j in (0, 4, 1, 3, 2):
-        q = e((t - d * abs(j - 2)) / .45); paste(cv, A['m'][j], 540 + (j - 2) * 172, y + (1 - q) * 160 + abs(j - 2) * 14, q * a, s * (1.0 if j == 2 else .9 if j in (1, 3) else .82))
+def row(cv, t, y, a=1.0):
+    for j in range(5):
+        q = e((t - .1 * j) / .4); paste(cv, A['mys'], 540 + (j - 2) * 182, y + (1 - q) * 140 + 6 * math.sin(t * 3 + j), q * a)
 
 def frame(t):
     cv = bg(t).convert('RGBA')
     if t < S[0]['s'] + .1:
-        o = 1 - cl((t - S[0]['s'] + .15) / .2); row(cv, t + .25, 1090, 1.12, o); paste(cv, A['hook'], W / 2, 625, o, .94 + .06 * back(t / .35 + .4))
+        o = 1 - cl((t - S[0]['s'] + .15) / .2); row(cv, t + .25, 1060, o); paste(cv, A['hook'], W / 2, 625, o, .94 + .06 * back(t / .35 + .4))
     for i in range(5): stage(cv, i, t)
     if P0 - .1 <= t < S[2]['s']:
         o = 1 - cl((t - S[2]['s'] + .2) / .2)
         def C(k, y, t0, t1, x=W / 2):
             a = (t - t0) / .3
             if a > 0 and t < t1: paste(cv, A[k], x, y, o * e(a) * (1 - cl((t - t1 + .2) / .2)), .85 + .15 * back(a))
-        g = P['edu'] - .5
+        g = P['edu'] - .5; w = P['want'] - .05; y = 945
         C('q', 570, P0 - .1, g); C('real', 860, P['real'] - .1, g); C('mkt', 1150, P['market'], g)
-        w = P['want'] - .05
-        C('guide', 580, g, w); C('c1', 880, P['buy'], w, 300); C('c2', 880, P['avoid'], w, 780); C('c3', 1150, P['inv'], w, 300); C('c4', 1150, P['cost'], w, 780)
-        C('com', 660, w, 999)
-        if t > w: row(cv, t - w, 1150, 1.0, o)
+        ts = [g, at('which watch', P0) - .1, at('which watches', P0) - .1, at('which ones', P0) - .1, w]
+        for k, a0, a1 in zip(('g1', 'g5', 'g3', 'g4'), ts, ts[1:]):   # the page slides in like a swipe
+            if a0 <= t < a1 + .25:
+                q = e((t - a0) / .35); z = e((t - a1) / .35); paste(cv, A[k], W / 2 + (1 - q) * 900 - z * 900, y, o * q * (1 - z), 1 + .012 * (t - a0))
+        C('com', 625, w, 999); C('g1s', 1160, w + .15, 999)
     if t >= SEND - .1:
         d = t - SEND + .1; o = 1 - cl((t - POP + .1) / .2)
-        row(cv, d, 1180, 1.05, 1); paste(cv, A['tot'], W / 2, 600, o * e(d / .3), .85 + .15 * back(d / .3)); paste(cv, A['send'], W / 2, 845, o * e((d - .3) / .3))
+        paste(cv, A['tot'], W / 2, 600, o * e(d / .3), .85 + .15 * back(d / .3)); paste(cv, A['send'], W / 2, 845, o * e((d - .3) / .3)); paste(cv, A['list'], W / 2, 1200, o * e((d - .15) / .3))
         a = (t - POP) / .3
-        if a > 0: paste(cv, A['pop'], W / 2, 680, e(a), .75 + .25 * back(a))
+        if a > 0: paste(cv, A['pop'], W / 2, 665, e(a), .75 + .25 * back(a)); paste(cv, A['g1s'], W / 2, 1235 + (1 - e(a)) * 120, e(a))
     paste(cv, A['plq'], W / 2, 316)
     caption(cv, t); paste(cv, A['awc'], W / 2, 1735)
     return cv.convert('RGB')
