@@ -31,4 +31,5 @@ Every reel gets a different guide line G1-G7 (one each). Sunday 27 Dec: score th
 ## Results log
 | Date | Media id | Column | Hook | Guide line | Keyword | Reach | Keyword comments | Score /1K | Guide sessions |
 |---|---|---|---|---|---|---|---|---|---|
-| 24 Dec | 17986666092138785 | Guide launch reel (outside grid) | Is that Rolex a good buy? | "Comment GUIDE and we'll send you the link" | GUIDE | to fill Sunday | 39 leads by 25 Dec 10:35 Dubai, all DMed by Tarek and answered publicly | to fill | to fill |
+| 24 Dec | 17986666092138785 | Guide launch reel (outside grid) | Is that Rolex a good buy? | "Comment GUIDE and we'll send you the link" | GUIDE | to fill Sunday | 43 leads by 26 Dec 11:00 Dubai, all answered publicly | to fill | to fill |
+| 26 Dec | 18069667826634138 | 5 Rolex never buy at retail (outside grid) | 5 Rolex you should never buy at retail | "Comment GUIDE and we'll send you the link" | GUIDE | to fill Sunday | 10 in the first 75 min (by 26 Dec 11:00 Dubai), auto-answered | to fill | to fill |
