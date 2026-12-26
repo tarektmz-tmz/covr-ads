@@ -18,3 +18,6 @@ guide_browse_v5_iphone_voice.mp4 (43.6 s). Voice = the v4 take slowed to 86% wit
 
 ## v6 (Tarek 26 Dec: "don't slow down my voice, just the screens a tiny bit") = CURRENT, not posted
 guide_browse_v6_iphone_voice.mp4 (28.6 s). Voice = the v4 take at its natural speed (NEVER slow his voice down), short gaps between lines; v5 route with 1.2 s scrolls. v6.py + stage6.html + r6.js. 0 credits.
+
+## v7 (Tarek 26 Dec: show the watch on the Daytona / Submariner / GMT list covers) = CURRENT, not posted
+guide_browse_v7_iphone_voice.mp4 (28.6 s) = v6 with those three list covers not blurred. stage7.html + r7.js, voice_v6.wav. 0 credits.
