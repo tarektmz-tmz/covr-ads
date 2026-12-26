@@ -12,3 +12,6 @@ guide_browse_v3_iphone_voice.mp4 (26 s). Voice voice_v3.wav = DJI Mini, speed 1.
 
 ## v4 (Tarek 26 Dec, his own script text) = CURRENT, not posted
 guide_browse_v4_iphone_voice.mp4 (24.8 s), voice_v4.wav (1 HeyGen credit). Same look as v3; cues.json holds the v4 timing. v3 is replaced.
+
+## v5 (Tarek 26 Dec: "go slow, slow and clear") = CURRENT, not posted
+guide_browse_v5_iphone_voice.mp4 (43.6 s). Voice = the v4 take slowed to 86% with pauses between lines (v5.py, 0 credits). One slow scroll down the home page, then Watches > Panda > Lists. stage5.html + r5.js render it; the scene times are inside stage5.html.
