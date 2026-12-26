@@ -1,0 +1,59 @@
+<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href=fonts.css><style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;position:relative;background:#F3F3F1;font-family:Inter}
+#scr{position:absolute;overflow:hidden;background:#F6F1E8}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+/* iPhone */
+.m #fr{position:absolute;left:104px;top:42px;width:872px;height:1836px;border-radius:142px;background:linear-gradient(100deg,#8d8a85,#d9d6d0 6%,#8f8c87 12%,#77746f 50%,#8f8c87 88%,#dedbd5 94%,#85827d);box-shadow:0 40px 90px rgba(0,0,0,.28),0 8px 24px rgba(0,0,0,.18)}
+.m #fr:before{content:'';position:absolute;inset:7px;border-radius:135px;background:#050505}
+.m .bt{position:absolute;width:9px;border-radius:5px;background:linear-gradient(90deg,#77746f,#b9b6b0)}
+.m #scr{left:130px;top:68px;width:820px;height:1784px;border-radius:116px}
+.m #isl{position:absolute;left:50%;top:24px;width:252px;height:74px;margin-left:-126px;border-radius:40px;background:#000;z-index:5}
+.m #st{position:absolute;left:0;right:0;top:36px;z-index:4;color:#fff;font:600 35px Inter;height:50px}.m #st b{position:absolute;left:92px;font-weight:600}.m #st svg{position:absolute;right:66px;top:6px;height:30px}
+.m #hi{position:absolute;left:50%;bottom:16px;width:290px;height:10px;margin-left:-145px;border-radius:6px;background:#fff;z-index:6}
+#dot{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:rgba(120,120,120,.38);border:3px solid rgba(255,255,255,.75);box-shadow:0 4px 16px rgba(0,0,0,.25);opacity:0;z-index:9}
+/* laptop */
+.d #fr{position:absolute;left:204px;top:26px;width:1512px;height:970px;border-radius:38px 38px 10px 10px;background:#0b0b0c;border:4px solid #a9abae;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.d #scr{left:224px;top:48px;width:1472px;height:920px;border-radius:16px 16px 0 0}
+.d #base{position:absolute;left:52px;top:992px;width:1816px;height:44px;border-radius:6px 6px 40px 40px;background:linear-gradient(#e3e4e6,#c3c5c8 40%,#8f9194);box-shadow:0 26px 40px rgba(0,0,0,.25)}.d #base:before{content:'';position:absolute;left:50%;top:0;width:280px;margin-left:-140px;height:16px;border-radius:0 0 16px 16px;background:#a4a6a9}
+.d #dot{width:40px;height:40px;margin:0;background:none;border:0;box-shadow:none;border-radius:0}
+.m #base,.d #isl,.d #st,.d #hi,.d .bt{display:none}
+#end{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#F3F3F1;z-index:20;opacity:0;text-align:center}#end small{position:absolute;left:0;right:0;top:300px;font:700 30px Inter;letter-spacing:.16em;color:#167A4E}#end h1{position:absolute;left:0;right:0;top:360px;margin:0;font:400 112px/1.05 'Source Serif 4';color:#181814}#end h1 em{font-style:normal;color:#7A4A2C}#end img{position:absolute;left:50%;top:640px;height:560px;transform:translateX(-50%);filter:drop-shadow(0 22px 26px rgba(0,0,0,.28))}#end p{position:absolute;left:100px;right:100px;top:1262px;margin:0;font:600 60px/1.28 Inter;color:#181814}#end p b{color:#167A4E}#end i{position:absolute;left:0;right:0;top:1600px;font:400 50px 'Source Serif 4';font-style:normal;color:#181814}</style><body><div id=end><small>MEMBERS ONLY</small><h1>Rolex <em>Buying Guide</em></h1><img src=img/panda.webp><p>The only guide you will ever need to <b>make money</b> buying and selling watches</p><i>ADVANCE WATCH CO</i></div><div class=bt style="left:97px;top:330px;height:66px"></div><div class=bt style="left:97px;top:450px;height:126px"></div><div class=bt style="left:97px;top:606px;height:126px"></div><div class=bt style="left:974px;top:500px;height:200px"></div>
+<div id=fr></div><div id=base></div><div id=scr><div id=st><b>9:41</b><svg viewBox="0 0 150 30"><g fill="#fff"><rect x="0" y="18" width="7" height="11" rx="2"/><rect x="11" y="13" width="7" height="16" rx="2"/><rect x="22" y="7" width="7" height="22" rx="2"/><rect x="33" y="1" width="7" height="28" rx="2"/><path d="M66 6c7 0 13 3 17 7l-3 4c-4-4-9-6-14-6s-10 2-14 6l-3-4c4-4 10-7 17-7zm0 9c4 0 8 2 11 5l-4 4c-2-2-4-3-7-3s-5 1-7 3l-4-4c3-3 7-5 11-5zm0 9c2 0 3 1 4 2l-4 4-4-4c1-1 2-2 4-2z"/><rect x="101" y="6" width="34" height="18" rx="4"/><rect x="142" y="11" width="4" height="9" rx="2"/></g><rect x="97.500" y="2.500" width="41" height="25" rx="8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></svg></div><div id=isl></div><div id=hi></div></div><div id=dot></div>
+<script>
+const M=!location.search.includes('d'),$=i=>document.getElementById(i);document.body.className=M?'m':'d';if(!M)$('dot').innerHTML='<svg width=40 height=46 viewBox="0 0 20 23"><path d="M2 1v17l4.500-4 3 7 3-1.300-3-6.700H16z" fill="#111" stroke="#fff" stroke-width="1.500"/></svg>';
+const VW=M?393:1200,VH=M?855:750,SC=M?820/393:1472/1200,OX=M?130:224,OY=M?68:48;
+const c01=x=>Math.max(0,Math.min(1,x)),io=x=>{x=c01(x);return x<.5?4*x*x*x:1-(-2*x+2)**3/2},fl=x=>1-(1-c01(x))**3.6;
+const raf=()=>new Promise(r=>requestAnimationFrame(r));let W,D;
+const q=s=>D.querySelector(s),byT=(s,t)=>[...D.querySelectorAll(s)].find(x=>x.textContent.includes(t));
+const hy=(t,o=M?120:90)=>()=>{const h=byT('h1,h2,h3,summary',t);return h.getBoundingClientRect().top+W.scrollY-o};
+const by=n=>()=>W.scrollY+n, tab=r=>()=>q((M?'#tabs':'#side')+` a[data-r="${r}"]`);
+/* [time, kind, target, duration] */
+const C=window.C,lane=()=>q('.tile[href="#list-first-daytona"]').closest('.lane'),TL=[
+ [.8,'s',hy("Today's",150),.9],
+ [C.live,'t',tab('live')],[C.live+2,'s',hy('Market board',140),1.2],
+ [C.buy,'t',tab('verdicts')],[C.buy+2.1,'s',by(395),1.2],
+ [C.up-.7,'t',tab('home')],[C.up-.45,'s',hy('Going up',150),1],[C.lose,'s',hy('Watches that',150),1.1],
+ [C.watch,'t',tab('watches')],[C.watch+.3,'s',by(395),.7],[C.watch+1.15,'t',()=>q('#grid a[href="#watch-panda"]')],
+ [C.lists,'t',tab('lists')],[C.lists+.55,'l',lane,.6,()=>q('.tile[href="#list-first-daytona"]')],[C.sub,'l',lane,.7,()=>q('.tile[href="#list-first-submariner"]')],[C.gmt,'l',lane,.7,()=>q('.tile[href="#list-first-gmt"]')]];
+window.TOTAL=C.total;const FPS=30;let F=-1,act=[],rows=0;
+/* Tarek 26 Dec: blur almost every watch, ONE clear watch per section */
+function locks(){const P=/Panda/;
+ D.querySelectorAll('.rows:not([data-k])').forEach(r=>{r.dataset.k=1;const R=[...r.querySelectorAll('.row')],k=R.find(x=>P.test(x.textContent))||R.find(x=>x.querySelector('.th img'));R.forEach(x=>x.classList.toggle('hide',x!==k))});
+ const B=(sel,ok)=>D.querySelectorAll(sel+':not([data-k])').forEach(x=>{x.dataset.k=1;if(!ok(x))x.classList.add(x.classList.contains('bc')?'hide':'bz')});
+ B('.bc',x=>P.test(x.textContent));B('.ti',x=>P.test(x.textContent));B('#bs .bk',x=>/Panda|Daytona, black/.test(x.textContent));B('.bk',x=>P.test(x.textContent));
+ B('.tile',x=>/#list-(first-daytona|up)$/.test(x.getAttribute('href')));
+ const m=D.getElementById('mk');if(m)m.classList.toggle('bz',!/rose gold/.test(m.textContent))}
+window.init=async()=>{const f=document.createElement('iframe');f.style.cssText=`width:${VW}px;height:${VH}px;transform:scale(${SC})`;const l=new Promise(r=>f.onload=r);f.src=(M?'gm':'gd')+'.html#home';$('scr').prepend(f);await l;W=f.contentWindow;D=W.document;await D.fonts.ready;D.body.classList.add('reel');{const st=D.createElement('style');st.textContent='.bz img,.bz .ph0{filter:blur(9px)}.ti.bz img{filter:blur(4px)}.bz .nm,.bz .rf,.bz .big,.bz .phx small{filter:blur(6px)}.ti.bz span{filter:blur(4px)}.tile.bz img{filter:blur(8px)}';D.head.append(st)}locks();await Promise.all([...D.images].map(i=>{i.loading='eager';return i.decode().catch(()=>0)}));await raf();await raf()};
+let cx=1000,cy=560,px=1000,py=560,plan=null;
+function center(e){const r=e.getBoundingClientRect(),x=r.left+Math.min(r.width/2,M?r.width/2:90),y=r.top+r.height/2;if(y<0||y>VH)console.log('OFFSCREEN',e.outerHTML.slice(0,60),y);return[OX+x*SC,OY+y*SC]}
+window.step=async shot=>{F++;const t=F/FPS,dot=$('dot');let op=0,s=1;
+ for(const a of TL){const[at,k,tg,du]=a,u=t-at;
+  if(k==='s'&&u>=0&&u<=du+.05){if(a.y1===undefined){a.y0=W.scrollY;a.y1=Math.max(0,Math.min(tg(),D.documentElement.scrollHeight-VH));if(M){a.fx=OX+(230+((at*37)%60))*SC;a.dir=a.y1>a.y0?-1:1}}W.scrollTo(0,a.y0+(a.y1-a.y0)*(M?fl(u/du):io(u/du)));if(M){const v=c01(u/.34);cx=a.fx;cy=OY+(610+a.dir*250*fl(v))*SC;op=u<.34?1-Math.max(0,(v-.7)/.3):0}}
+  if(k==='l'&&u>=0&&u<=du+.05){if(!a.e){a.e=tg();a.x0=a.e.scrollLeft;const T=a[4]();a.x1=a.x0+T.getBoundingClientRect().left-a.e.getBoundingClientRect().left-14}a.e.scrollLeft=a.x0+(a.x1-a.x0)*fl(u/du);if(M){const v=c01(u/.34),r=a.e.getBoundingClientRect();cx=OX+(310-230*fl(v))*SC;cy=OY+(r.top+r.height/2)*SC;op=u<.34?1-Math.max(0,(v-.7)/.3):0}}
+  if(k==='t'){const lead=M?.2:.8;if(u>=-lead-1e-6&&u<.24){if(!a.p&&!a.done){a.p=center(tg());a.f=[cx,cy]}
+    if(M){[cx,cy]=a.p;op=c01((u+lead)/.12)*(u>.1?1-(u-.1)/.14:1);s=u<0?1.12-.3*c01((u+lead)/lead):.82+u}
+    else{const v=io((u+lead)/(lead-.08));cx=a.f[0]+(a.p[0]-a.f[0])*v;cy=a.f[1]+(a.p[1]-a.f[1])*v-Math.sin(v*Math.PI)*24;s=u>-.05&&u<.1?.84:1}}
+   if(u>=0&&!a.done){a.done=1;tg().click();await raf();await raf();locks();await Promise.all([...D.images].map(i=>{i.loading='eager';return i.decode().catch(()=>0)}))}}
+ }
+ dot.style.left=cx+'px';dot.style.top=cy+'px';dot.style.opacity=M?op:1;dot.style.transform=`scale(${s})`;
+ {const e=$('end'),v=io((t-C.end)/.45);e.style.opacity=v;e.querySelectorAll('h1,p,img').forEach((x,i)=>{const k=fl((t-C.end-.1-i*.15)/.8);x.style.opacity=k;x.style.translate='0 '+(1-k)*60+'px'})}W.__adv(1000/FPS);locks();await raf();if(shot)await raf()};
+</script>

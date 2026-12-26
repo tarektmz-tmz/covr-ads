@@ -6,3 +6,6 @@ NEVER commit the members area page here: this repo is public and the lists are p
 ## v2 (Tarek 26 Dec): no background, full device, natural browsing - DRAFT, not posted
 guide_browse_v2_iphone.mp4 (1080x1920, 29.4 s) and guide_browse_v2_desktop.mp4 (1920x1080, 29.6 s), silent.
 stage.html = device frames + browse timeline (TL), r2.js = renderer (m or d). They need private copies gm.html / gd.html of the members page (not in the repo). v1 is replaced by v2.
+
+## v3 (Tarek 26 Dec): phone + his voice, one clear watch per section - DRAFT, not posted
+guide_browse_v3_iphone_voice.mp4 (26 s). Voice voice_v3.wav = DJI Mini, speed 1.1, 1 HeyGen credit. cues.json = second each section starts; stage3.html + r3.js render it. No music.
