@@ -1,0 +1,211 @@
+"""'5 Rolex you should never buy at retail' + Rolex Buying Guide pitch midway (26 Dec). Voice only, no face, NO music.
+BRIGHT boutique background (never dark/faded), clean store cut-outs (soft shadow, no glow, no box), Rolex logo always on screen.
+usage: python3 build.py OUT.mp4 [t1,t2 stills]   (voice.wav + words.json [[word,start,end],...] next to this file)"""
+import sys, os, re, math, json, subprocess
+from multiprocessing import Pool
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+HERE = os.path.dirname(os.path.abspath(__file__)) + '/'; R = HERE + '../'
+W, H, FPS, TOTAL = 1080, 1920, 30, 81.0
+WORDS = os.environ.get('WORDS', HERE + 'words.json'); TMP = os.environ.get('TMPD', '/tmp') + '/'
+words = [dict(w=a, s=float(b), e=float(c)) for a, b, c in json.load(open(WORDS))]
+cln = lambda x: re.sub(r"[^a-z0-9\-']", '', x.lower())
+def at(p, after=0.0):
+    p = [cln(x) for x in p.split()]
+    for i in range(len(words) - len(p) + 1):
+        if words[i]['s'] >= after and all(cln(words[i + j]['w']) == p[j] for j in range(len(p))): return words[i]['s']
+    raise KeyError(p)
+GREEN = (0, 96, 57); GOLD = (163, 126, 44); INK = (22, 24, 23); GREY = (110, 112, 110); RED = (208, 32, 32); WHITE = (255, 255, 255); YEL = (255, 214, 0)
+_f = {}
+def F(s, wt='Bold'):
+    if (s, wt) not in _f:
+        f = ImageFont.truetype(R + 'remakes/assets/oswald.ttf', s); f.set_variation_by_name(wt); _f[s, wt] = f
+    return _f[s, wt]
+cl = lambda x: max(0.0, min(1.0, x))
+e = lambda x: 1 - (1 - cl(x)) ** 3
+def back(x): x = cl(x); c = 1.4; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+def txt(t, f, c, stroke=0, sc=(0, 0, 0)):
+    b = f.getbbox(t, stroke_width=stroke); im = Image.new('RGBA', (b[2] - b[0] + 4, b[3] - b[1] + 4))
+    ImageDraw.Draw(im).text((2 - b[0], 2 - b[1]), t, font=f, fill=c, stroke_width=stroke, stroke_fill=sc); return im
+def fit(t, w, s, c, wt='Bold', **k):
+    while F(s, wt).getlength(t) > w: s -= 2
+    return txt(t, F(s, wt), c, **k)
+def box(w, h, fill, r=26, line=None, pad=30):
+    """solid card with a soft drop shadow"""
+    im = Image.new('RGBA', (w + 2 * pad, h + 2 * pad)); sh = Image.new('L', im.size, 0)
+    ImageDraw.Draw(sh).rounded_rectangle((pad, pad + 8, pad + w, pad + h + 8), r, fill=110)
+    im.putalpha(sh.filter(ImageFilter.GaussianBlur(11)))
+    ov = Image.new('RGBA', im.size); ImageDraw.Draw(ov).rounded_rectangle((pad, pad, pad + w, pad + h), r, fill=fill, outline=line, width=5 if line else 0)
+    im.alpha_composite(ov); return im
+def put(c, im, cy, cx=None): c.alpha_composite(im, (round((c.width if cx is None else 2 * cx) - im.width) // 2, round(cy - im.height / 2)))
+def paste(cv, im, x, y, a=1.0, s=1.0):
+    if a <= .01: return
+    if abs(s - 1) > .004: im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.BILINEAR)
+    if a < .99: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * a)))
+    x0, y0 = round(x - im.width / 2), round(y - im.height / 2)
+    l, t = max(0, -x0), max(0, -y0); r, b = min(im.width, W - x0), min(im.height, H - y0)
+    if r > l and b > t: cv.alpha_composite(im.crop((l, t, r, b)), (x0 + l, y0 + t))
+
+# name on screen, sub line, file, boutique, market, spoken boutique, spoken market, spoken loss
+SC = [('GMT-MASTER II', 'FULL ROSE GOLD', '1_gmt_126715chnr_black', 58100, 47000, '$58,100', '$47,000', '$11,000'),
+      ('SKY-DWELLER', 'FULL YELLOW GOLD', '2_skydweller_336938_black_jubilee', 67200, 53900, '$67,200', '$53,900', '$13,000'),
+      ('SUBMARINER', 'FULL YELLOW GOLD', '3_submariner_126618ln_black', 55640, 43400, '$55,640', '$43,400', '$12,000'),
+      ('SKY-DWELLER', 'WHITE GOLD · OYSTERFLEX', '4_skydweller_336239_black_oysterflex', 58340, 45100, '$58,340', '$45,100', '$13,000'),
+      ('DAY-DATE', 'FULL GOLD · DIAMOND DIAL & BEZEL', '5_daydate40_228348rbr_black_diamond', 85100, 71980, '$85,100', '$71,980', '$13,000')]
+S = []; k = 3.0
+for sc, n in zip(SC, ('One', 'Two', 'Three', 'Four', 'Five')):
+    s = at(n, k); b = at(sc[5], s); m = at(sc[6], b); l = at(sc[7], m); S.append(dict(s=s, b=b, m=m, l=l)); k = l
+P0 = at("If you're wondering"); SEND = at('Send this'); POP = 78.0
+P = dict(real=at('real dealers', P0), market=at('We work', P0), edu=at('education system', P0), buy=at('watch to buy', P0), avoid=at('watch to avoid', P0),
+         inv=at('invest', P0), cost=at('cost them', P0), want=at('If you want', P0 + 3), com=at('comment', P0))
+ENDS = [S[1]['s'], P0, S[3]['s'], S[4]['s'], SEND]
+
+def cut(n, h):
+    im = Image.open(R + f'assets/retail-reel/{n}.png').convert('RGBA'); im = im.crop(im.getchannel('A').getbbox())
+    im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS); p = 60
+    o = Image.new('RGBA', (im.width + 2 * p, h + 2 * p)); a = Image.new('L', o.size, 0); a.paste(im.getchannel('A').point(lambda v: int(v * .55)), (p + 10, p + 20))
+    o.putalpha(a.filter(ImageFilter.GaussianBlur(16))); o.alpha_composite(im, (p, p)); return o
+LOGO = Image.open(R + 'publish/awc-logo4-rolex.png').convert('RGBA'); LOGO = LOGO.crop(LOGO.getbbox())
+def plaque(w=215):
+    lg = LOGO.resize((w, round(LOGO.height * w / LOGO.width)), Image.LANCZOS); c = box(w + 70, lg.height + 40, WHITE, 20); put(c, lg, c.height / 2); return c
+crown = LOGO.crop((0, 0, LOGO.width, round(LOGO.height * .56))); crown = crown.crop(crown.getchannel('A').getbbox())
+def crownimg(w, col=None):
+    c = crown.resize((w, round(crown.height * w / crown.width)), Image.LANCZOS)
+    if col: x = Image.new('RGBA', c.size, col + (255,)); x.putalpha(c.getchannel('A')); return x
+    return c
+money = lambda v: f'${int(v):,}'
+
+BGN = ['rolex_01_wave_counter', 'rolex_02_round_table', 'rolex_05_wave_wall', 'rolex_03_green_chairs', 'rolex_01_wave_counter', 'rolex_06_window', 'rolex_04_green_chairs_sq', 'rolex_05_wave_wall']
+BGT = [0, S[0]['s'], S[1]['s'], P0, S[2]['s'], S[3]['s'], S[4]['s'], SEND]
+A = {}
+def bgload(n):
+    im = Image.open(R + f'backgrounds/rolex/{n}.jpg').convert('RGB')
+    if n == 'rolex_05_wave_wall': im = im.crop((0, round(im.height * .225), im.width, im.height))   # its own sign would double the logo
+    s = max(W * 1.08 / im.width, H * 1.08 / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(2.2))
+    return ImageEnhance.Brightness(im).enhance(1.45 if n == 'rolex_05_wave_wall' else 1.06)
+def init():
+    A['bg'] = {n: bgload(n) for n in set(BGN)}
+    A['w'] = [cut(sc[2], 660) for sc in SC]; A['m'] = [cut(sc[2], 400) for sc in SC]
+    A['plq'] = plaque()
+    A['name'] = []
+    for i, sc in enumerate(SC):
+        c = box(900, 150, GREEN + (255,), 28); n = txt(f'{i + 1}', F(100), YEL); c.alpha_composite(n, (30 + 45, (c.height - n.height) // 2))
+        put(c, fit(sc[0], 640, 78, WHITE), 30 + 52, 30 + 510); put(c, fit(sc[1], 640, 38, (214, 236, 224), 'SemiBold'), 30 + 116, 30 + 510)
+        A['name'].append(c)
+    def head(t, col):
+        c = box(435, 165, WHITE, 26); put(c, txt(t, F(34, 'SemiBold'), col), 30 + 36); return c
+    A['hb'] = head('ROLEX BOUTIQUE', GREEN); A['hm'] = head('MARKET PRICE', RED)
+    A['loss'] = []
+    for sc in SC:
+        t = txt(f'YOU LOSE  -{money(sc[3] - sc[4])}', F(72), WHITE); c = box(t.width + 90, 122, RED + (255,), 30); put(c, t, c.height / 2); A['loss'].append(c)
+    c = box(860, 110, YEL + (255,), 26); put(c, fit('THE DIAMONDS COST YOU THE MOST', 800, 60, INK), c.height / 2); A['dia'] = c
+    # hook
+    c = box(900, 330, GREEN + (255,), 34); put(c, txt('FROM A FORMER ROLEX EMPLOYEE', F(42, 'SemiBold'), (214, 236, 224)), 30 + 48)
+    put(c, fit('NEVER BUY THESE', 800, 120, WHITE), 30 + 135); y = box(660, 112, YEL + (255,), 16, pad=0); put(y, fit('5 ROLEX AT RETAIL', 610, 96, INK), 56); put(c, y, 30 + 253); A['hook'] = c
+    # pitch cards
+    c = box(900, 210, GREEN + (255,), 34); put(c, fit('HOW DO WE KNOW THIS?', 800, 104, WHITE), c.height / 2); A['q'] = c
+    def line(t1, t2):
+        c = box(900, 250, WHITE, 34); put(c, fit(t1, 800, 112, GREEN), 30 + 95); put(c, txt(t2, F(46, 'SemiBold'), GREY), 30 + 195); return c
+    A['real'] = line('WE ARE REAL DEALERS', 'BASED IN DUBAI'); A['mkt'] = line('IN THE MARKET EVERY DAY', 'WE SEE WHAT REALLY SELLS')
+    c = box(900, 300, GREEN + (255,), 34); put(c, crownimg(96, (226, 190, 100)), 30 + 62); put(c, fit('ROLEX BUYING GUIDE', 800, 112, WHITE), 30 + 170); put(c, txt('OUR WATCH EDUCATION SYSTEM', F(42, 'SemiBold'), (214, 236, 224)), 30 + 255); A['guide'] = c
+    def col(ok, t):
+        c = box(435, 230, WHITE, 28); o = GREEN if ok else RED; d = ImageDraw.Draw(c); x, y = 30 + 217, 30 + 72
+        d.ellipse((x - 46, y - 46, x + 46, y + 46), fill=o)
+        if ok: d.line((x - 21, y + 2, x - 5, y + 19, x + 24, y - 17), fill=WHITE, width=12, joint='curve')
+        else: d.line((x - 18, y - 18, x + 18, y + 18), fill=WHITE, width=12); d.line((x - 18, y + 18, x + 18, y - 18), fill=WHITE, width=12)
+        put(c, fit(t, 385, 58, o), 30 + 172); return c
+    A['c1'] = col(True, 'WHAT TO BUY'); A['c2'] = col(False, 'WHAT TO AVOID'); A['c3'] = col(True, 'MAKES YOU MONEY'); A['c4'] = col(False, 'COSTS YOU MONEY')
+    def comment(l1, l2=None, h=400):
+        c = box(900, h, WHITE, 40); put(c, txt('WANT ACCESS?', F(52, 'SemiBold'), GREY) if not l2 else crownimg(110), 30 + 72)
+        y = box(620, 150, YEL + (255,), 24, pad=0); put(y, fit('COMMENT GUIDE', 560, 110, INK), 75); put(c, y, 30 + 200)
+        for j, t in enumerate([l1] + ([l2] if l2 else [])): put(c, fit(t, 830, 52, GREEN, 'SemiBold'), 30 + 325 + 70 * j)
+        return c
+    A['com'] = comment("AND WE'LL SEND YOU THE LINK"); A['pop'] = comment('TO GET ACCESS TO THE WATCH', 'INVESTING EDUCATION SYSTEM', 470)
+    # ending
+    c = box(900, 290, RED + (255,), 34); put(c, txt('TOTAL LOST ON 5 WATCHES', F(54, 'SemiBold'), WHITE), 30 + 66); put(c, txt(f'-{money(sum(s[3] - s[4] for s in SC))}', F(150), WHITE), 30 + 188); A['tot'] = c
+    c = box(900, 140, WHITE, 28); put(c, fit('SEND THIS TO SOMEONE ABOUT TO OVERPAY', 830, 60, INK), c.height / 2); A['send'] = c
+    lg = Image.open(R + 'remakes/assets/awc_white.png').convert('RGBA'); lg = lg.crop(lg.getbbox()); lg = lg.resize((130, round(lg.height * 130 / lg.width)), Image.LANCZOS)
+    o = Image.new('RGBA', (lg.width + 60, lg.height + 60)); a = Image.new('L', o.size, 0); a.paste(lg.getchannel('A'), (30, 30)); o.putalpha(a.filter(ImageFilter.GaussianBlur(7)).point(lambda v: min(255, v * 3))); o.alpha_composite(lg, (30, 30)); A['awc'] = o
+
+# captions: up to 3 words, the spoken one in yellow
+G = []
+for i, w in enumerate(words):
+    if G and len(G[-1]) < 3 and not re.search(r'[.,?]$', words[i - 1]['w']) and len(' '.join(words[j]['w'] for j in G[-1] + [i])) <= 20: G[-1].append(i)
+    else: G.append([i])
+def caption(cv, t):
+    if t > POP - .05: return
+    g = [g for g in G if words[g[0]]['s'] - .03 <= t]
+    if not g: return
+    g = g[-1]
+    if t > words[g[-1]]['e'] + .3: return
+    f = F(80); ims = [(txt(words[j]['w'].strip('.,?').upper(), f, YEL if words[j]['s'] - .03 <= t and (j == g[-1] or t < words[j + 1]['s'] - .03) else WHITE, 7), j) for j in g]
+    sp = 16; tw = sum(i.width for i, _ in ims) + sp * (len(ims) - 1); x = (W - tw) / 2
+    for im, _ in ims: paste(cv, im, x + im.width / 2, 1590); x += im.width + sp
+
+def bg(t):
+    i = max(j for j, s in enumerate(BGT) if t >= s - .12 or j == 0); e1 = BGT[i + 1] if i + 1 < len(BGT) else TOTAL
+    im = A['bg'][BGN[i]]; u = cl((t - BGT[i]) / (e1 - BGT[i])); z = 1 + .06 * u; cw, ch = W * 1.06 / z, H * 1.06 / z; x, y = (im.width - cw) / 2, (im.height - ch) / 2
+    return im.resize((W, H), Image.BILINEAR, box=(x, y, x + cw, y + ch))
+
+def price(cv, base, x, v, col, a, s):
+    c = A[base].copy(); put(c, txt(money(v), F(88), col), 30 + 108); paste(cv, c, x, 1277, a, s)
+
+def stage(cv, i, t):
+    s, sc = S[i], SC[i]; d = t - s['s']; out = 1 - cl((t - ENDS[i] + .2) / .2)
+    if d < -.1 or out <= 0: return
+    paste(cv, A['name'][i], W / 2 - (1 - e(d / .35)) * 900, 490, out)
+    q = e((d - .1) / .5); drop = e((t - s['l']) / .5) * 14
+    paste(cv, A['w'][i], W / 2, 905 + (1 - q) * 120 + math.sin(d * 1.3) * 5 + drop, out * q, .9 + .1 * q)
+    a = (t - s['b']) / .3
+    if a > 0: price(cv, 'hb', 300, sc[3], INK, out * e(a), .8 + .2 * back(a))
+    a = (t - s['m']) / .3
+    if a > 0:
+        v = sc[3] + (sc[4] - sc[3]) * e((t - s['m']) / .9); price(cv, 'hm', 780, v if t - s['m'] < .9 else sc[4], RED, out * e(a), .8 + .2 * back(a))
+    a = (t - s['l']) / .3
+    if a > 0: paste(cv, A['loss'][i], W / 2 + 9 * math.sin(a * 22) * (1 - cl(a / 1.6)), 1440, out * e(a), 1.35 - .35 * e(a))
+    if i == 4:
+        a = (t - at('diamonds', s['l'])) / .3
+        if a > 0: paste(cv, A['dia'], W / 2, 640, out * e(a), .8 + .2 * back(a))
+
+def row(cv, t, y, s=1.0, a=1.0, d=.1):
+    for j in (0, 4, 1, 3, 2):
+        q = e((t - d * abs(j - 2)) / .45); paste(cv, A['m'][j], 540 + (j - 2) * 172, y + (1 - q) * 160 + abs(j - 2) * 14, q * a, s * (1.0 if j == 2 else .9 if j in (1, 3) else .82))
+
+def frame(t):
+    cv = bg(t).convert('RGBA')
+    if t < S[0]['s'] + .1:
+        o = 1 - cl((t - S[0]['s'] + .15) / .2); row(cv, t + .25, 1090, 1.12, o); paste(cv, A['hook'], W / 2, 625, o, .94 + .06 * back(t / .35 + .4))
+    for i in range(5): stage(cv, i, t)
+    if P0 - .1 <= t < S[2]['s']:
+        o = 1 - cl((t - S[2]['s'] + .2) / .2)
+        def C(k, y, t0, t1, x=W / 2):
+            a = (t - t0) / .3
+            if a > 0 and t < t1: paste(cv, A[k], x, y, o * e(a) * (1 - cl((t - t1 + .2) / .2)), .85 + .15 * back(a))
+        g = P['edu'] - .5
+        C('q', 570, P0 - .1, g); C('real', 860, P['real'] - .1, g); C('mkt', 1150, P['market'], g)
+        w = P['want'] - .05
+        C('guide', 580, g, w); C('c1', 880, P['buy'], w, 300); C('c2', 880, P['avoid'], w, 780); C('c3', 1150, P['inv'], w, 300); C('c4', 1150, P['cost'], w, 780)
+        C('com', 660, w, 999)
+        if t > w: row(cv, t - w, 1150, 1.0, o)
+    if t >= SEND - .1:
+        d = t - SEND + .1; o = 1 - cl((t - POP + .1) / .2)
+        row(cv, d, 1180, 1.05, 1); paste(cv, A['tot'], W / 2, 600, o * e(d / .3), .85 + .15 * back(d / .3)); paste(cv, A['send'], W / 2, 845, o * e((d - .3) / .3))
+        a = (t - POP) / .3
+        if a > 0: paste(cv, A['pop'], W / 2, 680, e(a), .75 + .25 * back(a))
+    paste(cv, A['plq'], W / 2, 316)
+    caption(cv, t); paste(cv, A['awc'], W / 2, 1735)
+    return cv.convert('RGB')
+
+def chunk(a):
+    i0, i1, p = a
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', p], stdin=subprocess.PIPE)
+    for i in range(i0, i1): ff.stdin.write(frame(i / FPS).tobytes())
+    ff.stdin.close(); ff.wait(); return p
+if __name__ == '__main__':
+    if len(sys.argv) > 2:
+        init(); [frame(float(x)).save(TMP + f'rs_{x}.jpg', quality=88) for x in sys.argv[2].split(',')]; sys.exit()
+    n = round(TOTAL * FPS); K = 16; st = math.ceil(n / K)
+    with Pool(4, initializer=init) as p: parts = p.map(chunk, [(k * st, min(n, (k + 1) * st), TMP + f'rp_{k:02d}.mp4') for k in range(K)], 1)
+    open(TMP + 'rp.txt', 'w').write(''.join(f"file '{x}'\n" for x in parts))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', TMP + 'rp.txt', '-i', HERE + 'voice.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'apad',
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', f'{TOTAL}', '-movflags', '+faststart', sys.argv[1]], check=True); print('done')
