@@ -2,3 +2,7 @@
 inside_the_guide_v1.mp4: 29 s, 1080x1920, silent (his voice comes later if he likes it).
 story.html = timeline (BEATS), render.js = frame renderer. They need guide.html + img/ + fonts.css: a private copy of the members area page.
 NEVER commit the members area page here: this repo is public and the lists are paid content.
+
+## v2 (Tarek 26 Dec): no background, full device, natural browsing - DRAFT, not posted
+guide_browse_v2_iphone.mp4 (1080x1920, 29.4 s) and guide_browse_v2_desktop.mp4 (1920x1080, 29.6 s), silent.
+stage.html = device frames + browse timeline (TL), r2.js = renderer (m or d). They need private copies gm.html / gd.html of the members page (not in the repo). v1 is replaced by v2.
