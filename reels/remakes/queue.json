@@ -80,6 +80,13 @@
    "status": "built",
    "built": "2026-12-25",
    "note": "engine2.py + reels/remakes/ranking_12_tier_list/. Spoken 'last year' cut (Pepsi was discontinued April 2026). Guide line G7 on end card + caption, not spoken (zero credits)."
+  },
+  {
+   "name": "sky_dweller_bezel",
+   "views": "5.7K (18 Dec)",
+   "source": "reels/publish/sky_dweller_reel_9x16.mp4 (his clean voice; no avatar render exists)",
+   "status": "todo",
+   "note": "KNOWLEDGE column, not Face: no face, Knowledge cover (green boutique, ONE Rolex logo only), new hook + background. Add to grid_queue knowledge (set the existing todo entry to ready), not to the face list. Guide line G10. Check price: Sky-Dweller 336934 in Shopify."
   }
  ],
  "redo_top10": {

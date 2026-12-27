@@ -88,8 +88,15 @@
   },
   {
    "name": "datejust_box_papers",
-   "status": "needs_price_fix",
-   "note": "No face in it, Knowledge cover exists: moved from the Face list 23 Dec. End card + caption say AED 74,500; store price 7583571312711 is AED 70,000."
+   "status": "ready",
+   "note": "Fixed 27 Dec: spoken 74,500 cut out, end card + caption now AED 70,000 / $19,060, extra logo removed from covers.",
+   "guide_line": "G9 (caption)",
+   "price_check": "Datejust 41 126334 green ombre Jubilee AED 70,000 (product 7583571312711)"
+  },
+  {
+   "name": "remake_sky_dweller_bezel",
+   "status": "todo",
+   "note": "Built by the 05:52 remake task (reels/remakes/queue.json), free."
   }
  ],
  "face": [
@@ -127,14 +134,14 @@
    "name": "remake_pepsi_bezel",
    "status": "ready",
    "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
-   "guide_line": "G8",
+   "guide_line": "G9 (caption; end card says link in bio)",
    "original_views": "256K (9 Dec)"
   },
   {
    "name": "remake_dont_just_make_money",
    "status": "ready",
    "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
-   "guide_line": "G1"
+   "guide_line": "G1 (same keyword as the winner: GUIDE)"
   },
   {
    "name": "remake_ranking_availability",
@@ -176,6 +183,20 @@
    "name": "hidden_crown",
    "status": "needs_face_cover",
    "note": "video hidden_crown_reel_9x16.mp4, no caption file checked"
+  },
+  {
+   "name": "airport_part2",
+   "status": "todo",
+   "hook": "H7",
+   "guide_line": "G9",
+   "note": "Double down on #1 of the week (84K views). Same format, new hook, different store watches, new cover. Needs checked airport facts + HeyGen yes. Many comments said \"not true, none available\": word the claim carefully."
+  },
+  {
+   "name": "never_buy_retail_part2",
+   "status": "todo",
+   "hook": "H5",
+   "guide_line": "G9",
+   "note": "Double down on #2 (25K views, 55 GUIDE people in 24 h). 5 different watches, new cover. Needs boutique/market prices from Tarek + HeyGen yes."
   }
  ],
  "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
@@ -241,7 +262,7 @@
     "card": "09_nautilus_5811",
     "card_status": "made",
     "knowledge": "datejust_box_papers",
-    "knowledge_status": "fix end-card price first: store is AED 70,000, reel says 74,500 (free). Moved from 28 Dec; landdweller_vs_skydweller still waits on Tarek",
+    "knowledge_status": "ready",
     "face": "remake_long_game",
     "face_status": "ready"
    },
@@ -305,7 +326,7 @@
     "card_status": "to make, free",
     "knowledge": "5 best Daytona",
     "knowledge_status": "to script + HeyGen",
-    "face": "redo #9 airport part 2",
+    "face": "airport_part2 (double down, 84K)",
     "face_status": "HeyGen"
    },
    {
@@ -323,8 +344,8 @@
     "card_status": "to make, free",
     "knowledge": "Yacht-Master II bezel",
     "knowledge_status": "to script + HeyGen",
-    "face": "free Face slot",
-    "face_status": "long_game moved to its earlier slot; pull forward the next finished one"
+    "face": "never_buy_retail_part2 (double down)",
+    "face_status": "prices from Tarek + HeyGen"
    },
    {
     "date": "2027-01-11",
@@ -412,7 +433,7 @@
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
- "RESCHEDULED": "25 Dec, Tarek: 'dont post anything today only stories, everything else reschedule till Sunday, start again the normal reels and posts'. Feed restarts Sunday 27 Dec per plan_to_15_jan; stories + comments run every day (cron normal). Grid routine trig_01VY2ysgtX2f8RGaBAXGppTu has a cron that skips days 25 and 26: from 27 Dec put the plain daily cron back (37 17,19,21 * * *). Tarek is finishing a new reel himself (course/guide push): post it when he sends it and says so. GUIDE commenters: list to Tarek, reply 'Just sent you the link in your DMs' only after he confirms.",
+ "RESCHEDULED": "25 Dec, Tarek: 'dont post anything today only stories, everything else reschedule till Sunday, start again the normal reels and posts'. Feed restarts Sunday 27 Dec per plan_to_15_jan; stories + comments run every day (cron normal). Grid routine trig_01VY2ysgtX2f8RGaBAXGppTu has a cron that skips days 25 and 26: from 27 Dec put the plain daily cron back (37 17,19,21 * * *). Tarek is finishing a new reel himself (course/guide push): post it when he sends it and says so. GUIDE commenters: list to Tarek, reply 'Just sent you the link in your DMs' only after he confirms. [27 Dec: plain daily cron restored, feed restarted.]",
  "posted_outside_grid": [
   {
    "name": "never_buy_retail_v4",
