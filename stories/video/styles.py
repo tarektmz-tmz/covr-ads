@@ -82,13 +82,13 @@ class B(Story):   # dark luxury: starts on the dial, pulls back, magazine text
         s.bg = Image.fromarray((np.array([11, 13, 13]) + k * np.array([70, 74, 70])).clip(0, 255).astype(np.uint8)).convert('RGBA'); s.big = s.cut(1500, .7)
         s.dot = txt('AVAILABLE NOW', I(30, 'SemiBold'), GOLD, 6); s.n1 = fit(s.model, 860, 118, WHITE, I, 'SemiBold'); s.n2 = fit(s.nick, 860, 118, GOLD, I, 'Light') if s.nick else None; s.ref = [fit(x, 400, 34, (205, 207, 205), I, 'Regular') for x in s.c['ref'].split(' · ')]
         s.a = row(flag('🇦🇪', 66), txt(f'{s.aed:,}', I(118), WHITE), gap=24); s.lab = txt('AED', I(40, 'Medium'), GOLD); s.a = row(s.a, s.lab, gap=22); s.u = row(flag('🇺🇸', 40), txt(f'${s.usd:,}', I(58, 'Medium'), (222, 224, 222)))
-        s.f = fit('Brand new  ·  Box & papers  ·  ' + ('5-year warranty' if s.rolex else 'Unworn'), 900, 38, WHITE, I, 'Medium'); c = s.cta = card(900, 96, GOLD + (255,), 48, 0); put(c, txt('DM to order  ·  WhatsApp in bio', I(38), INK), 36 + 48); s.lg = awc(74)
+        s.f = fit('Brand new  ·  Box & papers  ·  5-year warranty' if s.rolex else 'Brand new, unworn  ·  Box & papers', 900, 38, WHITE, I, 'Medium'); c = s.cta = card(900, 96, GOLD + (255,), 48, 0); put(c, txt('DM to order  ·  WhatsApp in bio', I(38), INK), 36 + 48); s.lg = awc(74)
         g = Image.new('L', (1, H)); [g.putpixel((0, i), int(250 * cl((i - 1060) / 260) + 200 * cl((560 - i) / 260) * 1)) for i in range(H)]; s.sh = Image.new('RGBA', (W, H), (11, 13, 13, 255)); s.sh.putalpha(g.resize((W, H)))
     def left(s, fr, im, y, q, x=90):
         k = e(q)
         if q > 0: im2 = im.copy() if k < .99 else im; (im2.putalpha(im2.getchannel('A').point(lambda v: int(v * k))) if k < .99 else 0); fr.alpha_composite(im2, (int(x - 4), int(y + 30 * (1 - k))))
     def frame(s, t):
-        fr = s.bg.copy(); q = e((t - .45) / .75); z = 1.75 * (1 - q) + .60 * q + .012 * t; at(fr, s.big, 540 + 215 * q, 960 - 45 * q, z, 1, 12 * q); u = e((t - .7) / .5)
+        fr = s.bg.copy(); q = e((t - .45) / .75); z = 1.75 * (1 - q) + .575 * q + .012 * t; at(fr, s.big, 540 + 215 * q, 960 + 40 * q, z, 1, 12 * q); u = e((t - .7) / .5)
         if u > 0: x = s.sh.copy(); x.putalpha(x.getchannel('A').point(lambda v: int(v * u))) if u < .99 else 0; fr.alpha_composite(x)
         s.left(fr, s.lg, 236, (t - .9) / .3, 990 - s.lg.width); s.left(fr, s.dot, 256, (t - .9) / .3); s.left(fr, s.n1, 330, (t - 1.05) / .3); y = 330 + s.n1.height + 18
         if s.n2: s.left(fr, s.n2, y, (t - 1.15) / .3); y += s.n2.height + 18
