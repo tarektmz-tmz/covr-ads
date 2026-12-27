@@ -443,5 +443,15 @@
    "type": "normal reel, Comment GUIDE (trial copy 18113850623349695 deleted by Tarek)",
    "note": "Never post as a trial reel unless Tarek says trial."
   }
+ ],
+ "waiting_ok": [
+  {
+   "name": "lost_value_v1",
+   "type": "guide reel outside the grid, normal reel, never trial",
+   "status": "needs Tarek OK",
+   "files": "reels/publish/lost_value_v1_{reel_9x16.mp4,cover_9x16.jpg,caption.txt}",
+   "made": "2026-12-27",
+   "open": "voice says peaks 2022, old script said 2020; Air-King today $7,600 vs store AED 36,000"
+  }
  ]
 }

@@ -1,0 +1,5 @@
+# 6 Rolex that lost their value (guide reel, 27 Dec 2026)
+Same template as ../retail_reel (v4). Voice: DJI Mini, voice_exact_r2.wav (0 new credits). NOT posted: Tarek must see video, cover and caption first; normal reel, never trial.
+Run: TMPD=/some/tmp python3 build.py ../publish/lost_value_v1_reel_9x16.mp4 ; python3 cover.py ../publish/lost_value_v1_cover_9x16.jpg
+Watch photos: store cut-outs in ../assets/retail-reel/ (lv1-lv6 + 336938). Milgauss is not in the store: cut-out from the watch-library branch used in his original reel.
+Open: voice says the peaks were in 2022, his old script and caption said 2020. Air-King "today $7,600" vs our store AED 36,000 (about $9,800).
