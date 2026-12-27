@@ -204,7 +204,7 @@ def frame(t):
         mk = P['market'] - .15; C('q', 570, P0 - .1, mk); C('real', 860, P['real'] - .1, mk)
         # inside the guide: moving screens, each one matched to the words
         t1, t2, t3 = at('which watch', P0) - .1, at('which watches', P0) - .1, at('which ones', P0) - .1
-        for k, a0, a1 in ((lambda u: screens.market(u), mk, g), (None, g, t1), (lambda u: screens.verdict(u, P['buy'] - t1, P['avoid'] - t1), t1, t2), (lambda u: screens.winners(u), t2, t3), (lambda u: screens.losers(u), t3, LST or w)) + (((lambda u: screens.lists(u, [at('first ' + m, LST) - LST for m in ('Rolex', 'Submariner', 'Daytona')]), LST, w),) if LST else ()):
+        for k, a0, a1 in ((lambda u: screens.market(u), mk, g), (None, g, t1), (lambda u: screens.verdict(u, P['buy'] - t1, P['avoid'] - t1), t1, t2), (lambda u: screens.winners(u), t2, t3), (lambda u: screens.losers(u), t3, LST or w)) + (((lambda u: screens.lists(u), LST, w),) if LST else ()):
             if a0 <= t < a1 + .25:
                 q = e((t - a0) / .35); z = e((t - a1) / .35)
                 paste(cv, A['g1'] if k is None else A['phone'](k(t - a0), 0), W / 2 + (1 - q) * 900 - z * 900, y, o * q * (1 - z), 1 if k else 1 + .012 * (t - a0))
