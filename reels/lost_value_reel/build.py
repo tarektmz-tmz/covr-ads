@@ -62,9 +62,10 @@ for sc, n in zip(SC, ('One', 'Two', 'Three', 'Four', 'Five', 'Six')): S.append(d
 for sc, x in zip(SC, S):
     k = x['s']; x['ev'] = []
     for ev in sc[3]: x['ev'].append((ev[0], at(ev[1], x['s'])) + tuple(ev[2:]))
-P0 = at("If you're wondering"); SEND = at('Now tell me'); POP = 80.45
+P0 = at("If you're wondering"); SEND = at('Now tell me'); POP = words[-1]['e'] + .08; TOTAL = round(POP + 3.15, 2)
 P = dict(real=at('real dealers', P0), market=at('We work', P0), edu=at('education system', P0), buy=at('watch to buy', P0), avoid=at('watch to avoid', P0),
          inv=at('invest', P0), cost=at('cost them', P0), want=at('If you want', P0 + 3), com=at('comment', P0))
+LST = at('We also have', P0) - .1 if any(w['w'] == 'also' for w in words) else None   # the lists screen, only when the voice names it
 ENDS = [S[1]['s'], P0, S[3]['s'], S[4]['s'], S[5]['s'], SEND]
 
 def cut(n, h):
@@ -203,7 +204,7 @@ def frame(t):
         mk = P['market'] - .15; C('q', 570, P0 - .1, mk); C('real', 860, P['real'] - .1, mk)
         # inside the guide: moving screens, each one matched to the words
         t1, t2, t3 = at('which watch', P0) - .1, at('which watches', P0) - .1, at('which ones', P0) - .1
-        for k, a0, a1 in ((lambda u: screens.market(u), mk, g), (None, g, t1), (lambda u: screens.verdict(u, P['buy'] - t1, P['avoid'] - t1), t1, t2), (lambda u: screens.winners(u), t2, t3), (lambda u: screens.losers(u), t3, w)):
+        for k, a0, a1 in ((lambda u: screens.market(u), mk, g), (None, g, t1), (lambda u: screens.verdict(u, P['buy'] - t1, P['avoid'] - t1), t1, t2), (lambda u: screens.winners(u), t2, t3), (lambda u: screens.losers(u), t3, LST or w)) + (((lambda u: screens.lists(u, [at('first ' + m, LST) - LST for m in ('Rolex', 'Submariner', 'Daytona')]), LST, w),) if LST else ()):
             if a0 <= t < a1 + .25:
                 q = e((t - a0) / .35); z = e((t - a1) / .35)
                 paste(cv, A['g1'] if k is None else A['phone'](k(t - a0), 0), W / 2 + (1 - q) * 900 - z * 900, y, o * q * (1 - z), 1 if k else 1 + .012 * (t - a0))
@@ -228,5 +229,5 @@ if __name__ == '__main__':
     n = round(TOTAL * FPS); K = 16; st = math.ceil(n / K)
     with Pool(4, initializer=init) as p: parts = p.map(chunk, [(k * st, min(n, (k + 1) * st), TMP + f'rp_{k:02d}.mp4') for k in range(K)], 1)
     open(TMP + 'rp.txt', 'w').write(''.join(f"file '{x}'\n" for x in parts))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', TMP + 'rp.txt', '-i', HERE + 'voice_exact_r2.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'apad',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', TMP + 'rp.txt', '-i', os.environ.get('VOICE', HERE + 'voice_exact_r2.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'apad',
                     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', f'{TOTAL}', '-movflags', '+faststart', sys.argv[1]], check=True); print('done')

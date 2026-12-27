@@ -3,3 +3,5 @@ Same template as ../retail_reel (v4). Voice: DJI Mini, voice_exact_r2.wav (0 new
 Run: TMPD=/some/tmp python3 build.py ../publish/lost_value_v1_reel_9x16.mp4 ; python3 cover.py ../publish/lost_value_v1_cover_9x16.jpg
 Watch photos: store cut-outs in ../assets/retail-reel/ (lv1-lv6 + 336938). Milgauss is not in the store: cut-out from the watch-library branch used in his original reel.
 Open: voice says the peaks were in 2022, his old script and caption said 2020. Air-King "today $7,600" vs our store AED 36,000 (about $9,800).
+27 Dec, Tarek's changes: new cover v2 (different from the retail one, blurred Day-Date + 2 other sport models) and a "prepared list for each model" screen in the guide section. preview_guide_section_lists.mp4 = preview, new line silent (words_preview_lists.json). After his OK: record the line, splice at 38.25 s, rebuild the full video with WORDS/VOICE env.
+Proposed line: "We also have a list ready for each model you're planning to buy: your first Rolex, your first Submariner, your first Daytona."

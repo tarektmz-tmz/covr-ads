@@ -81,3 +81,15 @@ def losers(t):
     im, d = base('READ BEFORE YOU BUY', RED, 'Watches that', 'lose value', 'Know them before you buy.')
     rows(im, d, t, [('lv2_milgauss_116400gv', 0, 'Milgauss', 52), ('cover_batman', 6, 'Model name', 0), ('cover_panda', 6, 'Model four', 0), ('lv1_airking_126900', 0, 'Air-King', 900 / 8500 * 100), ('cover_pepsi', 6, 'Model three', 0)], 282, RED, '▼ LOSING')
     y = 912; d.rounded_rectangle((24, y, 596, y + 66), 33, fill=INK); lock(d, 134, y + 33); d.text((330, y + 33), 'FULL LIST FOR MEMBERS', font=I(23), fill=(226, 190, 110), anchor='mm'); return im
+
+def lists(t, hot):
+    """a prepared list for each model (real list names of the members area). hot = time each row is named."""
+    im, d = base('YOUR GUIDE', GOLD, 'A list for', 'each model', 'Pick your list before you buy.')
+    for j, (n, nm) in enumerate((('list_datejust', 'Rolex'), ('list_submariner', 'Submariner'), ('list_daytona', 'Daytona'), ('list_gmt', 'GMT-Master II'))):
+        q = e((t - .12 * j) / .4); y = 270 + j * 172 + round((1 - q) * 70); on = e((t - hot[j]) / .25) if j < len(hot) else 0
+        c = Image.new('RGBA', (572, 160)); g = ImageDraw.Draw(c); w = Image.open(R + f'assets/retail-reel/{n}.png'); s = 190 / w.width; w = w.resize((190, round(w.height * s)), Image.LANCZOS); y0 = (w.height - 160) // 2
+        m = Image.new('L', c.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, 571, 159), 24, fill=255); g.rectangle((0, 0, 572, 160), fill=INK + (255,)); c.alpha_composite(w.crop((0, y0, 190, y0 + 160)), (360, 0))
+        g.text((28, 24), 'PREPARED LIST', font=I(18), fill=(214, 178, 96)); g.text((28, 54), 'Your first', font=SF(32), fill=WHITE); g.text((28, 92), nm, font=SF(42), fill=WHITE)
+        if on: g.rounded_rectangle((2, 2, 569, 157), 23, outline=(255, 214, 0, int(255 * on)), width=7)
+        c.putalpha(m); im.alpha_composite(c, (24, y))
+    foot(d, '24 LISTS FOR MEMBERS'); return im
