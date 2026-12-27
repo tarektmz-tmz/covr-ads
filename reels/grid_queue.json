@@ -125,10 +125,12 @@
   },
   {
    "name": "remake_datejust_top5",
-   "status": "ready",
+   "status": "posted",
    "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
    "guide_line": "G4",
-   "original_views": "147K (3 Dec)"
+   "original_views": "147K (3 Dec)",
+   "media_id": "17957141379345314",
+   "date": "2026-12-27"
   },
   {
    "name": "going_up_v1",
@@ -445,7 +447,8 @@
    "never_buy_retail_v4 (TikTok, YouTube, Threads)",
    "lost_value_v3 (TikTok + YouTube + Threads)",
    "05_royaloak_jumbo (card, 27 Dec: threads + tiktok)",
-   "pepsi_1954 (TikTok, YouTube, Threads)"
+   "pepsi_1954 (TikTok, YouTube, Threads)",
+   "remake_datejust_top5 (TikTok, YouTube, Threads)"
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
