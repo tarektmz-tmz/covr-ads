@@ -39,13 +39,13 @@ def line(im, box, pts, col, u):
     d.polygon(P + [(P[-1][0], (y1 - y0 + 14) * Z), (P[0][0], (y1 - y0 + 14) * Z)], fill=col + (38,)); d.line(P, fill=col + (255,), width=5 * Z, joint='curve'); a, b = P[-1]; d.ellipse((a - 18, b - 18, a + 18, b + 18), fill=col + (255,))
     im.alpha_composite(lay.resize((x1 - x0, y1 - y0 + 20), Image.LANCZOS), (x0, y0))
 
-def market(t):
+def market(t, up=False):   # up=True: rising example, for the 'going up' reel
     im, d = base('DAILY MARKET UPDATE', GREEN, "Today's", 'market', 'What every watch really sells for.')
     rr(d, (24, 272, 596, 640)); im.alpha_composite(thumb('cover_panda', 170, 190), (44, 292)); d.text((236, 300), 'Daytona "Panda"', font=I(32), fill=INK); d.text((236, 342), 'AED', font=I(20, 'SemiBold'), fill=GREY)
-    v = 145000 - 7000 * e((t - .3) / 1.3); d.text((236, 364), f'{int(round(v / 100) * 100):,}', font=I(62), fill=RED)
+    C = GREEN if up else RED; v = (133000 if up else 145000) + (7000 if up else -7000) * e((t - .3) / 1.3); d.text((236, 364), f'{int(round(v / 100) * 100):,}', font=I(62), fill=C)
     a = e((t - 1.2) / .3)
-    if a > 0: d.rounded_rectangle((236, 442, 236 + 190, 484), 21, fill=RED); d.text((331, 463), '▼ 4.8%', font=I(24), fill=WHITE, anchor='mm')
-    line(im, (44, 506, 576, 612), [.95, .85, .9, .7, .74, .5, .42, .46, .2, .12], RED, (t - .2) / 1.6)
+    if a > 0: d.rounded_rectangle((236, 442, 236 + 190, 484), 21, fill=C); d.text((331, 463), '▲ 5.3%' if up else '▼ 4.8%', font=I(24), fill=WHITE, anchor='mm')
+    line(im, (44, 506, 576, 612), [.12, .2, .16, .34, .3, .5, .58, .54, .8, .93] if up else [.95, .85, .9, .7, .74, .5, .42, .46, .2, .12], C, (t - .2) / 1.6)
     for j, (n, nm) in enumerate((('cover_pepsi', 'GMT-Master'), ('cover_batman', 'Submariner'), ('cover_pepsi', 'Sky-Dweller'))):
         q = e((t - .25 - .15 * j) / .4); y = 660 + j * 108 + round((1 - q) * 50); rr(d, (24, y, 596, y + 96)); im.alpha_composite(thumb(n, 76, 76, 5), (38, y + 10)); im.alpha_composite(blurtxt(nm, I(30), INK), (112, y + 16))
         im.alpha_composite(blurtxt('AED 000,000', I(28), RED if j == 1 else GREEN), (330, y + 18)); lock(d, 566, y + 48)

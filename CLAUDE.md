@@ -337,3 +337,7 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Day-by-day plan 24 Dec to 15 Jan: reels/grid_queue.json → plan_to_15_jan. Never leave a day empty: pull forward the next finished reel.
 - Tarek 23 Dec: "Reels should not stop. It should be going back to back... I should have reels planned till mid-January at least."
 - Waiting on him: HeyGen yes (first new reel 31 Dec), boutique/market prices, Land-Dweller vs Sky-Dweller reel (prices no longer equal: 85,000 / 89,500).
+
+## Update 27 Dec 2026 (story style B, two guide reels)
+- Tarek picked story style B (dark luxury, 7 s): stories/video/styles.py → stories/video/vb_day<K>_<n>.mp4, posted by trig_01GcHvM4MW9SN8r2VagL3ruZ. v3 videos are retired. Price change: `python3 styles.py B day<K>_<n> vb_day<K>_<n>.mp4` + the card.
+- "6 Rolex lost their value" posted 27 Dec (media 18127160881945367). Its positive twin "5 always going up" = reels/going_up_reel, waiting for his OK, planned 28 Dec. remake_always_going_up is replaced: don't post it.

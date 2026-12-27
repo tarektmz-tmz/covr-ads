@@ -163,8 +163,8 @@
   },
   {
    "name": "remake_always_going_up",
-   "status": "needs_price_ok",
-   "note": "Built. Boutique/market prices come from his old summer script: Tarek must confirm them before it is set to ready (24 Dec: held, it was still marked ready)",
+   "status": "replaced",
+   "note": "Replaced by going_up_v1 (27 Dec). Do not post.",
    "guide_line": "G6"
   },
   {
@@ -452,5 +452,14 @@
    "cta": "Comment GUIDE"
   }
  ],
- "waiting_ok": []
+ "waiting_ok": [
+  {
+   "name": "going_up_v1",
+   "type": "guide reel outside the grid, normal reel, never trial",
+   "status": "needs Tarek OK, then post 28 Dec",
+   "files": "reels/publish/going_up_v1_{reel_9x16.mp4,cover_9x16.jpg,caption.txt}",
+   "made": "2026-12-27",
+   "open": "summer numbers; store today: Pepsi AED 115,000 (~$31,314) vs $35,400 spoken"
+  }
+ ]
 }
