@@ -124,6 +124,13 @@
    "original_views": "147K (3 Dec)"
   },
   {
+   "name": "going_up_v1",
+   "status": "ready",
+   "post_on": "2026-12-28",
+   "note": "Tarek OK 27 Dec: cover B, MUST be the Face reel of 28 Dec 21:37, normal reel, never trial. Caption goes out UNCHANGED: boutique/market numbers match his voice, do not replace them with Shopify prices.",
+   "guide_line": "G9"
+  },
+  {
    "name": "remake_four_checks",
    "status": "ready",
    "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
@@ -227,7 +234,7 @@
     "card_status": "made",
     "knowledge": "rm27_04_strings",
     "knowledge_status": "ready",
-    "face": "remake_four_checks",
+    "face": "going_up_v1",
     "face_status": "ready"
    },
    {
@@ -236,7 +243,7 @@
     "card_status": "made",
     "knowledge": "rootbeer_vs_seadweller",
     "knowledge_status": "ready",
-    "face": "remake_pepsi_bezel",
+    "face": "remake_four_checks",
     "face_status": "ready"
    },
    {
@@ -245,7 +252,7 @@
     "card_status": "made",
     "knowledge": "hairspring",
     "knowledge_status": "ready",
-    "face": "remake_dont_just_make_money",
+    "face": "remake_pepsi_bezel",
     "face_status": "ready"
    },
    {
@@ -254,7 +261,7 @@
     "card_status": "made",
     "knowledge": "patek_japan_part1_v2",
     "knowledge_status": "ready",
-    "face": "remake_ranking_availability",
+    "face": "remake_dont_just_make_money",
     "face_status": "ready"
    },
    {
@@ -263,7 +270,7 @@
     "card_status": "made",
     "knowledge": "datejust_box_papers",
     "knowledge_status": "ready",
-    "face": "remake_long_game",
+    "face": "remake_ranking_availability",
     "face_status": "ready"
    },
    {
@@ -272,7 +279,7 @@
     "card_status": "made",
     "knowledge": "remake_sky_dweller_bezel",
     "knowledge_status": "to build, free (his voice is clean)",
-    "face": "remake_ranking_12_tier_list",
+    "face": "remake_long_game",
     "face_status": "ready"
    },
    {
@@ -281,8 +288,8 @@
     "card_status": "made",
     "knowledge": "Submariner one-way bezel",
     "knowledge_status": "to script + HeyGen",
-    "face": "redo #2 lose money when you walk out",
-    "face_status": "prices from Tarek + HeyGen"
+    "face": "remake_ranking_12_tier_list",
+    "face_status": "ready"
    },
    {
     "date": "2027-01-04",
@@ -290,8 +297,8 @@
     "card_status": "made",
     "knowledge": "5 best Submariner",
     "knowledge_status": "to script + HeyGen",
-    "face": "redo #4 lost their value",
-    "face_status": "HeyGen"
+    "face": "redo #2 lose money when you walk out",
+    "face_status": "prices from Tarek + HeyGen (lost value was posted 27 Dec)"
    },
    {
     "date": "2027-01-05",
@@ -308,8 +315,8 @@
     "card_status": "made",
     "knowledge": "GMT Batgirl/Batman bezel",
     "knowledge_status": "to script + HeyGen",
-    "face": "redo #3 always going up, 2027",
-    "face_status": "prices from Tarek + HeyGen"
+    "face": "free Face slot",
+    "face_status": "going up was posted 28 Dec; pull forward the next finished one"
    },
    {
     "date": "2027-01-07",
@@ -452,14 +459,5 @@
    "cta": "Comment GUIDE"
   }
  ],
- "waiting_ok": [
-  {
-   "name": "going_up_v1",
-   "type": "guide reel outside the grid, normal reel, never trial",
-   "status": "needs Tarek OK, then post 28 Dec",
-   "files": "reels/publish/going_up_v1_{reel_9x16.mp4,cover_9x16.jpg,caption.txt}",
-   "made": "2026-12-27",
-   "open": "summer numbers; store today: Pepsi AED 115,000 (~$31,314) vs $35,400 spoken"
-  }
- ]
+ "waiting_ok": []
 }

@@ -340,4 +340,4 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 
 ## Update 27 Dec 2026 (story style B, two guide reels)
 - Tarek picked story style B (dark luxury, 7 s): stories/video/styles.py → stories/video/vb_day<K>_<n>.mp4, posted by trig_01GcHvM4MW9SN8r2VagL3ruZ. v3 videos are retired. Price change: `python3 styles.py B day<K>_<n> vb_day<K>_<n>.mp4` + the card.
-- "6 Rolex lost their value" posted 27 Dec (media 18127160881945367). Its positive twin "5 always going up" = reels/going_up_reel, waiting for his OK, planned 28 Dec. remake_always_going_up is replaced: don't post it.
+- "6 Rolex lost their value" posted 27 Dec (media 18127160881945367). Its positive twin "5 always going up" = reels/going_up_reel, approved with cover B, first in the Face queue for 28 Dec 21:37. remake_always_going_up is replaced: don't post it.
