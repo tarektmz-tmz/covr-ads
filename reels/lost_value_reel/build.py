@@ -6,7 +6,7 @@ import screens
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'; R = HERE + '../'
 W, H, FPS, TOTAL = 1080, 1920, 30, 83.6
-WORDS = os.environ.get('WORDS', HERE + 'words_exact_r2.json'); TMP = os.environ.get('TMPD', '/tmp') + '/'
+WORDS = os.environ.get('WORDS', HERE + 'words_v3.json'); TMP = os.environ.get('TMPD', '/tmp') + '/'
 words = [dict(w=a, s=float(b), e=float(c)) for a, b, c in json.load(open(WORDS))]
 cln = lambda x: re.sub(r"[^a-z0-9\-']", '', x.lower())
 def at(p, after=0.0):
@@ -200,7 +200,7 @@ def frame(t):
         def C(k, y, t0, t1, x=W / 2):
             a = (t - t0) / .3
             if a > 0 and t < t1: paste(cv, A[k], x, y, o * e(a) * (1 - cl((t - t1 + .2) / .2)), .85 + .15 * back(a))
-        g = P['edu'] - .5; w = P['want'] - .05; y = 945
+        g = P['edu'] - .5; w = P['com'] - .3 if LST else P['want'] - .05; y = 945
         mk = P['market'] - .15; C('q', 570, P0 - .1, mk); C('real', 860, P['real'] - .1, mk)
         # inside the guide: moving screens, each one matched to the words
         t1, t2, t3 = at('which watch', P0) - .1, at('which watches', P0) - .1, at('which ones', P0) - .1
@@ -229,5 +229,5 @@ if __name__ == '__main__':
     n = round(TOTAL * FPS); K = 16; st = math.ceil(n / K)
     with Pool(4, initializer=init) as p: parts = p.map(chunk, [(k * st, min(n, (k + 1) * st), TMP + f'rp_{k:02d}.mp4') for k in range(K)], 1)
     open(TMP + 'rp.txt', 'w').write(''.join(f"file '{x}'\n" for x in parts))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', TMP + 'rp.txt', '-i', os.environ.get('VOICE', HERE + 'voice_exact_r2.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'apad',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', TMP + 'rp.txt', '-i', os.environ.get('VOICE', HERE + 'voice_v3.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'apad',
                     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', f'{TOTAL}', '-movflags', '+faststart', sys.argv[1]], check=True); print('done')
