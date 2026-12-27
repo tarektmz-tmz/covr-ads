@@ -61,9 +61,11 @@
   },
   {
    "name": "pepsi_1954",
-   "status": "ready",
+   "status": "posted",
    "note": "Reference reel (23 Dec), same script; his HeyGen avatar look F 16428a88dae1274af46b7d8a3741f201 (video 3bc63f65111c38d65b0dcfd09d5ece29) + voice; own graphics + store photo",
-   "price_check": "Rolex GMT-Master II Pepsi 126710BLRO Jubilee AED 115,000 (product 7304919121991)"
+   "price_check": "Rolex GMT-Master II Pepsi 126710BLRO Jubilee AED 115,000 (product 7304919121991)",
+   "media_id": "17874405405662879",
+   "date": "2026-12-27"
   },
   {
    "name": "rm27_04_strings",
@@ -442,7 +444,8 @@
    "13_daytona_green (TikTok, Threads)",
    "never_buy_retail_v4 (TikTok, YouTube, Threads)",
    "lost_value_v3 (TikTok + YouTube + Threads)",
-   "05_royaloak_jumbo (card, 27 Dec: threads + tiktok)"
+   "05_royaloak_jumbo (card, 27 Dec: threads + tiktok)",
+   "pepsi_1954 (TikTok, YouTube, Threads)"
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
