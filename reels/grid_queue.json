@@ -34,6 +34,11 @@
     "id": "13_daytona_green",
     "media_id": "17899895055438309",
     "date": "2026-12-24"
+   },
+   {
+    "id": "05_royaloak_jumbo",
+    "media_id": "18122243492112081",
+    "date": "2026-12-27"
    }
   ]
  },
@@ -209,11 +214,10 @@
  "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
  "face_order_note": "23 Dec: ordered by views of the original (double down). Airport remake: 75K views in its first day.",
  "today": {
-  "date": "2026-12-24",
-  "card": "13_daytona_green",
+  "date": "2026-12-27",
+  "card": "05_royaloak_jumbo",
   "knowledge": "pepsi_1954",
-  "face": "remake_datejust_top5",
-  "note": "Card posted. pepsi_1954 and remake_datejust_top5 NOT posted 24 Dec (approval declined; Tarek: reschedule for later). Moved to Fri 25 Dec 13:37 and 15:37 Dubai, before that day's 17:37 card, so the grid order stays right."
+  "face": "remake_datejust_top5"
  },
  "plan_to_15_jan": {
   "made": "2026-12-25 (moved: feed restarts Sunday 27 Dec)",
@@ -437,7 +441,8 @@
    "remake_top5_first_rolex (TikTok, YouTube, Threads)",
    "13_daytona_green (TikTok, Threads)",
    "never_buy_retail_v4 (TikTok, YouTube, Threads)",
-   "lost_value_v3 (TikTok + YouTube + Threads)"
+   "lost_value_v3 (TikTok + YouTube + Threads)",
+   "05_royaloak_jumbo (card, 27 Dec: threads + tiktok)"
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
