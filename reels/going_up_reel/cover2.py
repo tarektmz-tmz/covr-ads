@@ -19,7 +19,7 @@ for n, cx, t, h in (('up3_skydweller_green_336934', xs[0], tops[0], 520), ('up2_
     w = b.cut(n, h)
     if blur: w = w.convert('RGBa').filter(ImageFilter.GaussianBlur(9)).convert('RGBA')
     b.paste(cv, w, cx, t - h / 2 + 6)
-b.paste(cv, b.plaque(230), W / 2, 318)
+b.paste(cv, b.plaque(230), W / 2, 356)
 def spaced(t, f, c, sp):
     w = int(sum(f.getlength(ch) + sp for ch in t)); im = Image.new('RGBA', (w, 90)); d = ImageDraw.Draw(im); x = 0
     for ch in t: d.text((x, 0), ch, font=f, fill=c); x += f.getlength(ch) + sp
