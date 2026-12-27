@@ -55,3 +55,9 @@ Every reel gets a different guide line G1-G7 (one each). Sunday 27 Dec: score th
 ## Week 2 plan
 - G9 (GUIDE) on: remake_pepsi_bezel (29 Dec), remake_dont_just_make_money (30 Dec, G1 = same keyword), datejust_box_papers (1 Jan). Others test: G4 27 Dec, G2 28 Dec, G3 31 Dec, G10 Sky-Dweller bezel.
 - Hooks H7 and H5 go on the two double-down reels (airport_part2, never_buy_retail_part2); finished reels can't get a new spoken hook without credits.
+
+## GUIDE count, 27 Dec 15:45 Dubai (different people)
+- 17986666092138785: 48
+- 18069667826634138: 60
+- 18127160881945367: 35
+- 18127160881945367 = 6 Rolex lost their value (posted 27 Dec 11:52, hook: 6 Rolex lost their value, guide line G9)
