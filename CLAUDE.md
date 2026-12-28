@@ -341,3 +341,7 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 ## Update 27 Dec 2026 (story style B, two guide reels)
 - Tarek picked story style B (dark luxury, 7 s): stories/video/styles.py → stories/video/vb_day<K>_<n>.mp4, posted by trig_01GcHvM4MW9SN8r2VagL3ruZ. v3 videos are retired. Price change: `python3 styles.py B day<K>_<n> vb_day<K>_<n>.mp4` + the card.
 - "6 Rolex lost their value" posted 27 Dec (media 18127160881945367). Its positive twin "5 always going up" = reels/going_up_reel, approved with cover B, first in the Face queue for 28 Dec 21:37. remake_always_going_up is replaced: don't post it.
+
+## Update 28 Dec 2026 (comment replies, Tarek's words)
+- "Guide" comments (also LIST / NEXT / Link): "@username Just sent you the link in your DMs! 📥". Then give Tarek the usernames: he sends the DMs himself.
+- Negative comments and opinions: NOT the DM line any more. Reply to what they say, always positive, never argue. If it is about prices: prices vary from time to time and from area to area, demand can be different from one time to another, that is why it is important to always have an update of the market.
