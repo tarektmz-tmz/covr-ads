@@ -135,10 +135,13 @@
   },
   {
    "name": "going_up_v1",
-   "status": "ready",
+   "status": "posted",
    "post_on": "2026-12-28",
    "note": "Tarek OK 27 Dec: cover B, MUST be the Face reel of 28 Dec 21:37, normal reel, never trial. Caption goes out UNCHANGED: boutique/market numbers match his voice, do not replace them with Shopify prices.",
-   "guide_line": "G9"
+   "guide_line": "G9",
+   "media_id": "18043744520894448",
+   "date": "2026-12-28",
+   "posted_at": "08:42 Dubai, by hand, Tarek asked"
   },
   {
    "name": "remake_four_checks",
@@ -244,7 +247,7 @@
     "knowledge": "rm27_04_strings",
     "knowledge_status": "ready",
     "face": "going_up_v1",
-    "face_status": "ready"
+    "face_status": "POSTED 08:42 by hand (media 18043744520894448). SLOT F 21:37 on 28 Dec: post NOTHING, the Face reel of the day is already out"
    },
    {
     "date": "2026-12-29",
@@ -449,7 +452,8 @@
    "lost_value_v3 (TikTok + YouTube + Threads)",
    "05_royaloak_jumbo (card, 27 Dec: threads + tiktok)",
    "pepsi_1954 (TikTok, YouTube, Threads)",
-   "remake_datejust_top5 (TikTok, YouTube, Threads)"
+   "remake_datejust_top5 (TikTok, YouTube, Threads)",
+   "going_up_v1 (TikTok, YouTube, Threads)"
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
@@ -471,5 +475,6 @@
    "cta": "Comment GUIDE"
   }
  ],
- "waiting_ok": []
+ "waiting_ok": [],
+ "override_2026_12_28": "SLOT A: write \"face\": \"going_up_v1\" in today (it is already posted, 08:42). SLOT F tonight: post nothing. remake_four_checks stays for 29 Dec."
 }
