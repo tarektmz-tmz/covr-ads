@@ -39,6 +39,11 @@
     "id": "05_royaloak_jumbo",
     "media_id": "18122243492112081",
     "date": "2026-12-27"
+   },
+   {
+    "id": "02_aquanaut_5167a",
+    "media_id": "17995060644120686",
+    "date": "2026-12-28"
    }
   ]
  },
@@ -222,10 +227,10 @@
  "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
  "face_order_note": "23 Dec: ordered by views of the original (double down). Airport remake: 75K views in its first day.",
  "today": {
-  "date": "2026-12-27",
-  "card": "05_royaloak_jumbo",
-  "knowledge": "pepsi_1954",
-  "face": "remake_datejust_top5"
+  "date": "2026-12-28",
+  "card": "02_aquanaut_5167a",
+  "knowledge": "rm27_04_strings",
+  "face": "going_up_v1"
  },
  "plan_to_15_jan": {
   "made": "2026-12-25 (moved: feed restarts Sunday 27 Dec)",
@@ -453,7 +458,8 @@
    "05_royaloak_jumbo (card, 27 Dec: threads + tiktok)",
    "pepsi_1954 (TikTok, YouTube, Threads)",
    "remake_datejust_top5 (TikTok, YouTube, Threads)",
-   "going_up_v1 (TikTok, YouTube, Threads)"
+   "going_up_v1 (TikTok, YouTube, Threads)",
+   "02_aquanaut_5167a (card, 28 Dec: threads + tiktok)"
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
