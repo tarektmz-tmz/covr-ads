@@ -74,8 +74,10 @@
   },
   {
    "name": "rm27_04_strings",
-   "status": "ready",
-   "price_check": "none in caption"
+   "status": "posted",
+   "price_check": "none in caption",
+   "media_id": "18041329718914971",
+   "date": "2026-12-28"
   },
   {
    "name": "rootbeer_vs_seadweller",
@@ -459,7 +461,8 @@
    "pepsi_1954 (TikTok, YouTube, Threads)",
    "remake_datejust_top5 (TikTok, YouTube, Threads)",
    "going_up_v1 (TikTok, YouTube, Threads)",
-   "02_aquanaut_5167a (card, 28 Dec: threads + tiktok)"
+   "02_aquanaut_5167a (card, 28 Dec: threads + tiktok)",
+   "rm27_04_strings (TikTok, YouTube, Threads)"
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
