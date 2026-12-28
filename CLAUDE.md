@@ -350,3 +350,6 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Tarek wants a SOLD story every 2 days (2-3 a week): the watch, then a SOLD stamp lands on top, a different watch every time. Built: stories/video/sold.py (`python3 sold.py day<K>_<n> sold_<name>.mp4`), 7 s, no price, no music.
 - Design approved by Tarek 28 Dec ("yes that is good").
 - He asked for random picks from past posts. Only stamp watches that were REALLY sold: names from Tarek (or a paid Shopify order). Never mark an unsold watch as sold. List + log: stories/video/sold_log.json; empty list = no SOLD story.
+
+## Update 28 Dec 2026 (guide pitch at the end of one-watch reels)
+- Tarek: offer the guide the usual way (pitch "We're real dealers... comment GUIDE, and we'll send you the link" with the moving guide screens). In a one-watch reel, replace "If you're wondering how we know this" with a line about the watch: "This is one of the most demanded Rolex watches, and one you can make money with." Only for watches where that is true. Example: reels/remakes/sky_dweller_bezel (voice.py + build.py reuse the pitch for free).

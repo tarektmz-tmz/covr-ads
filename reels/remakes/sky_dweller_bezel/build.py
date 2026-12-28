@@ -1,6 +1,6 @@
-"""Remake: Sky-Dweller bezel (Knowledge, no face, zero credits). His own voice from the first reel, 1.04x. New idea: the bezel as a gear shift 0-1-2-3.
+"""Remake: Sky-Dweller bezel (Knowledge, no face, 1 credit for one line). His own voice from the first reel, 1.04x. New idea: the bezel as a gear shift 0-1-2-3.
 voice.wav: ffmpeg -i reels/publish/sky_dweller_reel_9x16.mp4 -vn -af atempo=1.04 -ac 1 -ar 48000 voice.wav
-python3 layers.py ; python3 build.py OUT.mp4 [stills t1,t2]"""
+python3 layers.py ; python3 voice.py ; python3 build.py OUT.mp4 [stills t1,t2]"""
 import sys, os, json, math, subprocess
 import numpy as np, cv2
 from multiprocessing import Pool
@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,HERE); from watch import watch
 AS=HERE+'../assets/'; BGD=HERE+'../../backgrounds/rolex/'; W,H,FPS=1080,1920,30
 WHITE=(255,255,255); MINT=(120,230,190); GOLD=(226,196,140); DARK=(10,20,17); YEL=(255,214,0)
-SERIF='/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'; words=json.load(open(HERE+'words.json')); LAST=words[-1][2]; CARD=31.0; GUIDE=LAST+.35; TOTAL=GUIDE+3.4
+SERIF='/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'; words=json.load(open(HERE+'words.json')); LAST=words[-1][2]; CARD=31.0; TM=json.load(open(HERE+'timing.json')); LINE=TM['line']; GUIDE=TM['pitch']; TOTAL=TM['end']+2.4
 def osw(s,w='SemiBold'): f=ImageFont.truetype(AS+'oswald.ttf',s); f.set_variation_by_name(w); return f
 ser=lambda s:ImageFont.truetype(SERIF,s)
 def text(parts,f,maxw=880,shadow=True):
@@ -35,7 +35,7 @@ P=lambda t,x,y,a,b:el(pill(t),x,y,a,b,'pop')
 P('DATE',800,560,3.72,6.2); P('LOCAL TIME',262,560,4.2,6.2); P('HOME TIME · 24 H',540,1150,4.6,6.2); P('NO BUTTONS',540,1150,8.24,9.2); P('ANNUAL CALENDAR',540,1090,14.0,15.8); P('ADJUST ONCE A YEAR · 1 MARCH',540,1165,15.7,17.3)
 P('HOUR HAND JUMPS',540,1150,18.56,20.5); P('SECONDS STOP',540,1150,21.6,22.7); P('HOME TIME · TO THE SECOND',540,1150,22.8,24.85); P('CROWN WINDS THE WATCH',540,1150,26.0,27.5)
 # ---- availability + guide cards
-el(text([('2-YEAR ',MINT),('WAITING LIST',WHITE)],osw(74)),W/2,300,CARD,GUIDE); el(text([('AVAILABLE NOW IN DUBAI',YEL)],osw(66)),W/2,395,33.0,GUIDE); el(text('Rolex Sky-Dweller 336934',ser(64)),W/2,1275,CARD+.2,GUIDE); el(text('Blue dial  ·  Jubilee bracelet  ·  Brand new',osw(40)),W/2,1352,CARD+.35,GUIDE)
+el(text([('2-YEAR ',MINT),('WAITING LIST',WHITE)],osw(74)),W/2,300,CARD,LINE); el(text([('AVAILABLE NOW IN DUBAI',YEL)],osw(66)),W/2,395,33.0,LINE); el(text([('ONE OF THE MOST ',WHITE),('DEMANDED',MINT)],osw(74)),W/2,300,LINE+.1,GUIDE); el(text([('YOU CAN MAKE MONEY WITH IT',YEL)],osw(66)),W/2,395,LINE+2.6,GUIDE); el(text('Rolex Sky-Dweller 336934',ser(64)),W/2,1275,CARD+.2,GUIDE); el(text('Blue dial  ·  Jubilee bracelet  ·  Brand new',osw(40)),W/2,1352,CARD+.35,GUIDE)
 def price():
     f=osw(72); em=ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf',109); its=[]
     for fl,t in (('🇦🇪','AED 97,000'),('🇺🇸','$26,412')):
@@ -44,7 +44,14 @@ def price():
     for k,i in enumerate(its): im.alpha_composite(i,(x,(124-i.height)//2-(0 if k%2==0 else 2))); x+=i.width+(0 if k%2==0 else 12)
     return im
 el(price(),W/2,1462,33.0,GUIDE,'pop'); el(text('DM OR WHATSAPP  ·  LINK IN BIO',osw(44)),W/2,1590,33.3,GUIDE)
-el(text('Know before you pay',ser(92)),W/2,560,GUIDE,TOTAL); el(text('What to buy, what to skip',osw(58)),W/2,670,GUIDE+.15,TOTAL); el(text([('ROLEX BUYING GUIDE',GOLD)],ser(84)),W/2,840,GUIDE+.3,TOTAL); el(pill('COMMENT GUIDE',DARK,YEL,YEL,70,255),W/2,1000,GUIDE+.55,TOTAL,'pop'); el(text("I'LL SEND YOU THE LINK",osw(50)),W/2,1125,GUIDE+.7,TOTAL)
+# ---- the usual guide pitch: same moving guide screens as ../../lost_value_reel
+_lv=None
+def pitch(t):
+    global _lv
+    if _lv is None:
+        import importlib.util; p=HERE+'../../lost_value_reel/'; sys.path.insert(0,p); sp=importlib.util.spec_from_file_location('lv',p+'build.py'); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); m.init()
+        c=m.box(900,210,m.GREEN+(255,),34); m.put(c,m.fit('KNOW BEFORE YOU PAY',800,104,m.WHITE),c.height/2); m.A['q']=c; _lv=m
+    return np.asarray(_lv.frame(min(TM['src']+t-GUIDE,_lv.S[2]['s']-.3)))
 # ---- helpers
 cl=lambda x:min(1.,max(0.,x)); ease=lambda x:1-(1-cl(x))**3; io=lambda x:(lambda q:q*q*(3-2*q))(cl(x))
 def step(t,*ks):  # ((time,value,duration)...)
@@ -89,6 +96,10 @@ for i in range(4):
     im=Image.new('RGBA',(150,150)); q=Image.new('RGBA',(150,150)); ImageDraw.Draw(q).ellipse((27,33,123,129),fill=(0,0,0,170)); im=q.filter(ImageFilter.GaussianBlur(7)); d=ImageDraw.Draw(im); d.ellipse((29,29,121,121),fill=MINT,outline=(235,255,248),width=4); d.text((75,73),str(i),font=osw(62,'Bold'),fill=DARK,anchor='mm'); KN[i]=np.asarray(im).astype(np.float32)
 _c={}
 def frame(t):
+    if t>=GUIDE+.2: return pitch(t)
+    if t>=GUIDE: k=(t-GUIDE)/.2; return (frame0(t)*(1-k)+pitch(t)*k).astype(np.uint8)
+    return frame0(t)
+def frame0(t):
     b=BG[0] if t<GUIDE else BG[1]; dx=int((b.shape[1]-W)*(.5+.4*math.sin(t*.09))); dy=(b.shape[0]-H)//2; fr=b[dy:dy+H,dx:dx+W].astype(np.float32)
     if t<GUIDE+.25:
         cx,cy,z=cam(t); z*=1+.012*math.sin(t*.8); w=watch(**state(t)); k0=io((t-CARD)/.5); ty=815+5*k0
@@ -128,5 +139,5 @@ if __name__=='__main__':
         r=[np.concatenate([cv2.resize(f,(432,768),interpolation=cv2.INTER_AREA) for f in fs[i:i+5]],1) for i in range(0,len(fs)-len(fs)%5,5)]; Image.fromarray(np.concatenate(r,0)).save(out,quality=90); sys.exit()
     n=round(TOTAL*FPS); st=math.ceil(n/12); T=os.environ.get('TMP_DIR','/tmp')+'/'
     with Pool(4) as p: ps=p.map(chunk,[(k,min(n,k+st),f'{T}sk{k:05d}.mp4') for k in range(0,n,st)],chunksize=1)
-    open(T+'sk.txt','w').write(''.join(f"file '{x}'\n" for x in ps)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',T+'sk.txt','-i',HERE+'voice.wav','-map','0:v','-map','1:a','-af','apad','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-t',f'{TOTAL:.2f}','-movflags','+faststart',out],check=True)
+    open(T+'sk.txt','w').write(''.join(f"file '{x}'\n" for x in ps)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',T+'sk.txt','-i',HERE+'voice_full.wav','-map','0:v','-map','1:a','-af','apad','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-t',f'{TOTAL:.2f}','-movflags','+faststart',out],check=True)
     [os.remove(x) for x in ps]; print(out,TOTAL)
