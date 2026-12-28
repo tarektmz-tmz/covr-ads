@@ -61,3 +61,10 @@ Every reel gets a different guide line G1-G7 (one each). Sunday 27 Dec: score th
 - 18069667826634138: 60
 - 18127160881945367: 35
 - 18127160881945367 = 6 Rolex lost their value (posted 27 Dec 11:52, hook: 6 Rolex lost their value, guide line G9)
+
+## GUIDE count, 28 Dec 12:25 Dubai (different people)
+- 18127160881945367: 97
+- 18069667826634138: 62
+- 17986666092138785: 56
+- 18043744520894448: 3
+- 18043744520894448 = 5 Rolex always going up (posted 28 Dec 08:42, guide line G9)
