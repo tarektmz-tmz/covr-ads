@@ -345,3 +345,8 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 ## Update 28 Dec 2026 (comment replies, Tarek's words)
 - "Guide" comments (also LIST / NEXT / Link): "@username Just sent you the link in your DMs! 📥". Then give Tarek the usernames: he sends the DMs himself.
 - Negative comments and opinions: NOT the DM line any more. Reply to what they say, always positive, never argue. If it is about prices: prices vary from time to time and from area to area, demand can be different from one time to another, that is why it is important to always have an update of the market.
+
+## Update 28 Dec 2026 (SOLD stories)
+- Tarek wants a SOLD story every 2 days (2-3 a week): the watch, then a SOLD stamp lands on top, a different watch every time. Built: stories/video/sold.py (`python3 sold.py day<K>_<n> sold_<name>.mp4`), 7 s, no price, no music.
+- Design approved by Tarek 28 Dec ("yes that is good").
+- He asked for random picks from past posts. Only stamp watches that were REALLY sold: names from Tarek (or a paid Shopify order). Never mark an unsold watch as sold. List + log: stories/video/sold_log.json; empty list = no SOLD story.

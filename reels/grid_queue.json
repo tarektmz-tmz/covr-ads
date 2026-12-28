@@ -102,8 +102,9 @@
   },
   {
    "name": "remake_sky_dweller_bezel",
-   "status": "todo",
-   "note": "Built by the 05:52 remake task (reels/remakes/queue.json), free."
+   "status": "ready",
+   "note": "Built 28 Dec, free. If the price changes: edit price() in reels/remakes/sky_dweller_bezel/build.py and re-render.",
+   "price_check": "Sky-Dweller 336934 blue Jubilee AED 97,000 (product 7308204245063)"
   }
  ],
  "face": [
