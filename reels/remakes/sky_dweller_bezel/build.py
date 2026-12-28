@@ -1,6 +1,6 @@
 """Remake: Sky-Dweller bezel (Knowledge, no face, zero credits). His own voice from the first reel, 1.04x. New idea: the bezel as a gear shift 0-1-2-3.
-python3 layers.py ; python3 build.py OUT.mp4 [stills t1,t2]"""
 voice.wav: ffmpeg -i reels/publish/sky_dweller_reel_9x16.mp4 -vn -af atempo=1.04 -ac 1 -ar 48000 voice.wav
+python3 layers.py ; python3 build.py OUT.mp4 [stills t1,t2]"""
 import sys, os, json, math, subprocess
 import numpy as np, cv2
 from multiprocessing import Pool
