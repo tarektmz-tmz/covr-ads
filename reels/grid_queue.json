@@ -228,11 +228,13 @@
   },
   {
    "name": "many_rolex_drop",
-   "status": "waiting_ok",
+   "status": "posted",
    "video": "reels/publish/many_rolex_drop_reel_9x16.mp4",
    "cover": "reels/publish/many_rolex_drop_cover_9x16.jpg",
    "caption": "reels/publish/many_rolex_drop_caption.txt",
-   "note": "Guide reel, his script 29 Dec. Do NOT post or schedule until Tarek says yes to the video, cover and caption."
+   "note": "Posted on Tarek's order 29 Dec. Cover line DON'T RISK YOUR SAVINGS added.",
+   "media_id": "18127839722516655",
+   "posted": "2026-12-29"
   }
  ],
  "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
@@ -271,8 +273,8 @@
     "card_status": "made",
     "knowledge": "hairspring",
     "knowledge_status": "ready",
-    "face": "remake_four_checks",
-    "face_status": "ready"
+    "face": "many_rolex_drop",
+    "face_status": "POSTED ~13:20 by hand (media 18127839722516655). SLOT F 21:37 on 29 Dec: post NOTHING, the Face reel of the day is already out"
    },
    {
     "date": "2026-12-30",
@@ -280,7 +282,7 @@
     "card_status": "made",
     "knowledge": "patek_japan_part1_v2",
     "knowledge_status": "ready",
-    "face": "remake_pepsi_bezel",
+    "face": "remake_four_checks",
     "face_status": "ready"
    },
    {
@@ -289,7 +291,7 @@
     "card_status": "made",
     "knowledge": "datejust_box_papers",
     "knowledge_status": "ready",
-    "face": "remake_dont_just_make_money",
+    "face": "remake_pepsi_bezel",
     "face_status": "ready"
    },
    {
@@ -298,7 +300,7 @@
     "card_status": "made",
     "knowledge": "remake_sky_dweller_bezel",
     "knowledge_status": "ready",
-    "face": "remake_ranking_availability",
+    "face": "remake_dont_just_make_money",
     "face_status": "ready"
    },
    {
@@ -307,7 +309,7 @@
     "card_status": "made",
     "knowledge": "OPEN",
     "knowledge_status": "EMPTY since rootbeer_vs_seadweller was put on hold: next finished Knowledge reel (gmt_prices_v1 if Tarek says yes)",
-    "face": "remake_long_game",
+    "face": "remake_ranking_availability",
     "face_status": "ready"
    },
    {
@@ -316,7 +318,7 @@
     "card_status": "made",
     "knowledge": "Submariner one-way bezel",
     "knowledge_status": "to script + HeyGen",
-    "face": "remake_ranking_12_tier_list",
+    "face": "remake_long_game",
     "face_status": "ready"
    },
    {
@@ -325,8 +327,8 @@
     "card_status": "made",
     "knowledge": "5 best Submariner",
     "knowledge_status": "to script + HeyGen",
-    "face": "redo #2 lose money when you walk out",
-    "face_status": "prices from Tarek + HeyGen (lost value was posted 27 Dec)"
+    "face": "remake_ranking_12_tier_list",
+    "face_status": "ready"
    },
    {
     "date": "2027-01-05",
@@ -343,8 +345,8 @@
     "card_status": "made",
     "knowledge": "GMT Batgirl/Batman bezel",
     "knowledge_status": "to script + HeyGen",
-    "face": "free Face slot",
-    "face_status": "going up was posted 28 Dec; pull forward the next finished one"
+    "face": "redo #2 lose money when you walk out",
+    "face_status": "prices from Tarek + HeyGen (lost value was posted 27 Dec)"
    },
    {
     "date": "2027-01-07",
@@ -471,7 +473,8 @@
    "remake_datejust_top5 (TikTok, YouTube, Threads)",
    "going_up_v1 (TikTok, YouTube, Threads)",
    "02_aquanaut_5167a (card, 28 Dec: threads + tiktok)",
-   "rm27_04_strings (TikTok, YouTube, Threads)"
+   "rm27_04_strings (TikTok, YouTube, Threads)",
+   "many_rolex_drop (TikTok, YouTube, Threads)"
   ],
   "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
  },
@@ -494,5 +497,6 @@
   }
  ],
  "waiting_ok": [],
- "override_2026_12_28": "SLOT A: write \"face\": \"going_up_v1\" in today (it is already posted, 08:42). SLOT F tonight: post nothing. remake_four_checks stays for 29 Dec."
+ "override_2026_12_28": "SLOT A: write \"face\": \"going_up_v1\" in today (it is already posted, 08:42). SLOT F tonight: post nothing. remake_four_checks stays for 29 Dec.",
+ "override_2026_12_29": "Face slot 21:37 on 29 Dec: post NOTHING (many_rolex_drop already posted by Tarek's order, media 18127839722516655). remake_four_checks moves to 30 Dec. Card 17:37 and Knowledge 19:37 as normal."
 }
