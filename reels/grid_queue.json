@@ -1,4 +1,5 @@
 {
+  "FACE_PAUSED_30DEC_TO_3JAN": "READ FIRST. Tarek 29 Dec: on 30, 31 Dec, 1, 2, 3 Jan slot F (21:37) posts NOTHING, 2 trial reels a day replace it (see trials_top10). At 17:37 set today.face = 'PAUSED'. Card 17:37 and Knowledge 19:37 go out as normal even without a Face reel.",
   "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
   "availability": {
     "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
@@ -101,8 +102,10 @@
     },
     {
       "name": "hairspring",
-      "status": "ready",
-      "price_check": "Explorer II 226570 white AED 45,000"
+      "status": "posted",
+      "price_check": "Explorer II 226570 white AED 45,000",
+      "media_id": "17937353310164340",
+      "date": "2026-12-29"
     },
     {
       "name": "patek_japan_part1_v2",
@@ -490,7 +493,8 @@
       "rm27_04_strings (TikTok, YouTube, Threads)",
       "many_rolex_drop (TikTok, YouTube, Threads)",
       "14_offshore_diver_khaki",
-      "make_money_reel (TikTok, YouTube, Threads)"
+      "make_money_reel (TikTok, YouTube, Threads)",
+      "29 Dec Knowledge hairspring (IG 17937353310164340)"
     ],
     "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
   },
