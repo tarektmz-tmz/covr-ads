@@ -225,6 +225,14 @@
    "hook": "H5",
    "guide_line": "G9",
    "note": "Double down on #2 (25K views, 55 GUIDE people in 24 h). 5 different watches, new cover. Needs boutique/market prices from Tarek + HeyGen yes."
+  },
+  {
+   "name": "many_rolex_drop",
+   "status": "waiting_ok",
+   "video": "reels/publish/many_rolex_drop_reel_9x16.mp4",
+   "cover": "reels/publish/many_rolex_drop_cover_9x16.jpg",
+   "caption": "reels/publish/many_rolex_drop_caption.txt",
+   "note": "Guide reel, his script 29 Dec. Do NOT post or schedule until Tarek says yes to the video, cover and caption."
   }
  ],
  "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
