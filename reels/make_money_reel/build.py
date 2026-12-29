@@ -1,23 +1,23 @@
-"""'6 Rolex watches that make you money' (Tarek 29 Dec, v5): rebuild of the 433K-view reel. Hook without watches, 'we are real dealers' (never 'former Rolex employee' here),
-Daytona + GMT slowly with spoken prices, the guide, 4 locked, 'join the guide'. New full voice, 1 credit (words.json + voice.wav). No music.
+"""'6 Rolex watches that make you money' (Tarek 29 Dec, v6, script confirmed by him): rebuild of the 433K-view reel. Hook without watches, 'we are real dealers' (never 'former Rolex employee' here),
+advice style: 'if you are going for a Daytona, go for...' (prices on screen only), the guide, 4 locked, 'join the guide'. New full voice, 1 credit (words.json + voice.wav). No music.
 python3 build.py OUT.mp4 [t1,t2 -> stills sheet]   (img/ also has the watches 3 to 6 for a later part 2)"""
 import sys, os, re, math, json, subprocess, importlib.util
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFilter
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'; LV=HERE+'../lost_value_reel/'; sys.path.insert(0,LV)
 sp=importlib.util.spec_from_file_location('lv',LV+'build.py'); b=importlib.util.module_from_spec(sp); sp.loader.exec_module(b)
-W,H,FPS=1080,1920,30; MID=W/2; words=[dict(w=a,s=c,e=d) for a,c,d in json.load(open(HERE+'words.json'))]; TOTAL=round(words[-1]['e']+2.3,2); AF=os.environ.get('AF','volume=-0.6dB,alimiter=limit=0.9:level=false,apad')
+W,H,FPS=1080,1920,30; MID=W/2; words=[dict(w=a,s=c,e=d) for a,c,d in json.load(open(HERE+'words.json'))]; TOTAL=round(words[-1]['e']+2.3,2); AF=os.environ.get('AF','volume=-1.0dB,alimiter=limit=0.9:level=false,apad')
 cln=lambda x:re.sub(r"[^a-z0-9']",'',x.lower())
 def at(p,after=0.):
     p=[cln(x) for x in p.split()]
     for i in range(len(words)-len(p)+1):
         if words[i]['s']>=after and all(cln(words[i+j]['w'])==p[j] for j in range(len(p))): return words[i]['s']
     raise KeyError(p)
-N1,N2=at('Number one'),at('Number two')
-# name, spec, start, [(img, label, AED, said at, price said at)]
-C=[('DAYTONA','FULL STEEL',N1-.05,[('panda','WHITE DIAL "PANDA"',140000,at('The white'),at('one hundred',N1+1)),('dayblack','BLACK DIAL',119000,at('The black'),at('one hundred',at('The black')))]),
- ('GMT-MASTER II','STEEL ONLY',N2-.05,[('pepsi','"PEPSI"',115000,at('The Pepsi'),at('one hundred',N2)),('batman','"BATMAN"',68000,at('The Batman'),at('sixty')),('wayne','"BRUCE WAYNE"',84000,at('The Bruce'),at('eighty'))])]
-PAY=at('Pay attention')-.1; EDU=at('And we have')-.05; BUY=at('which watch to buy')-.1; INV=at('which watches')-.1; COST=at('which ones')-.15; LST=at('We also')-.1; ELSE=at('If you want')-.1; JOIN=at('join the'); COM=at('Comment GUIDE')-.05
+N1=at('If you are going'); N2=at('If you are going',N1+3); X1=at('These are the ones',N1); X2=at('Everyone')
+# name, spec, start, [(img, label, AED, said at, price at)], [(claim, said at)], claims start
+C=[('DAYTONA','GO FOR FULL STEEL',N1-.05,[('panda','WHITE DIAL "PANDA"',140000,at('the white'),at('the Panda')),('dayblack','BLACK DIAL',119000,at('the black'),at('the black')+.4)],[('IN HIGH DEMAND',at('high demand')-.15),('MAKE YOU MONEY',at('make you',X1)-.1)],X1-.05),
+ ('GMT-MASTER II','GO FOR STEEL ONLY',N2-.05,[(n,l,p,at(w),at(w)+.3) for n,l,p,w in (('pepsi','"PEPSI"',115000,'the Pepsi'),('batman','"BATMAN"',68000,'the Batman'),('wayne','"BRUCE WAYNE"',84000,'the Bruce'))],[('EVERYONE IS ASKING FOR THEM',X2-.05),('EASY TO SELL ANYTIME',at('easy to')-.1)],X2-.05)]
+PAY=at('Pay attention')-.1; EDU=at('And if you want')-.05; BUY=at('which watch to buy')-.1; INV=at('which ones')-.1; COST=at('and which ones')-.05; LST=at('We also')-.1; ELSE=at('If you want to know')-.1; JOIN=at('join the'); COM=at('Comment GUIDE')-.05
 BGT=[0,PAY,C[0][2],C[1][2],EDU,ELSE,COM]; BGN=['rolex_04_green_chairs_sq','rolex_06_window','rolex_02_round_table','rolex_01_wave_counter','rolex_03_green_chairs','rolex_05_wave_wall','rolex_03_green_chairs']
 HERO=['panda','mint','subdate','pist','skyblue','pepsi']; A={}; GREEN,WHITE,YEL,INK,GREY=b.GREEN,b.WHITE,b.YEL,b.INK,b.GREY; F,fit,txt,box,put,e,cl,back=b.F,b.fit,b.txt,b.box,b.put,b.e,b.cl,b.back; paste=b.paste; PALE=(214,236,224); GOLD=(163,126,44)
 def cut(n,h):
@@ -42,12 +42,14 @@ def init():
     def tick(t,bg,fg):
         c=box(920,190,bg+(255,),30); d=ImageDraw.Draw(c); x,y=130,125; d.ellipse((x-50,y-50,x+50,y+50),fill=YEL if bg==GREEN else GREEN); d.line((x-23,y+2,x-6,y+20,x+26,y-19),fill=INK if bg==GREEN else WHITE,width=13,joint='curve'); put(c,fit(t,680,96,fg),c.height/2,560); return c
     A['k1']=tick('WE KNOW WHAT SELLS',GREEN,WHITE); A['k2']=tick('WHAT MAKES MONEY',YEL,INK)
+    for c in C:
+        for j,(m,_) in enumerate(c[4]): A['c'+m]=tick(m,GREEN if j==0 else YEL,WHITE if j==0 else INK).resize((784,200),Image.LANCZOS)
     y=box(820,170,YEL+(255,),30); put(y,fit('JOIN THE GUIDE',760,130,INK),y.height/2); A['join']=y
     c=box(200,300,WHITE,24); put(c,txt('?',F(150),GREEN),150); q=ImageDraw.Draw(c); cx=c.width//2; q.arc((cx-18,250,cx+18,290),180,360,fill=GOLD,width=7); q.rounded_rectangle((cx-28,268,cx+28,312),8,fill=GOLD); A['K']=c
 def bg(t):
     i=max(j for j,s in enumerate(BGT) if t>=s or j==0); e1=(BGT+[TOTAL])[i+1]; im=A['bg'][BGN[i]]; z=1+.06*cl((t-BGT[i])/(e1-BGT[i])); cw,ch=W*1.06/z,H*1.06/z; x,y=(im.width-cw)/2,(im.height-ch)/2
     return im.resize((W,H),Image.BILINEAR,box=(x,y,x+cw,y+ch))
-CUTS=BGT+[v[3] for c in C for v in c[3]]+[v[4] for c in C for v in c[3]]; G=[]
+CUTS=BGT+[v[3] for c in C for v in c[3]]+[v[4] for c in C for v in c[3]]+[c[5] for c in C]; G=[]
 for i,w in enumerate(words):
     if G and len(G[-1])<3 and w['s']-words[i-1]['e']<.24 and not any(words[i-1]['s']<x-.02<=w['s']+.12 for x in CUTS) and len(' '.join(words[j]['w'] for j in G[-1]+[i]))<=20: G[-1].append(i)
     else: G.append([i])
@@ -72,8 +74,12 @@ def frame(t):
     for ci,c in enumerate(C):
         s0,s1=c[2],(C[1][2] if ci==0 else EDU)
         if not s0<=t<s1: continue
-        d=t-s0; paste(cv,A[c[0]],MID-(1-e(d/.3))*900,490); vs=c[3]; k=len(vs); cur=[v for v in vs if t>=v[3]-.08]
-        if not cur:
+        d=t-s0; paste(cv,A[c[0]],MID-(1-e(d/.3))*900,490); vs=c[3]; k=len(vs); cur=[v for v in vs if t>=v[3]-.08]; X=c[5]
+        if t>=X:   # all of them again + why
+            w=W/k*.93
+            for j,v in enumerate(vs): q=e((t-X-.06*j)/.25); paste(cv,A['S'+v[0]],MID+(j-(k-1)/2)*w,890+6*math.sin(t*2.5+j),q)
+            for j,(m,a) in enumerate(c[4]): paste(cv,A['c'+m],MID,1282+j*150,e((t-a)/.18),.8+.2*back((t-a)/.28))
+        elif not cur:
             w=W/k*.93
             for j,v in enumerate(vs): q=e((d-.2-.12*j)/.35); paste(cv,A['S'+v[0]],MID+(j-(k-1)/2)*w,960+(1-q)*200+6*math.sin(t*2.5+j),q*(1-cl((t-vs[0][3]+.18)/.1)))
         else:
