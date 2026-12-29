@@ -1,510 +1,510 @@
 {
- "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
- "availability": {
-  "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
-  "order": [
-   "01_daytona_panda",
-   "08_aquanaut_5168g",
-   "13_daytona_green",
-   "05_royaloak_jumbo",
-   "02_aquanaut_5167a",
-   "12_royaloak_chrono_green",
-   "06_daydate_iceblue",
-   "14_offshore_diver_khaki",
-   "09_nautilus_5811",
-   "04_offshore_26238st",
-   "07_gmt_sprite",
-   "03_nautilus_5711",
-   "11_gmt_pepsi",
-   "10_daydate_olive"
+  "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
+  "availability": {
+    "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
+    "order": [
+      "01_daytona_panda",
+      "08_aquanaut_5168g",
+      "13_daytona_green",
+      "05_royaloak_jumbo",
+      "02_aquanaut_5167a",
+      "12_royaloak_chrono_green",
+      "06_daydate_iceblue",
+      "14_offshore_diver_khaki",
+      "09_nautilus_5811",
+      "04_offshore_26238st",
+      "07_gmt_sprite",
+      "03_nautilus_5711",
+      "11_gmt_pepsi",
+      "10_daydate_olive"
+    ],
+    "needs_rerender": {},
+    "posted": [
+      {
+        "id": "01_daytona_panda",
+        "media_id": "18103510718659287",
+        "date": "2026-12-22"
+      },
+      {
+        "id": "08_aquanaut_5168g",
+        "media_id": "17925272838463843",
+        "date": "2026-12-23"
+      },
+      {
+        "id": "13_daytona_green",
+        "media_id": "17899895055438309",
+        "date": "2026-12-24"
+      },
+      {
+        "id": "05_royaloak_jumbo",
+        "media_id": "18122243492112081",
+        "date": "2026-12-27"
+      },
+      {
+        "id": "02_aquanaut_5167a",
+        "media_id": "17995060644120686",
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  "knowledge": [
+    {
+      "name": "sky_dweller_saros",
+      "status": "posted",
+      "price_check": "Sky-Dweller 336934 black Jubilee AED 93,000",
+      "media_id": "18107566319382514",
+      "date": "2026-12-22"
+    },
+    {
+      "name": "patek_japan_part1",
+      "status": "deleted",
+      "note": "His HeyGen avatar (Lounge green 13bb0235ac326e3c6e6a6c4d6dc70582) + voice; Patek photos; Tarek asked 22 Dec to schedule it",
+      "price_check": "Patek Nautilus 5712/1A-001 AED 800,700 (product 7259887861831)",
+      "media_id": "17971582890236575",
+      "posted": "2026-12-24",
+      "correction": "Voice says \"mid 1850 seconds\" instead of \"mid 1850s\" at 0:03-0:06. Corrected copy patek_japan_part1_v2_reel_9x16.mp4 (phrase cut, 0 credits), checked 24 Dec. NOT reposted: waiting for Tarek. For new scripts write \"eighteen fifties\", never \"1850s\". Tarek deleted the live reel himself 24 Dec."
+    },
+    {
+      "name": "pepsi_1954",
+      "status": "posted",
+      "note": "Reference reel (23 Dec), same script; his HeyGen avatar look F 16428a88dae1274af46b7d8a3741f201 (video 3bc63f65111c38d65b0dcfd09d5ece29) + voice; own graphics + store photo",
+      "price_check": "Rolex GMT-Master II Pepsi 126710BLRO Jubilee AED 115,000 (product 7304919121991)",
+      "media_id": "17874405405662879",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "rm27_04_strings",
+      "status": "posted",
+      "price_check": "none in caption",
+      "media_id": "18041329718914971",
+      "date": "2026-12-28"
+    },
+    {
+      "name": "rootbeer_vs_seadweller",
+      "status": "on_hold",
+      "price_check": "126711CHNR and 126603 AED 85,000 each",
+      "note": "Tarek 29 Dec: hold it, prices changed a lot for these 2 watches. New prices needed from him first; his voice may say the old price."
+    },
+    {
+      "name": "landdweller_vs_skydweller",
+      "status": "needs_price_ok",
+      "price_check": "owner: post unchanged, no price check",
+      "note": "23 Dec: store price of Land-Dweller 40 127334 is now AED 85,000, Sky-Dweller 336934 blue Oyster AED 89,500. The reel says \"same price to the dirham\", so it is on hold until Tarek decides."
+    },
+    {
+      "name": "hairspring",
+      "status": "ready",
+      "price_check": "Explorer II 226570 white AED 45,000"
+    },
+    {
+      "name": "patek_japan_part1_v2",
+      "status": "ready",
+      "note": "Corrected repost (voice fixed). Planned Mon 28 Dec 19:37 Dubai, not earlier (Tarek 24 Dec: nothing now, schedule it for later)."
+    },
+    {
+      "name": "datejust_box_papers",
+      "status": "ready",
+      "note": "Fixed 27 Dec: spoken 74,500 cut out, end card + caption now AED 70,000 / $19,060, extra logo removed from covers.",
+      "guide_line": "G9 (caption)",
+      "price_check": "Datejust 41 126334 green ombre Jubilee AED 70,000 (product 7583571312711)"
+    },
+    {
+      "name": "remake_sky_dweller_bezel",
+      "status": "ready",
+      "note": "Built 28 Dec, free. If the price changes: edit price() in reels/remakes/sky_dweller_bezel/build.py and re-render.",
+      "price_check": "Sky-Dweller 336934 blue Jubilee AED 97,000 (product 7308204245063)"
+    }
   ],
-  "needs_rerender": {},
-  "posted": [
-   {
-    "id": "01_daytona_panda",
-    "media_id": "18103510718659287",
-    "date": "2026-12-22"
-   },
-   {
-    "id": "08_aquanaut_5168g",
-    "media_id": "17925272838463843",
-    "date": "2026-12-23"
-   },
-   {
-    "id": "13_daytona_green",
-    "media_id": "17899895055438309",
-    "date": "2026-12-24"
-   },
-   {
-    "id": "05_royaloak_jumbo",
-    "media_id": "18122243492112081",
-    "date": "2026-12-27"
-   },
-   {
-    "id": "02_aquanaut_5167a",
-    "media_id": "17995060644120686",
-    "date": "2026-12-28"
-   }
-  ]
- },
- "knowledge": [
-  {
-   "name": "sky_dweller_saros",
-   "status": "posted",
-   "price_check": "Sky-Dweller 336934 black Jubilee AED 93,000",
-   "media_id": "18107566319382514",
-   "date": "2026-12-22"
-  },
-  {
-   "name": "patek_japan_part1",
-   "status": "deleted",
-   "note": "His HeyGen avatar (Lounge green 13bb0235ac326e3c6e6a6c4d6dc70582) + voice; Patek photos; Tarek asked 22 Dec to schedule it",
-   "price_check": "Patek Nautilus 5712/1A-001 AED 800,700 (product 7259887861831)",
-   "media_id": "17971582890236575",
-   "posted": "2026-12-24",
-   "correction": "Voice says \"mid 1850 seconds\" instead of \"mid 1850s\" at 0:03-0:06. Corrected copy patek_japan_part1_v2_reel_9x16.mp4 (phrase cut, 0 credits), checked 24 Dec. NOT reposted: waiting for Tarek. For new scripts write \"eighteen fifties\", never \"1850s\". Tarek deleted the live reel himself 24 Dec."
-  },
-  {
-   "name": "pepsi_1954",
-   "status": "posted",
-   "note": "Reference reel (23 Dec), same script; his HeyGen avatar look F 16428a88dae1274af46b7d8a3741f201 (video 3bc63f65111c38d65b0dcfd09d5ece29) + voice; own graphics + store photo",
-   "price_check": "Rolex GMT-Master II Pepsi 126710BLRO Jubilee AED 115,000 (product 7304919121991)",
-   "media_id": "17874405405662879",
-   "date": "2026-12-27"
-  },
-  {
-   "name": "rm27_04_strings",
-   "status": "posted",
-   "price_check": "none in caption",
-   "media_id": "18041329718914971",
-   "date": "2026-12-28"
-  },
-  {
-   "name": "rootbeer_vs_seadweller",
-   "status": "on_hold",
-   "price_check": "126711CHNR and 126603 AED 85,000 each",
-   "note": "Tarek 29 Dec: hold it, prices changed a lot for these 2 watches. New prices needed from him first; his voice may say the old price."
-  },
-  {
-   "name": "landdweller_vs_skydweller",
-   "status": "needs_price_ok",
-   "price_check": "owner: post unchanged, no price check",
-   "note": "23 Dec: store price of Land-Dweller 40 127334 is now AED 85,000, Sky-Dweller 336934 blue Oyster AED 89,500. The reel says \"same price to the dirham\", so it is on hold until Tarek decides."
-  },
-  {
-   "name": "hairspring",
-   "status": "ready",
-   "price_check": "Explorer II 226570 white AED 45,000"
-  },
-  {
-   "name": "patek_japan_part1_v2",
-   "status": "ready",
-   "note": "Corrected repost (voice fixed). Planned Mon 28 Dec 19:37 Dubai, not earlier (Tarek 24 Dec: nothing now, schedule it for later)."
-  },
-  {
-   "name": "datejust_box_papers",
-   "status": "ready",
-   "note": "Fixed 27 Dec: spoken 74,500 cut out, end card + caption now AED 70,000 / $19,060, extra logo removed from covers.",
-   "guide_line": "G9 (caption)",
-   "price_check": "Datejust 41 126334 green ombre Jubilee AED 70,000 (product 7583571312711)"
-  },
-  {
-   "name": "remake_sky_dweller_bezel",
-   "status": "ready",
-   "note": "Built 28 Dec, free. If the price changes: edit price() in reels/remakes/sky_dweller_bezel/build.py and re-render.",
-   "price_check": "Sky-Dweller 336934 blue Jubilee AED 97,000 (product 7308204245063)"
-  }
- ],
- "face": [
-  {
-   "name": "remake_airport",
-   "status": "posted",
-   "note": "Face cover approved by Tarek 21 Dec (reels/face_cover/build.py v8)",
-   "media_id": "17919256743581193",
-   "date": "2026-12-22"
-  },
-  {
-   "name": "remake_top5_first_rolex",
-   "status": "posted",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
-   "guide_line": "G7",
-   "original_views": "102K (24 Nov)",
-   "media_id": "18186954199439489",
-   "posted": "2026-12-24"
-  },
-  {
-   "name": "remake_datejust_top5",
-   "status": "posted",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
-   "guide_line": "G4",
-   "original_views": "147K (3 Dec)",
-   "media_id": "17957141379345314",
-   "date": "2026-12-27"
-  },
-  {
-   "name": "going_up_v1",
-   "status": "posted",
-   "post_on": "2026-12-28",
-   "note": "Tarek OK 27 Dec: cover B, MUST be the Face reel of 28 Dec 21:37, normal reel, never trial. Caption goes out UNCHANGED: boutique/market numbers match his voice, do not replace them with Shopify prices.",
-   "guide_line": "G9",
-   "media_id": "18043744520894448",
-   "date": "2026-12-28",
-   "posted_at": "08:42 Dubai, by hand, Tarek asked"
-  },
-  {
-   "name": "remake_four_checks",
-   "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
-   "guide_line": "G2",
-   "original_views": "52K (4 Dec)"
-  },
-  {
-   "name": "remake_pepsi_bezel",
-   "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
-   "guide_line": "G9 (caption; end card says link in bio)",
-   "original_views": "256K (9 Dec)"
-  },
-  {
-   "name": "remake_dont_just_make_money",
-   "status": "ready",
-   "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
-   "guide_line": "G1 (same keyword as the winner: GUIDE)"
-  },
-  {
-   "name": "remake_ranking_availability",
-   "status": "ready",
-   "note": "Built 21 Dec by remake task (commit 9451925); Face cover via build.py, self-checked 21 Dec; guide line G3 'Comment ROLEX' (end card + caption)",
-   "guide_line": "G3"
-  },
-  {
-   "name": "remake_long_game",
-   "status": "ready",
-   "guide_line": "G2",
-   "note": "Built 24 Dec. Land-Dweller 40 127334 AED 85,000 (Shopify 24 Dec). Original posted 11 Dec: keep it for 29 Dec."
-  },
-  {
-   "name": "remake_ranking_12_tier_list",
-   "status": "ready",
-   "guide_line": "G7",
-   "note": "Built 25 Dec, zero credits. 12-watch tier board, no prices shown. Spoken 'last year' after Pepsi discontinued was cut (discontinued April 2026). Backup Face reel; keep a few days away from remake_ranking_availability (same topic)."
-  },
-  {
-   "name": "remake_always_going_up",
-   "status": "replaced",
-   "note": "Replaced by going_up_v1 (27 Dec). Do not post.",
-   "guide_line": "G6"
-  },
-  {
-   "name": "remake_never_buy_retail",
-   "status": "dropped",
-   "guide_line": "G5",
-   "note": "Built 23 Dec. Boutique/market prices come from his old summer script: Tarek must confirm them before it is set to ready",
-   "dropped": "26 Dec: Tarek agreed; another chat (session_01VAmQ1Yq9d7F83qekie3QTN) makes the 'never buy at retail' reel with the Guide pitch. Files kept."
-  },
-  {
-   "name": "daytona_rainbow_avatar",
-   "status": "needs_face_cover",
-   "note": "video daytona_rainbow_avatar_reel_9x16.mp4, caption daytona_rainbow_caption.txt"
-  },
-  {
-   "name": "hidden_crown",
-   "status": "needs_face_cover",
-   "note": "video hidden_crown_reel_9x16.mp4, no caption file checked"
-  },
-  {
-   "name": "airport_part2",
-   "status": "todo",
-   "hook": "H7",
-   "guide_line": "G9",
-   "note": "Double down on #1 of the week (84K views). Same format, new hook, different store watches, new cover. Needs checked airport facts + HeyGen yes. Many comments said \"not true, none available\": word the claim carefully."
-  },
-  {
-   "name": "never_buy_retail_part2",
-   "status": "todo",
-   "hook": "H5",
-   "guide_line": "G9",
-   "note": "Double down on #2 (25K views, 55 GUIDE people in 24 h). 5 different watches, new cover. Needs boutique/market prices from Tarek + HeyGen yes."
-  },
-  {
-   "name": "many_rolex_drop",
-   "status": "posted",
-   "video": "reels/publish/many_rolex_drop_reel_9x16.mp4",
-   "cover": "reels/publish/many_rolex_drop_cover_9x16.jpg",
-   "caption": "reels/publish/many_rolex_drop_caption.txt",
-   "note": "Posted on Tarek's order 29 Dec. Cover line DON'T RISK YOUR SAVINGS added.",
-   "media_id": "18127839722516655",
-   "posted": "2026-12-29"
-  }
- ],
- "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
- "face_order_note": "23 Dec: ordered by views of the original (double down). Airport remake: 75K views in its first day.",
- "today": {
-  "date": "2026-12-28",
-  "card": "02_aquanaut_5167a",
-  "knowledge": "rm27_04_strings",
-  "face": "going_up_v1"
- },
- "plan_to_15_jan": {
-  "made": "2026-12-25 (moved: feed restarts Sunday 27 Dec)",
-  "note": "Plan only. The grid routine still posts the first \"ready\" item of each list. If a planned reel is not ready on its day, pull forward the next free finished one, never leave a day empty: Face backups = remake_long_game, remake_ranking_12_tier_list, hidden_crown, daytona_rainbow_avatar.",
-  "days": [
-   {
-    "date": "2026-12-27",
-    "card": "05_royaloak_jumbo",
-    "card_status": "made",
-    "knowledge": "pepsi_1954",
-    "knowledge_status": "ready",
-    "face": "remake_datejust_top5",
-    "face_status": "ready"
-   },
-   {
+  "face": [
+    {
+      "name": "remake_airport",
+      "status": "posted",
+      "note": "Face cover approved by Tarek 21 Dec (reels/face_cover/build.py v8)",
+      "media_id": "17919256743581193",
+      "date": "2026-12-22"
+    },
+    {
+      "name": "remake_top5_first_rolex",
+      "status": "posted",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+      "guide_line": "G7",
+      "original_views": "102K (24 Nov)",
+      "media_id": "18186954199439489",
+      "posted": "2026-12-24"
+    },
+    {
+      "name": "remake_datejust_top5",
+      "status": "posted",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+      "guide_line": "G4",
+      "original_views": "147K (3 Dec)",
+      "media_id": "17957141379345314",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "going_up_v1",
+      "status": "posted",
+      "post_on": "2026-12-28",
+      "note": "Tarek OK 27 Dec: cover B, MUST be the Face reel of 28 Dec 21:37, normal reel, never trial. Caption goes out UNCHANGED: boutique/market numbers match his voice, do not replace them with Shopify prices.",
+      "guide_line": "G9",
+      "media_id": "18043744520894448",
+      "date": "2026-12-28",
+      "posted_at": "08:42 Dubai, by hand, Tarek asked"
+    },
+    {
+      "name": "remake_four_checks",
+      "status": "ready",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+      "guide_line": "G2",
+      "original_views": "52K (4 Dec)"
+    },
+    {
+      "name": "remake_pepsi_bezel",
+      "status": "ready",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+      "guide_line": "G9 (caption; end card says link in bio)",
+      "original_views": "256K (9 Dec)"
+    },
+    {
+      "name": "remake_dont_just_make_money",
+      "status": "ready",
+      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+      "guide_line": "G1 (same keyword as the winner: GUIDE)"
+    },
+    {
+      "name": "remake_ranking_availability",
+      "status": "ready",
+      "note": "Built 21 Dec by remake task (commit 9451925); Face cover via build.py, self-checked 21 Dec; guide line G3 'Comment ROLEX' (end card + caption)",
+      "guide_line": "G3"
+    },
+    {
+      "name": "remake_long_game",
+      "status": "ready",
+      "guide_line": "G2",
+      "note": "Built 24 Dec. Land-Dweller 40 127334 AED 85,000 (Shopify 24 Dec). Original posted 11 Dec: keep it for 29 Dec."
+    },
+    {
+      "name": "remake_ranking_12_tier_list",
+      "status": "ready",
+      "guide_line": "G7",
+      "note": "Built 25 Dec, zero credits. 12-watch tier board, no prices shown. Spoken 'last year' after Pepsi discontinued was cut (discontinued April 2026). Backup Face reel; keep a few days away from remake_ranking_availability (same topic)."
+    },
+    {
+      "name": "remake_always_going_up",
+      "status": "replaced",
+      "note": "Replaced by going_up_v1 (27 Dec). Do not post.",
+      "guide_line": "G6"
+    },
+    {
+      "name": "remake_never_buy_retail",
+      "status": "dropped",
+      "guide_line": "G5",
+      "note": "Built 23 Dec. Boutique/market prices come from his old summer script: Tarek must confirm them before it is set to ready",
+      "dropped": "26 Dec: Tarek agreed; another chat (session_01VAmQ1Yq9d7F83qekie3QTN) makes the 'never buy at retail' reel with the Guide pitch. Files kept."
+    },
+    {
+      "name": "daytona_rainbow_avatar",
+      "status": "needs_face_cover",
+      "note": "video daytona_rainbow_avatar_reel_9x16.mp4, caption daytona_rainbow_caption.txt"
+    },
+    {
+      "name": "hidden_crown",
+      "status": "needs_face_cover",
+      "note": "video hidden_crown_reel_9x16.mp4, no caption file checked"
+    },
+    {
+      "name": "airport_part2",
+      "status": "todo",
+      "hook": "H7",
+      "guide_line": "G9",
+      "note": "Double down on #1 of the week (84K views). Same format, new hook, different store watches, new cover. Needs checked airport facts + HeyGen yes. Many comments said \"not true, none available\": word the claim carefully."
+    },
+    {
+      "name": "never_buy_retail_part2",
+      "status": "todo",
+      "hook": "H5",
+      "guide_line": "G9",
+      "note": "Double down on #2 (25K views, 55 GUIDE people in 24 h). 5 different watches, new cover. Needs boutique/market prices from Tarek + HeyGen yes."
+    },
+    {
+      "name": "many_rolex_drop",
+      "status": "posted",
+      "video": "reels/publish/many_rolex_drop_reel_9x16.mp4",
+      "cover": "reels/publish/many_rolex_drop_cover_9x16.jpg",
+      "caption": "reels/publish/many_rolex_drop_caption.txt",
+      "note": "Posted on Tarek's order 29 Dec. Cover line DON'T RISK YOUR SAVINGS added.",
+      "media_id": "18127839722516655",
+      "posted": "2026-12-29"
+    }
+  ],
+  "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
+  "face_order_note": "23 Dec: ordered by views of the original (double down). Airport remake: 75K views in its first day.",
+  "today": {
     "date": "2026-12-28",
     "card": "02_aquanaut_5167a",
-    "card_status": "made",
     "knowledge": "rm27_04_strings",
-    "knowledge_status": "ready",
-    "face": "going_up_v1",
-    "face_status": "POSTED 08:42 by hand (media 18043744520894448). SLOT F 21:37 on 28 Dec: post NOTHING, the Face reel of the day is already out"
-   },
-   {
-    "date": "2026-12-29",
-    "card": "12_royaloak_chrono_green",
-    "card_status": "made",
-    "knowledge": "hairspring",
-    "knowledge_status": "ready",
-    "face": "many_rolex_drop",
-    "face_status": "POSTED ~13:20 by hand (media 18127839722516655). SLOT F 21:37 on 29 Dec: post NOTHING, the Face reel of the day is already out"
-   },
-   {
-    "date": "2026-12-30",
-    "card": "06_daydate_iceblue",
-    "card_status": "made",
-    "knowledge": "patek_japan_part1_v2",
-    "knowledge_status": "ready",
-    "face": "remake_four_checks",
-    "face_status": "ready"
-   },
-   {
-    "date": "2026-12-31",
-    "card": "14_offshore_diver_khaki",
-    "card_status": "made",
-    "knowledge": "datejust_box_papers",
-    "knowledge_status": "ready",
-    "face": "remake_pepsi_bezel",
-    "face_status": "ready"
-   },
-   {
-    "date": "2027-01-01",
-    "card": "09_nautilus_5811",
-    "card_status": "made",
-    "knowledge": "remake_sky_dweller_bezel",
-    "knowledge_status": "ready",
-    "face": "remake_dont_just_make_money",
-    "face_status": "ready"
-   },
-   {
-    "date": "2027-01-02",
-    "card": "04_offshore_26238st",
-    "card_status": "made",
-    "knowledge": "OPEN",
-    "knowledge_status": "EMPTY since rootbeer_vs_seadweller was put on hold: next finished Knowledge reel (gmt_prices_v1 if Tarek says yes)",
-    "face": "remake_ranking_availability",
-    "face_status": "ready"
-   },
-   {
-    "date": "2027-01-03",
-    "card": "07_gmt_sprite",
-    "card_status": "made",
-    "knowledge": "Submariner one-way bezel",
-    "knowledge_status": "to script + HeyGen",
-    "face": "remake_long_game",
-    "face_status": "ready"
-   },
-   {
-    "date": "2027-01-04",
-    "card": "03_nautilus_5711",
-    "card_status": "made",
-    "knowledge": "5 best Submariner",
-    "knowledge_status": "to script + HeyGen",
-    "face": "remake_ranking_12_tier_list",
-    "face_status": "ready"
-   },
-   {
-    "date": "2027-01-05",
-    "card": "11_gmt_pepsi",
-    "card_status": "made",
-    "knowledge": "Submariner vs Datejust",
-    "knowledge_status": "voice needed (HeyGen speech); silent preview exists",
-    "face": "redo #5 make you money",
-    "face_status": "HeyGen"
-   },
-   {
-    "date": "2027-01-06",
-    "card": "10_daydate_olive",
-    "card_status": "made",
-    "knowledge": "GMT Batgirl/Batman bezel",
-    "knowledge_status": "to script + HeyGen",
-    "face": "redo #2 lose money when you walk out",
-    "face_status": "prices from Tarek + HeyGen (lost value was posted 27 Dec)"
-   },
-   {
-    "date": "2027-01-07",
-    "card": "NEW Submariner Date 126610LN",
-    "card_status": "to make, free",
-    "knowledge": "remake_gmt6_best",
-    "knowledge_status": "to build, free only if the old music can be removed from the voice",
-    "face": "redo #6 ranking availability, 2027",
-    "face_status": "HeyGen"
-   },
-   {
-    "date": "2027-01-08",
-    "card": "NEW GMT Batman 126710BLNR",
-    "card_status": "to make, free",
-    "knowledge": "5 best Daytona",
-    "knowledge_status": "to script + HeyGen",
-    "face": "airport_part2 (double down, 84K)",
-    "face_status": "HeyGen"
-   },
-   {
-    "date": "2027-01-09",
-    "card": "NEW Datejust 41 126334 mint green",
-    "card_status": "to make, free",
-    "knowledge": "remake_tachymeter",
-    "knowledge_status": "to build, free only if the music can be removed",
-    "face": "redo #10 first Rolex variant",
-    "face_status": "HeyGen"
-   },
-   {
-    "date": "2027-01-10",
-    "card": "NEW GMT Bruce Wayne 126710GRNR",
-    "card_status": "to make, free",
-    "knowledge": "Yacht-Master II bezel",
-    "knowledge_status": "to script + HeyGen",
-    "face": "never_buy_retail_part2 (double down)",
-    "face_status": "prices from Tarek + HeyGen"
-   },
-   {
-    "date": "2027-01-11",
-    "card": "NEW Submariner Starbucks 126610LV",
-    "card_status": "to make, free",
-    "knowledge": "5 best Day-Date",
-    "knowledge_status": "to script + HeyGen",
-    "face": "free Face slot",
-    "face_status": "never_buy_retail dropped 26 Dec; pull forward the next finished one"
-   },
-   {
-    "date": "2027-01-12",
-    "card": "NEW Daytona 126500LN black",
-    "card_status": "to make, free",
-    "knowledge": "Daytona 126508 vs Day-Date 228238",
-    "knowledge_status": "voice needed (HeyGen speech); silent preview exists",
-    "face": "hidden_crown",
-    "face_status": "needs cover + caption, free"
-   },
-   {
-    "date": "2027-01-13",
-    "card": "NEW Datejust 41 Wimbledon 126334",
-    "card_status": "to make, free",
-    "knowledge": "remake_batman_bezel",
-    "knowledge_status": "to build, free only if the music can be removed",
-    "face": "daytona_rainbow_avatar",
-    "face_status": "needs Face cover, free"
-   },
-   {
-    "date": "2027-01-14",
-    "card": "NEW GMT Root Beer 126711CHNR",
-    "card_status": "to make, free",
-    "knowledge": "5 best Datejust 36",
-    "knowledge_status": "to script + HeyGen",
-    "face": "face script 1: the Rolex the boutique offers first",
-    "face_status": "HeyGen"
-   },
-   {
-    "date": "2027-01-15",
-    "card": "NEW Sky-Dweller 336934 blue Oyster",
-    "card_status": "to make, free",
-    "knowledge": "patek_japan part 2",
-    "knowledge_status": "to script + HeyGen",
-    "face": "face script 2: same watch, wrong dial",
-    "face_status": "HeyGen"
-   },
-   {
-    "date": "2027-01-16",
-    "card": "NEW Oyster Perpetual 36 candy pink",
-    "card_status": "to make, free",
-    "knowledge": "new version of the best Knowledge reel (week 27 Dec)",
-    "knowledge_status": "after weekly review",
-    "face": "face script 3: steel beats gold",
-    "face_status": "HeyGen"
-   },
-   {
-    "date": "2027-01-17",
-    "card": "NEW GMT Batgirl 126710BLNR",
-    "card_status": "to make, free",
-    "knowledge": "new version of the best Knowledge reel (week 3 Jan)",
-    "knowledge_status": "after weekly review",
-    "face": "face script 4: never to always",
-    "face_status": "HeyGen"
-   },
-   {
-    "date": "2027-01-18",
-    "card": "next card in rotation",
-    "card_status": "pick on the day",
-    "knowledge": "new version of the best Knowledge reel (week 10 Jan)",
-    "knowledge_status": "after weekly review",
-    "face": "face script 6: diamonds cost the most",
-    "face_status": "HeyGen"
-   }
-  ]
- },
- "metricool_blocked": {
-  "since": "2026-12-23",
-  "error": "You have reached your Metricool account limit.",
-  "owed": [
-   "08_aquanaut_5168g (TikTok, Threads)",
-   "patek_japan_part1 (TikTok, YouTube, Threads)",
-   "remake_top5_first_rolex (TikTok, YouTube, Threads)",
-   "13_daytona_green (TikTok, Threads)",
-   "never_buy_retail_v4 (TikTok, YouTube, Threads)",
-   "lost_value_v3 (TikTok + YouTube + Threads)",
-   "05_royaloak_jumbo (card, 27 Dec: threads + tiktok)",
-   "pepsi_1954 (TikTok, YouTube, Threads)",
-   "remake_datejust_top5 (TikTok, YouTube, Threads)",
-   "going_up_v1 (TikTok, YouTube, Threads)",
-   "02_aquanaut_5167a (card, 28 Dec: threads + tiktok)",
-   "rm27_04_strings (TikTok, YouTube, Threads)",
-   "many_rolex_drop (TikTok, YouTube, Threads)"
-  ],
-  "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
- },
- "RESCHEDULED": "25 Dec, Tarek: 'dont post anything today only stories, everything else reschedule till Sunday, start again the normal reels and posts'. Feed restarts Sunday 27 Dec per plan_to_15_jan; stories + comments run every day (cron normal). Grid routine trig_01VY2ysgtX2f8RGaBAXGppTu has a cron that skips days 25 and 26: from 27 Dec put the plain daily cron back (37 17,19,21 * * *). Tarek is finishing a new reel himself (course/guide push): post it when he sends it and says so. GUIDE commenters: list to Tarek, reply 'Just sent you the link in your DMs' only after he confirms. [27 Dec: plain daily cron restored, feed restarted.]",
- "posted_outside_grid": [
-  {
-   "name": "never_buy_retail_v4",
-   "date": "2026-12-26",
-   "media": "18069667826634138",
-   "url": "https://www.instagram.com/reel/DhZoXLEBXHh/",
-   "type": "normal reel, Comment GUIDE (trial copy 18113850623349695 deleted by Tarek)",
-   "note": "Never post as a trial reel unless Tarek says trial."
+    "face": "going_up_v1"
   },
-  {
-   "name": "lost_value_v3",
-   "media_id": "18127160881945367",
-   "posted": "2026-12-27 11:52 Dubai",
-   "type": "normal reel",
-   "cta": "Comment GUIDE"
+  "plan_to_15_jan": {
+    "made": "2026-12-25 (moved: feed restarts Sunday 27 Dec)",
+    "note": "Plan only. The grid routine still posts the first \"ready\" item of each list. If a planned reel is not ready on its day, pull forward the next free finished one, never leave a day empty: Face backups = remake_long_game, remake_ranking_12_tier_list, hidden_crown, daytona_rainbow_avatar.",
+    "days": [
+      {
+        "date": "2026-12-27",
+        "card": "05_royaloak_jumbo",
+        "card_status": "made",
+        "knowledge": "pepsi_1954",
+        "knowledge_status": "ready",
+        "face": "remake_datejust_top5",
+        "face_status": "ready"
+      },
+      {
+        "date": "2026-12-28",
+        "card": "02_aquanaut_5167a",
+        "card_status": "made",
+        "knowledge": "rm27_04_strings",
+        "knowledge_status": "ready",
+        "face": "going_up_v1",
+        "face_status": "POSTED 08:42 by hand (media 18043744520894448). SLOT F 21:37 on 28 Dec: post NOTHING, the Face reel of the day is already out"
+      },
+      {
+        "date": "2026-12-29",
+        "card": "12_royaloak_chrono_green",
+        "card_status": "made",
+        "knowledge": "hairspring",
+        "knowledge_status": "ready",
+        "face": "many_rolex_drop",
+        "face_status": "POSTED ~13:20 by hand (media 18127839722516655). SLOT F 21:37 on 29 Dec: post NOTHING, the Face reel of the day is already out"
+      },
+      {
+        "date": "2026-12-30",
+        "card": "06_daydate_iceblue",
+        "card_status": "made",
+        "knowledge": "patek_japan_part1_v2",
+        "knowledge_status": "ready",
+        "face": "remake_four_checks",
+        "face_status": "ready"
+      },
+      {
+        "date": "2026-12-31",
+        "card": "14_offshore_diver_khaki",
+        "card_status": "made",
+        "knowledge": "datejust_box_papers",
+        "knowledge_status": "ready",
+        "face": "remake_pepsi_bezel",
+        "face_status": "ready"
+      },
+      {
+        "date": "2027-01-01",
+        "card": "09_nautilus_5811",
+        "card_status": "made",
+        "knowledge": "remake_sky_dweller_bezel",
+        "knowledge_status": "ready",
+        "face": "remake_dont_just_make_money",
+        "face_status": "ready"
+      },
+      {
+        "date": "2027-01-02",
+        "card": "04_offshore_26238st",
+        "card_status": "made",
+        "knowledge": "OPEN",
+        "knowledge_status": "EMPTY since rootbeer_vs_seadweller was put on hold: next finished Knowledge reel (gmt_prices_v1 if Tarek says yes)",
+        "face": "remake_ranking_availability",
+        "face_status": "ready"
+      },
+      {
+        "date": "2027-01-03",
+        "card": "07_gmt_sprite",
+        "card_status": "made",
+        "knowledge": "Submariner one-way bezel",
+        "knowledge_status": "to script + HeyGen",
+        "face": "remake_long_game",
+        "face_status": "ready"
+      },
+      {
+        "date": "2027-01-04",
+        "card": "03_nautilus_5711",
+        "card_status": "made",
+        "knowledge": "5 best Submariner",
+        "knowledge_status": "to script + HeyGen",
+        "face": "remake_ranking_12_tier_list",
+        "face_status": "ready"
+      },
+      {
+        "date": "2027-01-05",
+        "card": "11_gmt_pepsi",
+        "card_status": "made",
+        "knowledge": "Submariner vs Datejust",
+        "knowledge_status": "voice needed (HeyGen speech); silent preview exists",
+        "face": "redo #5 make you money",
+        "face_status": "HeyGen"
+      },
+      {
+        "date": "2027-01-06",
+        "card": "10_daydate_olive",
+        "card_status": "made",
+        "knowledge": "GMT Batgirl/Batman bezel",
+        "knowledge_status": "to script + HeyGen",
+        "face": "redo #2 lose money when you walk out",
+        "face_status": "prices from Tarek + HeyGen (lost value was posted 27 Dec)"
+      },
+      {
+        "date": "2027-01-07",
+        "card": "NEW Submariner Date 126610LN",
+        "card_status": "to make, free",
+        "knowledge": "remake_gmt6_best",
+        "knowledge_status": "to build, free only if the old music can be removed from the voice",
+        "face": "redo #6 ranking availability, 2027",
+        "face_status": "HeyGen"
+      },
+      {
+        "date": "2027-01-08",
+        "card": "NEW GMT Batman 126710BLNR",
+        "card_status": "to make, free",
+        "knowledge": "5 best Daytona",
+        "knowledge_status": "to script + HeyGen",
+        "face": "airport_part2 (double down, 84K)",
+        "face_status": "HeyGen"
+      },
+      {
+        "date": "2027-01-09",
+        "card": "NEW Datejust 41 126334 mint green",
+        "card_status": "to make, free",
+        "knowledge": "remake_tachymeter",
+        "knowledge_status": "to build, free only if the music can be removed",
+        "face": "redo #10 first Rolex variant",
+        "face_status": "HeyGen"
+      },
+      {
+        "date": "2027-01-10",
+        "card": "NEW GMT Bruce Wayne 126710GRNR",
+        "card_status": "to make, free",
+        "knowledge": "Yacht-Master II bezel",
+        "knowledge_status": "to script + HeyGen",
+        "face": "never_buy_retail_part2 (double down)",
+        "face_status": "prices from Tarek + HeyGen"
+      },
+      {
+        "date": "2027-01-11",
+        "card": "NEW Submariner Starbucks 126610LV",
+        "card_status": "to make, free",
+        "knowledge": "5 best Day-Date",
+        "knowledge_status": "to script + HeyGen",
+        "face": "free Face slot",
+        "face_status": "never_buy_retail dropped 26 Dec; pull forward the next finished one"
+      },
+      {
+        "date": "2027-01-12",
+        "card": "NEW Daytona 126500LN black",
+        "card_status": "to make, free",
+        "knowledge": "Daytona 126508 vs Day-Date 228238",
+        "knowledge_status": "voice needed (HeyGen speech); silent preview exists",
+        "face": "hidden_crown",
+        "face_status": "needs cover + caption, free"
+      },
+      {
+        "date": "2027-01-13",
+        "card": "NEW Datejust 41 Wimbledon 126334",
+        "card_status": "to make, free",
+        "knowledge": "remake_batman_bezel",
+        "knowledge_status": "to build, free only if the music can be removed",
+        "face": "daytona_rainbow_avatar",
+        "face_status": "needs Face cover, free"
+      },
+      {
+        "date": "2027-01-14",
+        "card": "NEW GMT Root Beer 126711CHNR",
+        "card_status": "to make, free",
+        "knowledge": "5 best Datejust 36",
+        "knowledge_status": "to script + HeyGen",
+        "face": "face script 1: the Rolex the boutique offers first",
+        "face_status": "HeyGen"
+      },
+      {
+        "date": "2027-01-15",
+        "card": "NEW Sky-Dweller 336934 blue Oyster",
+        "card_status": "to make, free",
+        "knowledge": "patek_japan part 2",
+        "knowledge_status": "to script + HeyGen",
+        "face": "face script 2: same watch, wrong dial",
+        "face_status": "HeyGen"
+      },
+      {
+        "date": "2027-01-16",
+        "card": "NEW Oyster Perpetual 36 candy pink",
+        "card_status": "to make, free",
+        "knowledge": "new version of the best Knowledge reel (week 27 Dec)",
+        "knowledge_status": "after weekly review",
+        "face": "face script 3: steel beats gold",
+        "face_status": "HeyGen"
+      },
+      {
+        "date": "2027-01-17",
+        "card": "NEW GMT Batgirl 126710BLNR",
+        "card_status": "to make, free",
+        "knowledge": "new version of the best Knowledge reel (week 3 Jan)",
+        "knowledge_status": "after weekly review",
+        "face": "face script 4: never to always",
+        "face_status": "HeyGen"
+      },
+      {
+        "date": "2027-01-18",
+        "card": "next card in rotation",
+        "card_status": "pick on the day",
+        "knowledge": "new version of the best Knowledge reel (week 10 Jan)",
+        "knowledge_status": "after weekly review",
+        "face": "face script 6: diamonds cost the most",
+        "face_status": "HeyGen"
+      }
+    ]
+  },
+  "metricool_blocked": {
+    "since": "2026-12-23",
+    "error": "You have reached your Metricool account limit.",
+    "owed": [
+      "08_aquanaut_5168g (TikTok, Threads)",
+      "patek_japan_part1 (TikTok, YouTube, Threads)",
+      "remake_top5_first_rolex (TikTok, YouTube, Threads)",
+      "13_daytona_green (TikTok, Threads)",
+      "never_buy_retail_v4 (TikTok, YouTube, Threads)",
+      "lost_value_v3 (TikTok + YouTube + Threads)",
+      "05_royaloak_jumbo (card, 27 Dec: threads + tiktok)",
+      "pepsi_1954 (TikTok, YouTube, Threads)",
+      "remake_datejust_top5 (TikTok, YouTube, Threads)",
+      "going_up_v1 (TikTok, YouTube, Threads)",
+      "02_aquanaut_5167a (card, 28 Dec: threads + tiktok)",
+      "rm27_04_strings (TikTok, YouTube, Threads)",
+      "many_rolex_drop (TikTok, YouTube, Threads)"
+    ],
+    "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
+  },
+  "RESCHEDULED": "25 Dec, Tarek: 'dont post anything today only stories, everything else reschedule till Sunday, start again the normal reels and posts'. Feed restarts Sunday 27 Dec per plan_to_15_jan; stories + comments run every day (cron normal). Grid routine trig_01VY2ysgtX2f8RGaBAXGppTu has a cron that skips days 25 and 26: from 27 Dec put the plain daily cron back (37 17,19,21 * * *). Tarek is finishing a new reel himself (course/guide push): post it when he sends it and says so. GUIDE commenters: list to Tarek, reply 'Just sent you the link in your DMs' only after he confirms. [27 Dec: plain daily cron restored, feed restarted.]",
+  "posted_outside_grid": [
+    {
+      "name": "never_buy_retail_v4",
+      "date": "2026-12-26",
+      "media": "18069667826634138",
+      "url": "https://www.instagram.com/reel/DhZoXLEBXHh/",
+      "type": "normal reel, Comment GUIDE (trial copy 18113850623349695 deleted by Tarek)",
+      "note": "Never post as a trial reel unless Tarek says trial."
+    },
+    {
+      "name": "lost_value_v3",
+      "media_id": "18127160881945367",
+      "posted": "2026-12-27 11:52 Dubai",
+      "type": "normal reel",
+      "cta": "Comment GUIDE"
+    }
+  ],
+  "waiting_ok": [],
+  "override_2026_12_28": "SLOT A: write \"face\": \"going_up_v1\" in today (it is already posted, 08:42). SLOT F tonight: post nothing. remake_four_checks stays for 29 Dec.",
+  "override_2026_12_29": "Face slot 21:37 on 29 Dec: post NOTHING (many_rolex_drop already posted by Tarek's order, media 18127839722516655). remake_four_checks moves to 30 Dec. Card 17:37 and Knowledge 19:37 as normal.",
+  "make_money_reel": {
+    "status": "v3 FINAL: 3 watches (Daytona, GMT, Submariner), guide, new line voiced. WAITING FOR TAREK YES TO POST",
+    "video": "reels/publish/make_money_reel_9x16.mp4",
+    "cover": "reels/publish/make_money_cover_9x16.jpg",
+    "caption": "reels/publish/make_money_caption.txt",
+    "replaces": "remake_dont_just_make_money (same voice): once this is approved or posted, do not post the 1 Jan one",
+    "prices_checked": "29 Dec, all match Shopify; check again before posting"
   }
- ],
- "waiting_ok": [],
- "override_2026_12_28": "SLOT A: write \"face\": \"going_up_v1\" in today (it is already posted, 08:42). SLOT F tonight: post nothing. remake_four_checks stays for 29 Dec.",
- "override_2026_12_29": "Face slot 21:37 on 29 Dec: post NOTHING (many_rolex_drop already posted by Tarek's order, media 18127839722516655). remake_four_checks moves to 30 Dec. Card 17:37 and Knowledge 19:37 as normal.",
- "make_money_reel": {
-  "status": "v1 REJECTED 29 Dec (showed all watches). v2 = Daytona + GMT only, then guide, then new line. Draft sent; needs his yes for the voice line (about 1 HeyGen credit), then his yes to post",
-  "video": "reels/publish/make_money_v2_draft_9x16.mp4 (DRAFT, new line has no voice: never post this file)",
-  "cover": "reels/publish/make_money_cover_9x16.jpg",
-  "caption": "reels/publish/make_money_caption.txt",
-  "replaces": "remake_dont_just_make_money (same voice): once this is approved or posted, do not post the 1 Jan one",
-  "prices_checked": "29 Dec, all match Shopify; check again before posting"
- }
 }

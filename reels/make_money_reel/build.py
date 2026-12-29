@@ -1,5 +1,5 @@
-"""'6 Rolex watches that make you money' (29 Dec): rebuild of the 433K-view reel, his voice, look of ../lost_value_reel, ends with the usual guide pitch.
-v2 (Tarek): no watches in the hook, only Daytona + GMT, then the guide, then 'what else will make you money: join the guide'. python3 voice2.py first.
+"""'3 Rolex watches that make you money' (29 Dec): rebuild of the 433K-view reel, his voice, look of ../lost_value_reel, ends with the usual guide pitch.
+v2 (Tarek): no watches in the hook, only Daytona + GMT + Submariner, then the guide, then 'what else will make you money: join the guide'. python3 voice2.py first.
 0 credits, no music. python3 voice.py ; python3 build.py OUT.mp4 [t1,t2 -> stills sheet]"""
 import sys, os, re, math, json, subprocess, importlib.util
 from multiprocessing import Pool
@@ -14,11 +14,11 @@ C=[('DAYTONA','FULL STEEL',10.5,[('panda','WHITE DIAL "PANDA"',140000,14.44),('d
  ('DATEJUST 41','WHITE GOLD FLUTED BEZEL, JUBILEE ONLY',23.54,[('mint','MINT GREEN DIAL',68500,27.92),('ombre','GREEN OMBRÉ DIAL',70000,28.72),('wimb','"WIMBLEDON" DIAL',65000,29.64),('djblue','BLUE DIAL',64000,30.8)]),
  ('OYSTER PERPETUAL','STEEL',31.6,[('tiffany','TIFFANY BLUE DIAL, 36 MM',56000,32.65),('pist','PISTACHIO DIAL, 41 MM',45500,33.5)]),
  ('SKY-DWELLER','STEEL & WHITE GOLD, JUBILEE',34.5,[('skyblue','BLUE DIAL',97000,36.64),('skygreen','GREEN DIAL',100000,37.25)])]
-OTH=38.22; C=C[:2]; ST=[c[2] for c in C]+[GUIDE]; words=[w for w in words if w['e']<=T['v1']+.15]
+OTH=38.22; C=C[:3]; ST=[c[2] for c in C]+[GUIDE]; words=[w for w in words if w['e']<=T['v1']+.15]
 LINE='If you want to know what else will make you money, join the guide.'.split(); LW=json.load(open(HERE+'line_words.json')) if os.path.exists(HERE+'line_words.json') else [[w,.1+i*.235,.1+i*.235+.22] for i,w in enumerate(LINE)]
 words+=[dict(w=w,s=T['line']+a,e=T['line']+z) for w,a,z in LW]
-BGN=['rolex_05_wave_wall','rolex_02_round_table','rolex_01_wave_counter','rolex_05_wave_wall','rolex_06_window','rolex_04_green_chairs_sq','rolex_02_round_table','rolex_05_wave_wall']; BGT=[0]+ST[:2]+[T['line']-.3]
-HERO=['panda','mint','subdate','pist','skyblue','pepsi']; A={}; GREEN,WHITE,YEL,RED,INK,GREY=b.GREEN,b.WHITE,b.YEL,b.RED,b.INK,b.GREY; F,fit,txt,box,put,e,cl,back=b.F,b.fit,b.txt,b.box,b.put,b.e,b.cl,b.back; paste=b.paste; PALE=(214,236,224)
+BGN=['rolex_05_wave_wall','rolex_02_round_table','rolex_01_wave_counter','rolex_06_window','rolex_05_wave_wall','rolex_06_window','rolex_04_green_chairs_sq','rolex_02_round_table','rolex_05_wave_wall']; BGT=[0]+ST[:3]+[T['line']-.3]
+HERO=['panda','pepsi','starbucks']; A={}; GREEN,WHITE,YEL,RED,INK,GREY=b.GREEN,b.WHITE,b.YEL,b.RED,b.INK,b.GREY; F,fit,txt,box,put,e,cl,back=b.F,b.fit,b.txt,b.box,b.put,b.e,b.cl,b.back; paste=b.paste; PALE=(214,236,224)
 def cut(n,h):
     im=Image.open(HERE+f'img/{n}.png'); im=im.resize((round(im.width*h/im.height),h),Image.LANCZOS); p=60; o=Image.new('RGBA',(im.width+2*p,h+2*p)); a=Image.new('L',o.size,0); a.paste(im.getchannel('A').point(lambda v:int(v*.55)),(p+10,p+20)); o.putalpha(a.filter(ImageFilter.GaussianBlur(16))); o.alpha_composite(im,(p,p)); return o
 def init():
@@ -33,7 +33,7 @@ def init():
             t=txt(f'AED {v[2]:,}',F(82),INK); u=txt(f'${round(v[2]/3.6725):,}',F(54,'SemiBold'),GREY); q=box(t.width+u.width+140,128,WHITE,26); q.alpha_composite(t,(80,94-t.height//2)); q.alpha_composite(u,(80+t.width+40,94-u.height//2)); A['P'+v[0]]=q
     for n in HERO:
         im=A['L'+n] if 'L'+n in A else cut(n,670); k=Image.open(HERE+f'img/{n}.png').getchannel('A'); k=k.resize((round(k.width*670/k.height),670)); z=Image.new('RGBA',(k.width+120,790)); gl=Image.new('L',z.size); gl.paste(k,(60,60)); hl=Image.new('RGBA',z.size,YEL+(255,)); hl.putalpha(gl.filter(ImageFilter.GaussianBlur(20)).point(lambda v:int(v*.55))); z=hl; bk=Image.new('RGBA',z.size,(9,20,16,255)); bk.putalpha(gl); z.alpha_composite(bk); qm=txt('?',F(300),YEL); z.alpha_composite(qm,((z.width-qm.width)//2,(790-qm.height)//2)); A['M'+n]=z
-    c=box(920,350,GREEN+(255,),34); put(c,fit('6 ROLEX WATCHES THAT',820,112,WHITE),120); y=box(820,150,YEL+(255,),20,pad=0); put(y,fit('MAKE YOU MONEY',760,128,INK),75); put(c,y,275); A['hook']=c
+    c=box(920,350,GREEN+(255,),34); put(c,fit('3 ROLEX WATCHES THAT',820,112,WHITE),120); y=box(820,150,YEL+(255,),20,pad=0); put(y,fit('MAKE YOU MONEY',760,128,INK),75); put(c,y,275); A['hook']=c
     def pill(t,bg,fg): x=fit(t,820,62,fg); c=box(x.width+80,108,bg+(255,),28); put(c,x,c.height/2); return c
     A['h']=[(.05,2.45,pill('FROM A FORMER ROLEX EMPLOYEE',WHITE,GREEN)),(2.45,4.45,pill('THEY HOLD THEIR VALUE',WHITE,GREEN)),(4.45,7.0,pill('CASH OUT ANYTIME, ANYWHERE',WHITE,GREEN)),(7.0,10.5,pill('EX-ROLEX: LIFETIME ADVICE',WHITE,GREEN))]
     c=box(900,330,GREEN+(255,),34); put(c,fit('WHAT ELSE WILL',820,112,WHITE),118); y=box(800,140,YEL+(255,),20,pad=0); put(y,fit('MAKE YOU MONEY?',740,118,INK),70); put(c,y,262); A['else']=c
@@ -58,7 +58,7 @@ def mine(t):
     cv=bg(t).convert('RGBA')
     if t<ST[0]:
         o=1-cl((t-ST[0]+.12)/.12); s=.62; i=int((t+.3)/s); d=(t+.3)%s
-        for n,x,q in ((HERO[(i-1)%6],1-e(d/.22),0),(HERO[i%6],e(d/.22),1)):
+        for n,x,q in ((HERO[(i-1)%3],1-e(d/.22),0),(HERO[i%3],e(d/.22),1)):
             if x>0: paste(cv,A['M'+n],MID+(1-x)*700*(1 if q else -1),1200,o*x,.92+.08*x)
         paste(cv,A['hook'],MID,560,o,.95+.05*back(t/.3+.5))
         for a0,a1,p in A['h']:
@@ -80,7 +80,7 @@ def mine(t):
     paste(cv,b.A['plq'],MID,316 if t>=ST[0] else 290); caption(cv,t); paste(cv,b.A['awc'],MID,1735); return cv.convert('RGB')
 def guide(t):   # screens of the usual pitch, then the comment card
     if t<T['line']: return b.frame(max(T['src']+t-GUIDE,b.P0+.12))
-    return b.frame(min(T['src2']+t-T['com'],b.S[2]['s']-.3))
+    return b.frame(min(max(T['src2']+t-T['com'],b.P['com']),b.S[2]['s']-.3))
 def frame(t):
     mix=lambda x,y,t0:Image.blend(x,y,cl((t-t0)/.15))
     if t<GUIDE-.1: return mine(t)
