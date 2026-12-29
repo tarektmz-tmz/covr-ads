@@ -37,7 +37,8 @@ def card(kind,small,big):
 def tick(t,bg,fg):
     c=box(920,190,bg+(255,),30); d=ImageDraw.Draw(c); x,y=130,125; d.ellipse((x-50,y-50,x+50,y+50),fill=WHITE if bg==RED else YEL if bg!=YEL else GREEN)
     if bg==RED: d.line((x-20,y-20,x+20,y+20),fill=RED,width=13); d.line((x-20,y+20,x+20,y-20),fill=RED,width=13)
-    else: d.line((x-23,y+2,x-6,y+20,x+26,y-19),fill=INK if bg!=YEL else WHITE,width=13,joint='curve'); put(c,fit(t,680,96,fg),c.height/2,560); return c
+    else: d.line((x-23,y+2,x-6,y+20,x+26,y-19),fill=INK if bg!=YEL else WHITE,width=13,joint='curve')
+    put(c,fit(t,680,96,fg),c.height/2,560); return c
 def plane(n,col):
     p=Image.new('L',(400,400)); g=ImageDraw.Draw(p); g.rounded_rectangle((40,180,360,220),20,fill=255); [g.polygon(q,fill=255) for q in ([(360,185),(395,200),(360,215)],[(230,190),(150,40),(120,40),(170,190)],[(230,210),(150,360),(120,360),(170,210)],[(80,190),(40,120),(20,120),(45,190)],[(80,210),(40,280),(20,280),(45,210)])]
     o=Image.new('RGBA',(400,400),col+(255,)); o.putalpha(p); return o.resize((n,n),Image.LANCZOS)
