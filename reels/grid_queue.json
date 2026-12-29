@@ -81,8 +81,9 @@
   },
   {
    "name": "rootbeer_vs_seadweller",
-   "status": "ready",
-   "price_check": "126711CHNR and 126603 AED 85,000 each"
+   "status": "on_hold",
+   "price_check": "126711CHNR and 126603 AED 85,000 each",
+   "note": "Tarek 29 Dec: hold it, prices changed a lot for these 2 watches. New prices needed from him first; his voice may say the old price."
   },
   {
    "name": "landdweller_vs_skydweller",
@@ -260,7 +261,7 @@
     "date": "2026-12-29",
     "card": "12_royaloak_chrono_green",
     "card_status": "made",
-    "knowledge": "rootbeer_vs_seadweller",
+    "knowledge": "hairspring",
     "knowledge_status": "ready",
     "face": "remake_four_checks",
     "face_status": "ready"
@@ -269,7 +270,7 @@
     "date": "2026-12-30",
     "card": "06_daydate_iceblue",
     "card_status": "made",
-    "knowledge": "hairspring",
+    "knowledge": "patek_japan_part1_v2",
     "knowledge_status": "ready",
     "face": "remake_pepsi_bezel",
     "face_status": "ready"
@@ -278,7 +279,7 @@
     "date": "2026-12-31",
     "card": "14_offshore_diver_khaki",
     "card_status": "made",
-    "knowledge": "patek_japan_part1_v2",
+    "knowledge": "datejust_box_papers",
     "knowledge_status": "ready",
     "face": "remake_dont_just_make_money",
     "face_status": "ready"
@@ -287,7 +288,7 @@
     "date": "2027-01-01",
     "card": "09_nautilus_5811",
     "card_status": "made",
-    "knowledge": "datejust_box_papers",
+    "knowledge": "remake_sky_dweller_bezel",
     "knowledge_status": "ready",
     "face": "remake_ranking_availability",
     "face_status": "ready"
@@ -296,8 +297,8 @@
     "date": "2027-01-02",
     "card": "04_offshore_26238st",
     "card_status": "made",
-    "knowledge": "remake_sky_dweller_bezel",
-    "knowledge_status": "ready",
+    "knowledge": "OPEN",
+    "knowledge_status": "EMPTY since rootbeer_vs_seadweller was put on hold: next finished Knowledge reel (gmt_prices_v1 if Tarek says yes)",
     "face": "remake_long_game",
     "face_status": "ready"
    },
