@@ -290,8 +290,9 @@
         "card_status": "made",
         "knowledge": "patek_japan_part1_v2",
         "knowledge_status": "ready",
-        "face": "remake_four_checks",
-        "face_status": "ready"
+        "face": "PAUSED (2 trial reels instead)",
+        "face_status": "SLOT F 21:37: post NOTHING, see trials_top10",
+        "face_was": "remake_four_checks"
       },
       {
         "date": "2026-12-31",
@@ -299,8 +300,9 @@
         "card_status": "made",
         "knowledge": "datejust_box_papers",
         "knowledge_status": "ready",
-        "face": "remake_pepsi_bezel",
-        "face_status": "ready"
+        "face": "PAUSED (2 trial reels instead)",
+        "face_status": "SLOT F 21:37: post NOTHING, see trials_top10",
+        "face_was": "remake_pepsi_bezel"
       },
       {
         "date": "2027-01-01",
@@ -308,8 +310,9 @@
         "card_status": "made",
         "knowledge": "remake_sky_dweller_bezel",
         "knowledge_status": "ready",
-        "face": "OPEN (old make-money reel removed, posted 29 Dec as make_money_reel)",
-        "face_status": "ready"
+        "face": "PAUSED (2 trial reels instead)",
+        "face_status": "SLOT F 21:37: post NOTHING, see trials_top10",
+        "face_was": "OPEN (old make-money reel removed, posted 29 Dec as make_money_reel)"
       },
       {
         "date": "2027-01-02",
@@ -317,8 +320,9 @@
         "card_status": "made",
         "knowledge": "OPEN",
         "knowledge_status": "EMPTY since rootbeer_vs_seadweller was put on hold: next finished Knowledge reel (gmt_prices_v1 if Tarek says yes)",
-        "face": "remake_ranking_availability",
-        "face_status": "ready"
+        "face": "PAUSED (2 trial reels instead)",
+        "face_status": "SLOT F 21:37: post NOTHING, see trials_top10",
+        "face_was": "remake_ranking_availability"
       },
       {
         "date": "2027-01-03",
@@ -326,8 +330,9 @@
         "card_status": "made",
         "knowledge": "Submariner one-way bezel",
         "knowledge_status": "to script + HeyGen",
-        "face": "remake_long_game",
-        "face_status": "ready"
+        "face": "PAUSED (2 trial reels instead)",
+        "face_status": "SLOT F 21:37: post NOTHING, see trials_top10",
+        "face_was": "remake_long_game"
       },
       {
         "date": "2027-01-04",
@@ -464,7 +469,8 @@
         "face": "face script 6: diamonds cost the most",
         "face_status": "HeyGen"
       }
-    ]
+    ],
+    "face_note": "29 Dec: the old remakes of pepsi_bezel, ranking_availability, datejust, first Rolex, never buy retail and always going up have new trial versions: do not post the old ones as well. Free finished Face reels after 3 Jan: remake_four_checks, remake_long_game, remake_ranking_12_tier_list."
   },
   "metricool_blocked": {
     "since": "2026-12-23",
@@ -519,5 +525,71 @@
     "media_id": "17902251186613815",
     "posted": "2026-12-29 18:21 Dubai",
     "permalink": "https://www.instagram.com/reel/DhiRwdQTqRp/"
+  },
+  "trials_top10": {
+    "rule": "Tarek 29 Dec: 10 rebuilt top reels as TRIAL reels (his voice, no avatar, no music), 2 a day 11:07 + 15:17 Dubai, 30 Dec to 3 Jan, at least 4 h between any two videos. Files reels/publish/trial_<name>_{reel_9x16.mp4,cover_9x16.jpg,caption.txt}. Not cross-posted. Compare which link-in-bio line works best.",
+    "face_slot_paused": "21:37 Face slot: post NOTHING on 30, 31 Dec, 1, 2, 3 Jan (trials replace it). Card 17:37 and Knowledge 19:37 stay as normal.",
+    "items": [
+      {
+        "name": "never_buy_retail",
+        "slot": "30 Dec 11:07",
+        "status": "scheduled",
+        "media_id": null
+      },
+      {
+        "name": "lose_money_walk_out",
+        "slot": "30 Dec 15:17",
+        "status": "scheduled",
+        "media_id": null
+      },
+      {
+        "name": "always_going_up",
+        "slot": "31 Dec 11:07",
+        "status": "scheduled",
+        "media_id": null
+      },
+      {
+        "name": "lost_value",
+        "slot": "31 Dec 15:17",
+        "status": "scheduled",
+        "media_id": null
+      },
+      {
+        "name": "make_you_money_2",
+        "slot": "1 Jan 11:07",
+        "status": "scheduled",
+        "media_id": null
+      },
+      {
+        "name": "ranking_availability",
+        "slot": "1 Jan 15:17",
+        "status": "scheduled",
+        "media_id": null
+      },
+      {
+        "name": "pepsi_bezel",
+        "slot": "2 Jan 11:07",
+        "status": "scheduled",
+        "media_id": null
+      },
+      {
+        "name": "best_datejust",
+        "slot": "2 Jan 15:17",
+        "status": "scheduled",
+        "media_id": null
+      },
+      {
+        "name": "airport",
+        "slot": "3 Jan 11:07",
+        "status": "scheduled",
+        "media_id": null
+      },
+      {
+        "name": "first_rolex",
+        "slot": "3 Jan 15:17",
+        "status": "scheduled",
+        "media_id": null
+      }
+    ]
   }
 }

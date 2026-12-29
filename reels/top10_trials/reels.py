@@ -1,0 +1,47 @@
+"""The 10 trials. scenes: w = (image, label, phrase when shown); ev = (kind, phrase, texts): L/R/G white cards, C wide card, P red / U green / Y yellow pill; why = ticks when all are shown. No AED prices on screen, so nothing can go out of date (boutique/market figures = the scripts Tarek approved)."""
+YEL=(255,214,0); RED=(208,32,32); GREEN=(0,96,57); BLUE=(28,60,140)
+BGS=['rolex_04_green_chairs_sq','rolex_02_round_table','rolex_01_wave_counter','rolex_06_window','rolex_03_green_chairs','rolex_05_wave_wall']
+I1='If you are going'; I2='If you are going#2'; BM=lambda b,m,s1,s2:[('L',s1,'ROLEX BOUTIQUE',b),('R',s2,'IN THE MARKET',m)]
+UP=lambda b,m,s1,s2:[('L',s1,'ROLEX BOUTIQUE',b),('G',s2,'IN THE MARKET',m)]
+_ev=lambda l:[list(x) for x in l]
+REELS=dict(
+never_buy_retail=dict(loss=1,bg=0,hook=('ROLEX WATCHES YOU SHOULD','NEVER BUY AT RETAIL'),pills=[('These are','FROM REAL WATCH DEALERS')],hero=['1_gmt_126715chnr_black','4_skydweller_336239_black_oysterflex','3_submariner_126618ln_black','5_daydate40_228348rbr_black_diamond'],
+ scenes=[dict(name='GMT-MASTER II',sub='FULL ROSE GOLD',at=I1,w=[('1_gmt_126715chnr_black','',None)],ev=_ev(BM('$58,100','$47,000','$58,100','$47,000')+[('P',"That's",'YOU LOSE $11,000')])),
+         dict(name='SKY-DWELLER',sub='WHITE GOLD ON OYSTERFLEX',at=I2,w=[('4_skydweller_336239_black_oysterflex','',None)],ev=_ev(BM('$58,340','$45,100','$58,340','$45,100')+[('P',"That's#2",'YOU LOSE $13,000')]))],
+ guide=[('page','And we have a guide'),('verdict','which watch to buy')],link='If you want to join',cta=('WANT TO JOIN?','TAP THE LINK IN BIO')),
+lose_money_walk_out=dict(loss=1,bg=2,hook=('YOU LOSE MONEY THE SECOND','YOU WALK OUT'),pills=[('You buy','FROM THE ROLEX BOUTIQUE')],hero=['2_skydweller_336938_black_jubilee','3_submariner_126618ln_black','5_daydate40_228348rbr_black_diamond'],
+ scenes=[dict(name='SKY-DWELLER',sub='FULL YELLOW GOLD',at=I1,w=[('2_skydweller_336938_black_jubilee','',None)],ev=_ev(BM('$67,200','$53,900','$67,200','$53,900')+[('P','You lose#2','YOU LOSE $13,300')])),
+         dict(name='SUBMARINER',sub='FULL YELLOW GOLD',at=I2,w=[('3_submariner_126618ln_black','',None)],ev=_ev(BM('$55,640','$43,400','$55,640','$43,400')+[('P','You lose#3','YOU LOSE $12,240')]))],
+ guide=[('page','So before you buy'),('losers','which watches cost'),('winners','and which ones')],link='We put the link',cta=('WE PUT THE LINK FOR YOU','IN OUR BIO')),
+always_going_up=dict(bg=4,hook=('THESE ROLEX WATCHES ARE','ALWAYS GOING UP'),pills=[('These','FROM REAL WATCH DEALERS')],hero=['skygreen','mint','subdate'],
+ scenes=[dict(name='SKY-DWELLER',sub='GO FOR THE GREEN DIAL',at=I1,w=[('skygreen','',None)],ev=_ev(UP('$19,600','$28,600','$19,600','$28,600')+[('U',"That's",'45% UP')])),
+         dict(name='DATEJUST',sub='GO FOR THE GREEN DIAL',at=I2,w=[('mint','',None)],ev=_ev(UP('$13,050','$18,900','$13,050','$18,900')+[('U',"That's#2",'45% UP')]))],
+ guide=[('winners','And if you want'),('lists','with lists')],link='The link for the guide',cta=('THE LINK FOR THE GUIDE','IS IN OUR BIO')),
+lost_value=dict(loss=1,bg=5,hook=('THESE ROLEX WATCHES','LOST THEIR VALUE'),pills=[('These','FROM REAL WATCH DEALERS'),('and I will','I WILL NEVER RECOMMEND THEM')],hero=['lv3_explorer_224270','lv6_deepsea_challenge_126067','lv1_airking_126900','lv2_milgauss_116400gv'],
+ scenes=[dict(name='EXPLORER',sub='THINK AGAIN',at='If you are going',w=[('lv3_explorer_224270','',None)],ev=_ev([('L','No color','COLOR','NONE'),('R','no story','STORY','NONE'),('P','no nickname','NO NICKNAME'),('P','It lost','LOST ITS DEMAND'),('P','and no one','NO ONE IS ASKING FOR IT')])),
+         dict(name='DEEPSEA CHALLENGE',sub='AN INCREDIBLE WATCH, BUT...',at=I2,w=[('lv6_deepsea_challenge_126067','',None)],ev=_ev([('C','50 millimeters','CASE SIZE','50 MM'),('P','a real challenge','HARD TO FIND A BUYER')]))],
+ guide=[('losers','We have a full')],link='Want to see',cta=('WANT TO SEE THE LIST?','GO TO OUR BIO')),
+make_you_money_2=dict(bg=1,hook=('THEY HOLD VALUE AND','MAKE YOU MONEY'),pills=[('These','FROM REAL WATCH DEALERS'),('and they hold','THEY HOLD YOUR MONEY')],hero=['subdate','skyblue','starbucks','skygreen'],
+ scenes=[dict(name='SUBMARINER',sub='GO FOR STEEL ONLY',at=I1,w=[('nodate','BLACK, NO DATE','the black no'),('subdate','BLACK, DATE','the black date'),('starbucks','GREEN BEZEL','or the green')],all='or the green#9',why=[]),
+         dict(name='SKY-DWELLER',sub='STEEL & WHITE GOLD ONLY',at=I2,w=[('skyblue','BLUE DIAL','the blue'),('skygreen','GREEN DIAL','the green dial')],all='Other dials',why=[('BLUE OR GREEN ONLY','Other dials'),('OTHERS LOSE VALUE','lose value')])],
+ guide=[('page','If you want to learn')],link='Joining is easy',cta=('JOINING IS EASY','TAP THE LINK IN BIO')),
+ranking_availability=dict(bg=3,hook=('ROLEX AT RETAIL, FROM','IMPOSSIBLE TO EASY'),pills=[("Let's",'FROM REAL WATCH DEALERS')],hero=['ombre_rose','batman','panda','starbucks'],
+ scenes=[dict(name='DAY-DATE',sub='ROSE GOLD, OMBRE DIAL',at=I1,w=[('ombre_rose','',None)],ev=_ev([('C','almost impossible','AVAILABILITY','ALMOST IMPOSSIBLE'),('P','You need a very','NEEDS PURCHASE HISTORY'),('P','two to three','WAIT 2 TO 3 YEARS')])),
+         dict(name='GMT-MASTER II',sub='"BATMAN"',at=I2,w=[('batman','',None)],ev=_ev([('C',"it's a hard",'AVAILABILITY','HARD'),('P','Now that the','THE PEPSI IS GONE'),('P','everyone is asking','EVERYONE IS ASKING FOR IT')]))],
+ guide=[('page','And if you want'),('verdict','which watch to ask')],link='The link is waiting',cta=('THE LINK IS WAITING','IN OUR BIO')),
+pepsi_bezel=dict(bg=2,hook=('ANY CITY, ONE TURN:','THE PEPSI BEZEL'),pills=[('Turn this','')],hero=['pepsi','batman','wayne'],cover=['pepsi','batman','wayne'],
+ scenes=[dict(name='GMT-MASTER II',sub='"PEPSI"',at='This red hand')],
+ pep=[('1 TURN = 24 HOURS','goes around','it reads',RED),('IT READS THE 24H BEZEL','it reads','Red half',RED),('RED HALF = DAY','Red half','blue half',RED),('BLUE HALF = NIGHT','blue half','Say you',BLUE),('DUBAI 10:10  >  TOKYO ?','Say you','Tokyo is five',GREEN),('TOKYO = +5 HOURS','Tokyo is five','five clicks',GREEN),('THE BEZEL NOW READS 15:10','The red hand','This is one',YEL),('ONE OF THE MOST DEMANDED','This is one','and one you',GREEN),('YOU CAN MAKE MONEY WITH IT','and one you',None,YEL)],
+ guide=[('page','If you want to know')],link='How',cta=('OPEN OUR PROFILE AND','TAP THE LINK IN BIO')),
+best_datejust=dict(bg=0,hook=('THE BEST ROLEX DATEJUST','TO BUY RIGHT NOW'),pills=[('These are','FROM REAL WATCH DEALERS')],hero=['wimb','mint','djblue'],
+ scenes=[dict(name='DATEJUST 41',sub='WHITE GOLD FLUTED BEZEL, JUBILEE',at=I1,w=[('wimb','"WIMBLEDON"','The Wimbledon'),('mint','MINT GREEN','Or the mint')],all='The Wimbledon#9',why=[])],
+ guide=[('losers','The wrong dial'),('winners','The right dial'),('lists',"That's why")],link='To get it',cta=('TO GET THE GUIDE, JUST','TAP THE LINK IN BIO')),
+airport=dict(bg=5,hook=('THE ROLEX COUNTER WITH','NO WAITING LIST'),pills=[("There's one",'WHERE?'),('Airports','THE AIRPORT'),("Airport dealers",'NO ALLOCATION LIKE THE CITY'),('Customers pass','CUSTOMERS PASS THROUGH ONCE')],hero=['subdate','batman','mint','panda'],
+ scenes=[dict(name='GENEVA AIRPORT',sub='SWITZERLAND',at='If you are flying',**{'pass':('GVA','GENEVA','BUCHERER')}),
+         dict(name='HEATHROW TERMINAL 2',sub='LONDON',at='If you are flying#2',ev=_ev([('Y','You will need','YOU NEED A BOARDING PASS')]),**{'pass':('LHR','LONDON, T2','WATCHES OF SWITZERLAND')}),
+         dict(name='',sub='',at='But when they',mystery=1,ev=_ev([('P','But when they','THEY OFFER YOU A WATCH...'),('Y','do you know','IS IT THE RIGHT ONE?')]))],
+ guide=[('page','We have a guide'),('verdict','which watch to buy')],link='Save this',cta=('SAVE THIS VIDEO, THEN','TAP THE LINK IN BIO')),
+first_rolex=dict(bg=3,hook=('IF THIS IS YOUR FIRST ROLEX',"DON'T GET IT WRONG"),pills=[('If this','FROM REAL WATCH DEALERS')],hero=['mint','subdate','wimb','starbucks'],
+ scenes=[dict(name='DATEJUST',sub='FOR EVERY DAY',at=I1,w=[('mint','GREEN DIAL','with the green'),('wimb','"WIMBLEDON"','the Wimbledon')],all="That's the perfect",why=[('PERFECT EVERYDAY CLASSIC',"That's the perfect")]),
+         dict(name='SUBMARINER',sub='FOR SPORT',at=I2,w=[('subdate','BLACK','black or'),('starbucks','GREEN','green#2')],all="It's the ultimate",why=[('ULTIMATE SPORT ROLEX',"It's the ultimate"),('HOLDS VALUE LIKE A ROCK','and it holds')])],
+ guide=[('lists','We have prepared'),('page','Start with')],link='The link is in',cta=('THE LINK IS IN OUR BIO','TAP IT AND JOIN US')))
