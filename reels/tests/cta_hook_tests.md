@@ -68,3 +68,9 @@ Every reel gets a different guide line G1-G7 (one each). Sunday 27 Dec: score th
 - 17986666092138785: 56
 - 18043744520894448: 3
 - 18043744520894448 = 5 Rolex always going up (posted 28 Dec 08:42, guide line G9)
+
+## GUIDE count, 29 Dec 12:25 Dubai (different people)
+- 18127160881945367: 106
+- 18069667826634138: 64
+- 17986666092138785: 61
+- 18043744520894448: 17
