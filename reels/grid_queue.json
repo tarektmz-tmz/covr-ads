@@ -251,7 +251,7 @@
     "date": "2026-12-29",
     "card": "14_offshore_diver_khaki",
     "knowledge": "hairspring",
-    "face": null
+    "face": "make_money_reel (posted 18:21, Tarek yes)"
   },
   "plan_to_15_jan": {
     "made": "2026-12-25 (moved: feed restarts Sunday 27 Dec)",
@@ -483,7 +483,8 @@
       "02_aquanaut_5167a (card, 28 Dec: threads + tiktok)",
       "rm27_04_strings (TikTok, YouTube, Threads)",
       "many_rolex_drop (TikTok, YouTube, Threads)",
-      "14_offshore_diver_khaki"
+      "14_offshore_diver_khaki",
+      "make_money_reel (TikTok, YouTube, Threads)"
     ],
     "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
   },
@@ -507,13 +508,16 @@
   ],
   "waiting_ok": [],
   "override_2026_12_28": "SLOT A: write \"face\": \"going_up_v1\" in today (it is already posted, 08:42). SLOT F tonight: post nothing. remake_four_checks stays for 29 Dec.",
-  "override_2026_12_29": "Face slot 21:37 on 29 Dec: post NOTHING (many_rolex_drop already posted by Tarek's order, media 18127839722516655). remake_four_checks moves to 30 Dec. Card 17:37 and Knowledge 19:37 as normal.",
+  "override_2026_12_29": "Card posted 17:41. Guide reel make_money_reel posted 18:21 on his yes = the Face post of today. Slot 21:37 on 29 Dec: post NOTHING. Knowledge 19:37 (hairspring) as normal.",
   "make_money_reel": {
-    "status": "v6 FINAL: script confirmed by Tarek, new full voice (real dealers, advice style), title 6 watches, Daytona + GMT, guide, 4 locked; cover = 3 faded watches on light boutique. WAITING FOR TAREK YES TO POST",
+    "status": "posted",
     "video": "reels/publish/make_money_reel_9x16.mp4",
     "cover": "reels/publish/make_money_cover_9x16.jpg",
     "caption": "reels/publish/make_money_caption.txt",
     "replaces": "remake_dont_just_make_money (same voice): once this is approved or posted, do not post the 1 Jan one",
-    "prices_checked": "29 Dec, all match Shopify; check again before posting"
+    "prices_checked": "29 Dec, all match Shopify; check again before posting",
+    "media_id": "17902251186613815",
+    "posted": "2026-12-29 18:21 Dubai",
+    "permalink": "https://www.instagram.com/reel/DhiRwdQTqRp/"
   }
 }
