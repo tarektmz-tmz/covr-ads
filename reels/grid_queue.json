@@ -498,5 +498,13 @@
  ],
  "waiting_ok": [],
  "override_2026_12_28": "SLOT A: write \"face\": \"going_up_v1\" in today (it is already posted, 08:42). SLOT F tonight: post nothing. remake_four_checks stays for 29 Dec.",
- "override_2026_12_29": "Face slot 21:37 on 29 Dec: post NOTHING (many_rolex_drop already posted by Tarek's order, media 18127839722516655). remake_four_checks moves to 30 Dec. Card 17:37 and Knowledge 19:37 as normal."
+ "override_2026_12_29": "Face slot 21:37 on 29 Dec: post NOTHING (many_rolex_drop already posted by Tarek's order, media 18127839722516655). remake_four_checks moves to 30 Dec. Card 17:37 and Knowledge 19:37 as normal.",
+ "make_money_reel": {
+  "status": "READY, WAITING FOR TAREK YES (29 Dec). Do not post before his yes",
+  "video": "reels/publish/make_money_reel_9x16.mp4",
+  "cover": "reels/publish/make_money_cover_9x16.jpg",
+  "caption": "reels/publish/make_money_caption.txt",
+  "replaces": "remake_dont_just_make_money (same voice): once this is approved or posted, do not post the 1 Jan one",
+  "prices_checked": "29 Dec, all match Shopify; check again before posting"
+ }
 }
