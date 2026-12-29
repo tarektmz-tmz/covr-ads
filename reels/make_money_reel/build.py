@@ -83,4 +83,4 @@ if __name__=='__main__':
         o.save(sys.argv[1],quality=90); sys.exit()
     n=round(TOTAL*FPS); K=16; st=math.ceil(n/K)
     with Pool(4,initializer=init) as p: ps=p.map(chunk,[(k*st,min(n,(k+1)*st),TMP+f'mm_{k:02d}.mp4') for k in range(K)],1)
-    open(TMP+'mm.txt','w').write(''.join(f"file '{x}'\n" for x in ps)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',TMP+'mm.txt','-i',HERE+'voice.wav','-map','0:v','-map','1:a','-c:v','copy','-af','apad','-c:a','aac','-b:a','192k','-ar','48000','-t',str(TOTAL),'-movflags','+faststart',sys.argv[1]],check=True); print('done',TOTAL)
+    open(TMP+'mm.txt','w').write(''.join(f"file '{x}'\n" for x in ps)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',TMP+'mm.txt','-i',HERE+'voice.wav','-map','0:v','-map','1:a','-c:v','copy','-af','volume=3.5dB,alimiter=limit=0.9:level=false,apad','-c:a','aac','-b:a','192k','-ar','48000','-t',str(TOTAL),'-movflags','+faststart',sys.argv[1]],check=True); print('done',TOTAL)
