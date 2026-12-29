@@ -18,7 +18,10 @@
       "11_gmt_pepsi",
       "10_daydate_olive"
     ],
-    "needs_rerender": {},
+    "needs_rerender": {
+      "12_royaloak_chrono_green": "card says AED 245,000, store is 250,000 (29 Dec)",
+      "06_daydate_iceblue": "AED 417,000 matches, but the store product still has the tag price-on-request: ask Tarek (29 Dec)"
+    },
     "posted": [
       {
         "id": "01_daytona_panda",
@@ -44,6 +47,11 @@
         "id": "02_aquanaut_5167a",
         "media_id": "17995060644120686",
         "date": "2026-12-28"
+      },
+      {
+        "id": "14_offshore_diver_khaki",
+        "media_id": "18120485831134686",
+        "date": "2026-12-29"
       }
     ]
   },
@@ -240,10 +248,10 @@
   "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
   "face_order_note": "23 Dec: ordered by views of the original (double down). Airport remake: 75K views in its first day.",
   "today": {
-    "date": "2026-12-28",
-    "card": "02_aquanaut_5167a",
-    "knowledge": "rm27_04_strings",
-    "face": "going_up_v1"
+    "date": "2026-12-29",
+    "card": "14_offshore_diver_khaki",
+    "knowledge": "hairspring",
+    "face": null
   },
   "plan_to_15_jan": {
     "made": "2026-12-25 (moved: feed restarts Sunday 27 Dec)",
@@ -474,7 +482,8 @@
       "going_up_v1 (TikTok, YouTube, Threads)",
       "02_aquanaut_5167a (card, 28 Dec: threads + tiktok)",
       "rm27_04_strings (TikTok, YouTube, Threads)",
-      "many_rolex_drop (TikTok, YouTube, Threads)"
+      "many_rolex_drop (TikTok, YouTube, Threads)",
+      "14_offshore_diver_khaki"
     ],
     "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
   },
