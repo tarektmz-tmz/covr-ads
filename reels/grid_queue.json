@@ -175,8 +175,8 @@
     },
     {
       "name": "remake_dont_just_make_money",
-      "status": "ready",
-      "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
+      "status": "replaced",
+      "note": "replaced by make_money_reel, posted 29 Dec: do not post",
       "guide_line": "G1 (same keyword as the winner: GUIDE)"
     },
     {
@@ -308,7 +308,7 @@
         "card_status": "made",
         "knowledge": "remake_sky_dweller_bezel",
         "knowledge_status": "ready",
-        "face": "remake_dont_just_make_money",
+        "face": "OPEN (old make-money reel removed, posted 29 Dec as make_money_reel)",
         "face_status": "ready"
       },
       {
