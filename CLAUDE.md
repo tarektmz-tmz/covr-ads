@@ -353,3 +353,6 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 
 ## Update 28 Dec 2026 (guide pitch at the end of one-watch reels)
 - Tarek: offer the guide the usual way (pitch "We're real dealers... comment GUIDE, and we'll send you the link" with the moving guide screens). In a one-watch reel, replace "If you're wondering how we know this" with a line about the watch: "This is one of the most demanded Rolex watches, and one you can make money with." Only for watches where that is true. Example: reels/remakes/sky_dweller_bezel (voice.py + build.py reuse the pitch for free).
+
+## Update 30 Dec 2026 (examples = only that section)
+- When Tarek asks for an example of a change, send ONLY the exact section he is talking about (a short clip of those seconds), never the whole video.
