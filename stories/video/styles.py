@@ -46,7 +46,7 @@ def at(fr, im, x, y, s=1., a=1., rot=0.):
     fr.alpha_composite(o, (x0, y0))
 class Story:
     def __init__(s, sid):
-        c = s.c = next(x for x in json.load(open(ROOT + '/stories/cards/stories.json')) if f"day{x['day']}_{x['n']}" == sid)
+        c = s.c = next(x for x in json.load(open(ROOT + '/stories/cards/stories.json')) + json.load(open(ROOT + '/stories/video/sold_extra.json')) if f"day{x['day']}_{x['n']}" == sid)
         s.aed = c['aed']; s.usd = round(c['aed'] / 3.6725); s.rolex = c['brand'] == 'Rolex'
         src = f"{D}/img/{c['product_id']}.png"; os.makedirs(D + '/img', exist_ok=True)
         if not os.path.exists(src): raw = src[:-4] + '.avif'; urllib.request.urlretrieve(c['img'], raw); im = Image.open(raw).convert('RGBA'); im.crop(im.getchannel('A').getbbox()).save(src); os.remove(raw)
