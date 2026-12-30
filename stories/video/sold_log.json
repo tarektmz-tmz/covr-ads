@@ -1,5 +1,15 @@
 {
  "rule": "SOLD story every 2 days. ONLY watches really sold: Tarek gives the names (or a paid Shopify order). 1-2 per run, never the same watch twice. Empty to_post = post nothing.",
  "to_post": [],
- "posted": []
+ "posted": [
+  {
+   "watch": "Rolex Datejust 41 126334 mint green, Jubilee",
+   "product_id": "7307170775111",
+   "file": "sold_datejust41_mint.mp4",
+   "media_id": "18084585614412649",
+   "date": "2026-12-30",
+   "source": "Tarek 30 Dec: 41 mint is sold"
+  }
+ ],
+ "next": "1 Jan 2027, needs a name from Tarek"
 }
