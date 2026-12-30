@@ -575,8 +575,9 @@
       {
         "name": "lost_value",
         "slot": "30 Dec 19:39",
-        "status": "scheduled",
-        "media_id": null
+        "status": "posted",
+        "media_id": "18198028198414674",
+        "posted": "30 Dec 19:41 Dubai"
       },
       {
         "name": "make_you_money_2",
