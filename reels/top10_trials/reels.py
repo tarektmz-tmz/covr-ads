@@ -45,6 +45,12 @@ first_rolex=dict(bg=3,hook=('IF THIS IS YOUR FIRST ROLEX',"DON'T GET IT WRONG"),
  scenes=[dict(name='DATEJUST',sub='FOR EVERY DAY',at=I1,w=[('mint','GREEN DIAL','with the green'),('wimb','"WIMBLEDON"','the Wimbledon')],all="That's the perfect",why=[('PERFECT EVERYDAY CLASSIC',"That's the perfect")]),
          dict(name='SUBMARINER',sub='FOR SPORT',at=I2,w=[('subdate','BLACK','black or'),('starbucks','GREEN','green#2')],all="It's the ultimate",why=[('ULTIMATE SPORT ROLEX',"It's the ultimate"),('HOLDS VALUE LIKE A ROCK','and it holds')])],
  guide=[('lists','We have prepared'),('page','Start with')],link='The link is in',cta=('THE LINK IS IN OUR BIO','TAP IT AND JOIN US')),
+# 30 Dec: "Wait, or walk away?" (own build: reels/worth_wait/build.py)
+worth_wait=dict(bg=3,hook=('ROLEX SAID "WAIT"?','WORTH IT OR NOT'),pills=[('Rolex','FROM REAL WATCH DEALERS')],hero=['panda'],cover=['mint','panda','1_gmt_126715chnr_black'],
+ scenes=[dict(name='DATEJUST 41',sub='GREEN DIAL',at='The Datejust',w=[('mint','',None)]),
+         dict(name='GMT-MASTER II',sub='FULL ROSE GOLD',at='The GMT-Master',w=[('1_gmt_126715chnr_black','',None)]),
+         dict(name='AND THIS ONE?',sub='TELL US IN THE COMMENTS',at='And this one',w=[('panda','',None)])],
+ guide=[('page',"It's all in")],link='The link is in',cta=('BEFORE YOU SAY YES','TAP THE LINK IN BIO')),
 # 30 Dec: Tarek's Nautilus request (reference script, shorter). Patek boutique until the guide, then Rolex boutique (the guide is Rolex only)
 nautilus5=dict(brand='patek',count=1,bg=0,bgn=['patek_02_entrance','patek_01_salon','patek_03_storefront','patek_02_entrance','patek_01_salon','patek_03_storefront','patek_02_entrance','patek_01_salon'],
  hook=('5 NAUTILUS MODELS','EVERY COLLECTOR SHOULD KNOW'),pills=[('Here','FROM REAL WATCH DEALERS')],hero=['n5711','n5740','n5990','n5712','n5726'],cover=['n5711','n5990','n5740'],

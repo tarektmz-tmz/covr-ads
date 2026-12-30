@@ -1,4 +1,4 @@
-# Reel idea "Worth the wait, or walk away?" (Tarek 30 Dec). STATUS: script v2 sent, waiting for his OK. No credits used, nothing built.
+# Reel idea "Worth the wait, or walk away?" (Tarek 30 Dec). STATUS: silent preview built (reels/worth_wait/worth_wait_preview.mp4, sound effects only, no credits). Waiting for his OK, then voice (1 credit).
 Reference = @nehoawatch "Rolex rejected you?" (waiting times per Datejust). Tarek: "I don't want us to copy the same exact style, change things around". So v2 = our own angle: a verdict game with OUR boutique vs market numbers (same as his approved reels), no waiting times.
 Look: watch on one side, two price tags, then a stamp lands: green WAIT / red WALK AWAY (stories/video/sold.py stamp + sold_sfx.py hit). Voice only, 1.10, new guide video. Cover: ROLEX SAID "WAIT"? / WORTH IT OR NOT.
 
