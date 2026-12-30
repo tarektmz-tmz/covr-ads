@@ -1,5 +1,5 @@
 {
-  "FACE_PAUSED_30DEC_TO_3JAN": "READ FIRST. Tarek 29-30 Dec: on 30, 31 Dec, 1, 2, 3 Jan no Face reel goes out (trial reels replace it, see trials_top10). At 17:37 set today.face = 'PAUSED'. The card (17:37) and Knowledge go out as normal even without a Face reel. ON 30 AND 31 DEC the Knowledge reel MOVES: slot 19:37 posts NOTHING (a trial goes out then), slot 21:37 posts the Knowledge reel (today.knowledge). On 1, 2, 3 Jan: Knowledge at 19:37 as usual, slot 21:37 posts nothing.",
+  "FACE_PAUSED_30DEC_TO_3JAN": "READ FIRST, overrides the grid routine for 30 Dec to 5 Jan (Tarek approved the plan 30 Dec). Card 17:37 goes out every day even if Knowledge or Face is empty. 'PAUSED' = that slot posts NOTHING and is not 'missing'. 30 + 31 Dec: 19:37 nothing (a trial goes out), 21:37 posts the KNOWLEDGE reel (30 Dec patek_japan_part1_v2, 31 Dec datejust_box_papers), Face PAUSED. 1 Jan: 19:37 remake_sky_dweller_bezel, 21:37 nothing. 2 Jan: 19:37 nautilus5 (normal reel), 21:37 nothing. 3 Jan: 19:37 nothing (repeat trial goes out by its own task), 21:37 nothing. 4 Jan: 19:37 nothing, 21:37 FACE remake_ranking_12_tier_list. 5 Jan: 19:37 nothing, 21:37 FACE remake_four_checks. Repeat trials are in repeat_trials (own tasks).",
   "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
   "availability": {
     "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
@@ -124,6 +124,12 @@
       "status": "ready",
       "note": "Built 28 Dec, free. If the price changes: edit price() in reels/remakes/sky_dweller_bezel/build.py and re-render.",
       "price_check": "Sky-Dweller 336934 blue Jubilee AED 97,000 (product 7308204245063)"
+    },
+    {
+      "name": "nautilus5",
+      "status": "ready",
+      "post_on": "2027-01-02",
+      "note": "Only on 2 Jan 19:37, not earlier"
     }
   ],
   "face": [
@@ -190,9 +196,9 @@
     },
     {
       "name": "remake_long_game",
-      "status": "ready",
+      "status": "scheduled_as_trial",
       "guide_line": "G2",
-      "note": "Built 24 Dec. Land-Dweller 40 127334 AED 85,000 (Shopify 24 Dec). Original posted 11 Dec: keep it for 29 Dec."
+      "note": "Built 24 Dec. Land-Dweller 40 127334 AED 85,000 (Shopify 24 Dec). Original posted 11 Dec: keep it for 29 Dec. 30 Dec: goes out as a TRIAL on 5 Jan 13:37 (repeat_trials)."
     },
     {
       "name": "remake_ranking_12_tier_list",
@@ -289,7 +295,7 @@
       },
       {
         "date": "2026-12-30",
-        "card": "06_daydate_iceblue",
+        "card": "09_nautilus_5811",
         "card_status": "made",
         "knowledge": "patek_japan_part1_v2",
         "knowledge_status": "ready",
@@ -300,7 +306,7 @@
       },
       {
         "date": "2026-12-31",
-        "card": "14_offshore_diver_khaki",
+        "card": "04_offshore_26238st",
         "card_status": "made",
         "knowledge": "datejust_box_papers",
         "knowledge_status": "ready",
@@ -311,7 +317,7 @@
       },
       {
         "date": "2027-01-01",
-        "card": "09_nautilus_5811",
+        "card": "07_gmt_sprite",
         "card_status": "made",
         "knowledge": "remake_sky_dweller_bezel",
         "knowledge_status": "ready",
@@ -321,41 +327,41 @@
       },
       {
         "date": "2027-01-02",
-        "card": "04_offshore_26238st",
+        "card": "03_nautilus_5711",
         "card_status": "made",
-        "knowledge": "OPEN",
-        "knowledge_status": "EMPTY since rootbeer_vs_seadweller was put on hold: next finished Knowledge reel (gmt_prices_v1 if Tarek says yes)",
+        "knowledge": "nautilus5",
+        "knowledge_status": "ready",
         "face": "PAUSED (2 trial reels instead)",
         "face_status": "SLOT F 21:37: post NOTHING, see trials_top10",
         "face_was": "remake_ranking_availability"
       },
       {
         "date": "2027-01-03",
-        "card": "07_gmt_sprite",
+        "card": "11_gmt_pepsi",
         "card_status": "made",
-        "knowledge": "Submariner one-way bezel",
-        "knowledge_status": "to script + HeyGen",
+        "knowledge": "PAUSED",
+        "knowledge_status": "repeat trial instead",
         "face": "PAUSED (2 trial reels instead)",
         "face_status": "SLOT F 21:37: post NOTHING, see trials_top10",
         "face_was": "remake_long_game"
       },
       {
         "date": "2027-01-04",
-        "card": "03_nautilus_5711",
+        "card": "10_daydate_olive",
         "card_status": "made",
-        "knowledge": "5 best Submariner",
-        "knowledge_status": "to script + HeyGen",
+        "knowledge": "PAUSED",
+        "knowledge_status": "Submariner reel on hold",
         "face": "remake_ranking_12_tier_list",
         "face_status": "ready"
       },
       {
         "date": "2027-01-05",
-        "card": "11_gmt_pepsi",
+        "card": "01_daytona_panda",
         "card_status": "made",
-        "knowledge": "Submariner vs Datejust",
-        "knowledge_status": "voice needed (HeyGen speech); silent preview exists",
-        "face": "redo #5 make you money",
-        "face_status": "HeyGen"
+        "knowledge": "PAUSED",
+        "knowledge_status": "Submariner reel on hold",
+        "face": "remake_four_checks",
+        "face_status": "ready"
       },
       {
         "date": "2027-01-06",
@@ -605,15 +611,15 @@
     "pace": "Tarek 30 Dec: 3 trials a day. Gaps count from the real post time: 3 h, then 6 h, then 4 h."
   },
   "nautilus5": {
-    "status": "built, waiting for Tarek to approve + choose time (NOT approved to post yet)",
+    "status": "APPROVED by Tarek 30 Dec: normal reel, Sat 2 Jan 19:37 (grid slot K)",
     "files": "reels/publish/nautilus5_{reel_9x16.mp4,cover_9x16.jpg,caption.txt}",
     "build": "reels/top10_trials (REEL=nautilus5)",
     "credits": "1 voice, 30 Dec, his yes",
-    "note": "30 Dec: guide removed, ends with DM/WhatsApp. Not approved to post yet."
+    "note": "Guide removed, ends with DM/WhatsApp."
   },
   "guide_video_rule": "30 Dec, Tarek: the guide part of ROLEX reels = the sales page video on a laptop (GV in top10_trials/build.py). First one: trial lose_money_walk_out (30 Dec 15:17). The other 8 trials keep the old screens until he says yes. PATEK reels: no Rolex guide; Patek-only ending (DM us or WhatsApp).",
   "week_plan_30dec": {
-    "status": "PROPOSED 30 Dec, waiting for Tarek's yes (nothing scheduled for the repeats yet)",
+    "status": "APPROVED by Tarek 30 Dec, all scheduled",
     "hold": "3 Submariner reels (one-way bezel, 5 best, vs Datejust): on hold, Tarek 30 Dec",
     "repeats": "proven reels with the guide, posted again as TRIALS",
     "slots": {
@@ -639,5 +645,56 @@
       }
     },
     "picture": "stories/plan/week_30dec.jpg"
+  },
+  "repeat_trials": {
+    "approved": "Tarek 30 Dec: 'yes scadual them all'",
+    "how": "trial reels, graduation MANUAL, no Metricool",
+    "items": [
+      {
+        "name": "lost_value_v3",
+        "slot": "2 Jan 10:37",
+        "status": "scheduled"
+      },
+      {
+        "name": "remake_airport",
+        "slot": "2 Jan 13:37",
+        "status": "scheduled"
+      },
+      {
+        "name": "never_buy_retail_v4",
+        "slot": "3 Jan 10:37",
+        "status": "scheduled"
+      },
+      {
+        "name": "remake_datejust_top5",
+        "slot": "3 Jan 13:37",
+        "status": "scheduled"
+      },
+      {
+        "name": "rolex_guide_store_offer",
+        "slot": "3 Jan 19:37",
+        "status": "scheduled"
+      },
+      {
+        "name": "remake_top5_first_rolex",
+        "slot": "4 Jan 10:37",
+        "status": "scheduled"
+      },
+      {
+        "name": "going_up_v1",
+        "slot": "4 Jan 13:37",
+        "status": "scheduled"
+      },
+      {
+        "name": "make_money",
+        "slot": "5 Jan 10:37",
+        "status": "scheduled"
+      },
+      {
+        "name": "remake_long_game",
+        "slot": "5 Jan 13:37",
+        "status": "scheduled"
+      }
+    ]
   }
 }
