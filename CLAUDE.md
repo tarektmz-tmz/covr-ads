@@ -356,3 +356,6 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 
 ## Update 30 Dec 2026 (examples = only that section)
 - When Tarek asks for an example of a change, send ONLY the exact section he is talking about (a short clip of those seconds), never the whole video.
+
+## Update 30 Dec 2026 (guide reply wording)
+- Guide comments (GUIDE / ROLEX / LIST / NEXT / Link) now get: "@username Just sent you the link in your DMs! 📥 Check your hidden messages too." Tarek still sends the DMs himself: always give him the usernames.
