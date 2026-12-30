@@ -7,7 +7,7 @@ HERE=os.path.dirname(os.path.abspath(__file__))+'/'; LV=HERE+'../lost_value_reel
 sp=importlib.util.spec_from_file_location('lv',LV+'build.py'); b=importlib.util.module_from_spec(sp); sp.loader.exec_module(b)
 from reels import REELS, BGS
 NAME=os.environ['REEL']; C=REELS[NAME]; D=HERE+NAME+'/'
-W,H,FPS=1080,1920,30; MID=W/2; OFF=.12; words=[dict(w=x['w'],s=x['s']-OFF,e=x['e']-OFF) for x in json.load(open(D+'words.json'))]; TOTAL=round(words[-1]['e']+2.6,2); AF=os.environ.get('AF','volume=-1.0dB,alimiter=limit=0.9:level=false,apad')
+W,H,FPS=1080,1920,30; MID=W/2; OFF=.12; SP=float(os.environ.get('SP','1.06')); words=[dict(w=x['w'],s=(x['s']-OFF)/SP,e=(x['e']-OFF)/SP) for x in json.load(open(D+'words.json'))]; TOTAL=round(words[-1]['e']+2.6,2); AF=os.environ.get('AF','volume=-1.0dB,alimiter=limit=0.9:level=false,apad')
 cln=lambda x:re.sub(r"[^a-z0-9%']",'',x.lower())
 def at(p):
     """'phrase' or 'phrase#2' (second time it is said)"""
@@ -196,4 +196,4 @@ if __name__=='__main__':
         o.save(sys.argv[1],quality=90); sys.exit()
     n=round(TOTAL*FPS); K=16; st=math.ceil(n/K)
     with Pool(4,initializer=init) as p: ps=p.map(chunk,[(k*st,min(n,(k+1)*st),TMP+f'{NAME}_{k:02d}.mp4') for k in range(K)],1)
-    open(TMP+NAME+'.txt','w').write(''.join(f"file '{x}'\n" for x in ps)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',TMP+NAME+'.txt','-i',D+'voice.wav','-map','0:v','-map','1:a','-c:v','copy','-af',AF,'-c:a','aac','-b:a','192k','-ar','48000','-t',str(TOTAL),'-movflags','+faststart',sys.argv[1]],check=True); print('done',NAME,TOTAL)
+    open(TMP+NAME+'.txt','w').write(''.join(f"file '{x}'\n" for x in ps)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',TMP+NAME+'.txt','-i',D+'voice.wav','-map','0:v','-map','1:a','-c:v','copy','-af',f'atempo={SP},'+AF,'-c:a','aac','-b:a','192k','-ar','48000','-t',str(TOTAL),'-movflags','+faststart',sys.argv[1]],check=True); print('done',NAME,TOTAL)
