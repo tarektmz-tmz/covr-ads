@@ -611,5 +611,33 @@
     "credits": "1 voice, 30 Dec, his yes",
     "note": "30 Dec: guide removed, ends with DM/WhatsApp. Not approved to post yet."
   },
-  "guide_video_rule": "30 Dec, Tarek: the guide part of ROLEX reels = the sales page video on a laptop (GV in top10_trials/build.py). First one: trial lose_money_walk_out (30 Dec 15:17). The other 8 trials keep the old screens until he says yes. PATEK reels: no Rolex guide; Patek-only ending (DM us or WhatsApp)."
+  "guide_video_rule": "30 Dec, Tarek: the guide part of ROLEX reels = the sales page video on a laptop (GV in top10_trials/build.py). First one: trial lose_money_walk_out (30 Dec 15:17). The other 8 trials keep the old screens until he says yes. PATEK reels: no Rolex guide; Patek-only ending (DM us or WhatsApp).",
+  "week_plan_30dec": {
+    "status": "PROPOSED 30 Dec, waiting for Tarek's yes (nothing scheduled for the repeats yet)",
+    "hold": "3 Submariner reels (one-way bezel, 5 best, vs Datejust): on hold, Tarek 30 Dec",
+    "repeats": "proven reels with the guide, posted again as TRIALS",
+    "slots": {
+      "2 Jan": {
+        "10:37": "lost_value_v3 (25K views, 369 comments)",
+        "13:37": "remake_airport (91K)",
+        "19:37": "nautilus5"
+      },
+      "3 Jan": {
+        "10:37": "never_buy_retail_v4 (34K, 201 comments)",
+        "13:37": "remake_datejust_top5 (22K)",
+        "19:37": "rolex_guide_store_offer (180 comments)"
+      },
+      "4 Jan": {
+        "10:37": "remake_top5_first_rolex (23K)",
+        "13:37": "going_up_v1 (10K)",
+        "21:37": "remake_ranking_12_tier_list"
+      },
+      "5 Jan": {
+        "10:37": "make_money",
+        "13:37": "remake_long_game",
+        "21:37": "remake_four_checks"
+      }
+    },
+    "picture": "stories/plan/week_30dec.jpg"
+  }
 }
