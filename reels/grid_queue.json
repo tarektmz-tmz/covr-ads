@@ -1,5 +1,5 @@
 {
-  "FACE_PAUSED_30DEC_TO_3JAN": "READ FIRST. Tarek 29 Dec: on 30, 31 Dec, 1, 2, 3 Jan slot F (21:37) posts NOTHING, 2 trial reels a day replace it (see trials_top10). At 17:37 set today.face = 'PAUSED'. Card 17:37 and Knowledge 19:37 go out as normal even without a Face reel.",
+  "FACE_PAUSED_30DEC_TO_3JAN": "READ FIRST. Tarek 29-30 Dec: on 30, 31 Dec, 1, 2, 3 Jan no Face reel goes out (trial reels replace it, see trials_top10). At 17:37 set today.face = 'PAUSED'. The card (17:37) and Knowledge go out as normal even without a Face reel. ON 30 AND 31 DEC the Knowledge reel MOVES: slot 19:37 posts NOTHING (a trial goes out then), slot 21:37 posts the Knowledge reel (today.knowledge). On 1, 2, 3 Jan: Knowledge at 19:37 as usual, slot 21:37 posts nothing.",
   "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
   "availability": {
     "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
@@ -295,7 +295,8 @@
         "knowledge_status": "ready",
         "face": "PAUSED (2 trial reels instead)",
         "face_status": "SLOT F 21:37: post NOTHING, see trials_top10",
-        "face_was": "remake_four_checks"
+        "face_was": "remake_four_checks",
+        "knowledge_time": "21:37"
       },
       {
         "date": "2026-12-31",
@@ -305,7 +306,8 @@
         "knowledge_status": "ready",
         "face": "PAUSED (2 trial reels instead)",
         "face_status": "SLOT F 21:37: post NOTHING, see trials_top10",
-        "face_was": "remake_pepsi_bezel"
+        "face_was": "remake_pepsi_bezel",
+        "knowledge_time": "21:37"
       },
       {
         "date": "2027-01-01",
@@ -545,59 +547,62 @@
       {
         "name": "lose_money_walk_out",
         "slot": "30 Dec 15:17",
-        "status": "scheduled",
-        "media_id": null
+        "status": "posted",
+        "media_id": "18030355244928255",
+        "permalink": "https://www.instagram.com/reel/DhkBbw5zrqd/",
+        "posted": "30 Dec 10:36 Dubai"
       },
       {
         "name": "always_going_up",
-        "slot": "31 Dec 11:07",
+        "slot": "30 Dec 13:37",
         "status": "scheduled",
         "media_id": null
       },
       {
         "name": "lost_value",
-        "slot": "31 Dec 15:17",
+        "slot": "30 Dec 19:39",
         "status": "scheduled",
         "media_id": null
       },
       {
         "name": "make_you_money_2",
-        "slot": "1 Jan 11:07",
+        "slot": "30 Dec 23:41",
         "status": "scheduled",
         "media_id": null
       },
       {
         "name": "ranking_availability",
-        "slot": "1 Jan 15:17",
+        "slot": "31 Dec 10:37",
         "status": "scheduled",
         "media_id": null
       },
       {
         "name": "pepsi_bezel",
-        "slot": "2 Jan 11:07",
+        "slot": "31 Dec 13:39",
         "status": "scheduled",
         "media_id": null
       },
       {
         "name": "best_datejust",
-        "slot": "2 Jan 15:17",
+        "slot": "31 Dec 19:41",
         "status": "scheduled",
         "media_id": null
       },
       {
         "name": "airport",
-        "slot": "3 Jan 11:07",
+        "slot": "1 Jan 10:37",
         "status": "scheduled",
         "media_id": null
       },
       {
         "name": "first_rolex",
-        "slot": "3 Jan 15:17",
+        "slot": "1 Jan 13:39",
         "status": "scheduled",
         "media_id": null
       }
     ],
-    "approved": "30 Dec: Tarek approved all 10 videos + covers at speed 1.10 (SP default in top10_trials/build.py). Post on schedule as trials."
+    "approved": "30 Dec: Tarek approved all 10 videos + covers at speed 1.10 (SP default in top10_trials/build.py). Post on schedule as trials.",
+    "pace": "Tarek 30 Dec: 3 trials a day. Gaps count from the real post time: 3 h, then 6 h, then 4 h."
   },
   "nautilus5": {
     "status": "built, waiting for Tarek to approve + choose time (NOT approved to post yet)",
