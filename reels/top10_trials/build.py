@@ -57,7 +57,21 @@ def bgl(n):
 def plaque(w=215):
     if not PAT: return b.plaque(w)
     lg=Image.open(D+'patek_sign.png'); lg=lg.resize((round(w*2.1),round(lg.height*w*2.1/lg.width)),Image.LANCZOS); c=box(lg.width+70,lg.height+56,WHITE,20); put(c,lg,c.height/2); return c
+# 30 Dec (Tarek): the guide part shows the video from the sales page (members' area walkthrough). GV=1 (default) laptop, GV=0 the old phone screens
+GV=os.environ.get('GV','1')=='1'; GVURL='https://cdn.shopify.com/videos/c/vp/e39a98ffca0c4bf39fd86147725d597a/e39a98ffca0c4bf39fd86147725d597a.HD-720p-1.6Mbps-107087610.mp4'; GVD=os.environ.get('TMPD','/tmp')+'/guide_sales/'; SW,SH=940,650
+def gvideo():
+    """frames of the sales page video, without the side menu and the top bar"""
+    if os.path.exists(GVD+'ok'): return
+    os.makedirs(GVD,exist_ok=True); subprocess.run(['curl','-sfL',GVURL,'-o',GVD+'v.mp4'],check=True); subprocess.run(['ffmpeg','-v','error','-y','-t','16','-i',GVD+'v.mp4','-vf',f'crop=954:660:196:58,scale={SW}:{SH}:flags=lanczos,fps=30','-q:v','2',GVD+'%04d.jpg'],check=True); open(GVD+'ok','w').close()
+def laptop(t):
+    n=max(1,min(480,1+int((C.get('gv0',0)+t*C.get('gvs',1))*30))); c=A['lap'].copy(); c.paste(Image.open(GVD+f'{n:04d}.jpg'),(70,40),A['lapm']); return c
+def lapinit():
+    c=Image.new('RGBA',(SW+140,SH+150)); sh=Image.new('L',c.size); ImageDraw.Draw(sh).rounded_rectangle((44,30,SW+96,SH+110),30,fill=150); c.putalpha(sh.filter(ImageFilter.GaussianBlur(14))); d=ImageDraw.Draw(c)
+    d.rounded_rectangle((50,20,SW+90,SH+66),28,fill=(18,18,20,255),outline=(92,94,98,255),width=3); d.rounded_rectangle((8,SH+62,SW+132,SH+98),18,fill=(196,199,203,255)); d.rectangle((8,SH+62,SW+132,SH+76),fill=(222,224,227,255)); d.rounded_rectangle((SW/2-20,SH+62,SW/2+160,SH+76),7,fill=(160,163,168,255))
+    m=Image.new('L',(SW,SH)); ImageDraw.Draw(m).rounded_rectangle((0,0,SW-1,SH-1),10,fill=255); A['lap'],A['lapm']=c,m
+    p=box(920,150,b.GREEN+(255,),28); put(p,fit('THE ROLEX BUYING GUIDE',840,92,WHITE),p.height/2); A['gt']=p
 def init():
+    if GV: gvideo(); lapinit()
     b.init(); A['bg']={n:bgl(n) for n in set(BGN)}; A['plq']=plaque()
     for i,s in enumerate(SC):
         for v in s.get('w',[]):
@@ -170,7 +184,9 @@ def frame(t):
         if PAT: [paste(cv,A['S'+n],MID+x,1130+(1-e((d-.1*j)/.35))*250,e((d-.1*j)/.35),z) for j,(n,x,z) in enumerate((('n5990',-300,.95),('n5740',300,.95),('n5711',0,1.12)))]
         for k,y,a in (('k1',960,safe('what sells')),('k2',1200,safe('what makes'))): paste(cv,A[k],MID-(1-e((t-a+.05)/.25))*700,y,e((t-a+.05)/.25))
     S=b.screens
-    for j,(k,a0) in enumerate(GD):
+    if GV and GUI<=t<LINK+.25:
+        d=t-GUI; q=e(d/.35); z=e((t-LINK)/.35); paste(cv,A['gt'],MID-(1-q)*900-z*900,530,q*(1-z)); paste(cv,laptop(d),MID+(1-q)*900-z*900,1035,q*(1-z),.9)
+    for j,(k,a0) in enumerate([] if GV else GD):
         a1=(GD+[('',LINK)])[j+1][1]
         if a0<=t<a1+(.25 if j<len(GD)-1 else 0):
             q=e((t-a0)/.35); z=e((t-a1)/.35); u=t-a0; im=b.A['g1'] if k=='page' else b.A['phone']({'verdict':lambda:S.verdict(u,.35,min(1.4,(a1-a0)*.5)),'winners':lambda:S.winners(u),'losers':lambda:S.losers(u),'lists':lambda:S.lists(u)}[k](),0); paste(cv,im,MID+(1-q)*900-z*900,945,q*(1-z))
