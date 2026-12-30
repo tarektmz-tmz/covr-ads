@@ -587,8 +587,10 @@
       {
         "name": "make_you_money_2",
         "slot": "30 Dec 23:41",
-        "status": "scheduled",
-        "media_id": null
+        "status": "posted",
+        "media_id": "18226190899356938",
+        "posted": "30 Dec 23:42 Dubai",
+        "permalink": "https://www.instagram.com/reel/DhlbZQVOnwF/"
       },
       {
         "name": "ranking_availability",
