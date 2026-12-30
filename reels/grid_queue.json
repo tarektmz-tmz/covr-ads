@@ -53,6 +53,11 @@
         "id": "14_offshore_diver_khaki",
         "media_id": "18120485831134686",
         "date": "2026-12-29"
+      },
+      {
+        "id": "09_nautilus_5811",
+        "media_id": "18114611426263512",
+        "date": "2026-12-30"
       }
     ]
   },
@@ -257,10 +262,10 @@
   "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
   "face_order_note": "23 Dec: ordered by views of the original (double down). Airport remake: 75K views in its first day.",
   "today": {
-    "date": "2026-12-29",
-    "card": "14_offshore_diver_khaki",
-    "knowledge": "hairspring",
-    "face": "make_money_reel (posted 18:21, Tarek yes)"
+    "date": "2026-12-30",
+    "card": "09_nautilus_5811",
+    "knowledge": "patek_japan_part1_v2 (at 21:37, 19:37 nothing)",
+    "face": "PAUSED"
   },
   "plan_to_15_jan": {
     "made": "2026-12-25 (moved: feed restarts Sunday 27 Dec)",
@@ -502,7 +507,8 @@
       "many_rolex_drop (TikTok, YouTube, Threads)",
       "14_offshore_diver_khaki",
       "make_money_reel (TikTok, YouTube, Threads)",
-      "29 Dec Knowledge hairspring (IG 17937353310164340)"
+      "29 Dec Knowledge hairspring (IG 17937353310164340)",
+      "09_nautilus_5811 (card, 30 Dec: threads + tiktok)"
     ],
     "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
   },
