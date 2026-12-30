@@ -598,5 +598,11 @@
       }
     ],
     "approved": "30 Dec: Tarek approved all 10 videos + covers at speed 1.10 (SP default in top10_trials/build.py). Post on schedule as trials."
+  },
+  "nautilus5": {
+    "status": "built, waiting for Tarek to approve + choose time (NOT approved to post yet)",
+    "files": "reels/publish/nautilus5_{reel_9x16.mp4,cover_9x16.jpg,caption.txt}",
+    "build": "reels/top10_trials (REEL=nautilus5)",
+    "credits": "1 voice, 30 Dec, his yes"
   }
 }

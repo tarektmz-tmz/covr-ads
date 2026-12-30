@@ -19,11 +19,12 @@ def at(p):
     raise KeyError(NAME+': '+' '.join(p))
 F,fit,txt,box,put,e,cl,back,paste=b.F,b.fit,b.txt,b.box,b.put,b.e,b.cl,b.back,b.paste
 GREEN,WHITE,YEL,INK,GREY,RED=b.GREEN,b.WHITE,b.YEL,b.INK,b.GREY,b.RED; PALE=(214,236,224); GOLD=(163,126,44); WINE=(140,20,26)
-MAIN=WINE if C.get('loss') else GREEN; MPALE=(248,220,220) if C.get('loss') else PALE; A={}
+MAIN=WINE if C.get('loss') else GREEN; MPALE=(248,220,220) if C.get('loss') else PALE; A={}; PAT=C.get('brand')=='patek'
+if PAT: GREEN=MAIN=(18,38,74); PALE=MPALE=(206,218,240)
 SC=C['scenes']; ST=[at(s['at'])-.05 for s in SC]; REAL=at('We are real dealers')-.05; GD=[(k,at(p)-.08) for k,p in C['guide']]; GUI=GD[0][1]; LINK=at(C['link'])-.1; BIO=at('bio')
-BGT=[0]+ST+[REAL,GUI,LINK]; BGN=[BGS[(C['bg']+i)%6] for i in range(len(BGT))]; HERO=C.get('hero') or [w[0] for s in SC for w in s.get('w',[])]
+BGT=[0]+ST+[REAL,GUI,LINK]; BGN=[BGS[(C['bg']+i)%6] for i in range(len(BGT))]; BGN=C.get('bgn') or BGN; HERO=C.get('hero') or [w[0] for s in SC for w in s.get('w',[])]
 def src(n):
-    p=HERE+f'../make_money_reel/img/{n}.png'; p=p if os.path.exists(p) else HERE+f'../assets/retail-reel/{n}.png'; im=Image.open(p).convert('RGBA'); return im.crop(im.getchannel('A').getbbox())
+    p=D+n+'.png' if os.path.exists(D+n+'.png') else HERE+f'../make_money_reel/img/{n}.png'; p=p if os.path.exists(p) else HERE+f'../assets/retail-reel/{n}.png'; im=Image.open(p).convert('RGBA'); return im.crop(im.getchannel('A').getbbox())
 def cut(n,h):
     im=src(n); im=im.resize((round(im.width*h/im.height),h),Image.LANCZOS); p=60; o=Image.new('RGBA',(im.width+2*p,h+2*p)); a=Image.new('L',o.size,0); a.paste(im.getchannel('A').point(lambda v:int(v*.55)),(p+10,p+20)); o.putalpha(a.filter(ImageFilter.GaussianBlur(16))); o.alpha_composite(im,(p,p)); return o
 def pill(t,bg,fg,s=62,h=108,w=820): x=fit(t,w,s,fg); c=box(x.width+80,h,bg+(255,),28); put(c,x,c.height/2); return c
@@ -48,20 +49,28 @@ def boarding(code,city,shop):
     for i in range(60,900,36): d.line((i,400,i+18,400),fill=(190,190,186),width=5)
     for x in (30,930): d.ellipse((x-26,374,x+26,426),fill=(120,120,110))
     put(c,txt('LOOK FOR',F(48,'SemiBold'),GREY),455); y=box(800,140,YEL+(255,),22,pad=0); put(y,fit(shop,740,96,INK),70); put(c,y,570); return c
+PCROP={'patek_01_salon':(388,620,1080,1850),'patek_02_entrance':(130,340,951,1800),'patek_03_storefront':(250,620,830,1650)}
+def bgl(n):
+    if n not in PCROP: return b.bgload(n)
+    im=Image.open(HERE+f'../backgrounds/patek/{n}.jpg').convert('RGB').crop(PCROP[n]); k=max(W*1.08/im.width,H*1.08/im.height)   # big shop signs cropped out: only one logo
+    return im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))
+def plaque(w=215):
+    if not PAT: return b.plaque(w)
+    lg=Image.open(D+'patek_sign.png'); lg=lg.resize((round(w*2.1),round(lg.height*w*2.1/lg.width)),Image.LANCZOS); c=box(lg.width+70,lg.height+56,WHITE,20); put(c,lg,c.height/2); return c
 def init():
-    b.init(); A['bg']={n:b.bgload(n) for n in set(BGN)}
+    b.init(); A['bg']={n:bgl(n) for n in set(BGN)}; A['plq']=plaque()
     for i,s in enumerate(SC):
         for v in s.get('w',[]):
             A['L'+v[0]]=cut(v[0],670 if not s.get('ev') else 625); k=len(s['w']); A['S'+v[0]]=cut(v[0],{1:650,2:620,3:540}[k])
             if v[1]: l=fit(v[1],780,58,WHITE); q=box(l.width+90,96,GREEN+(255,),26); put(q,l,q.height/2); A['T'+v[0]]=q
-        n=box(900,150,MAIN+(255,),28); g=txt(str(i+1),F(100),YEL); one=len(SC)==1; one or n.alpha_composite(g,(75,(n.height-g.height)//2)); put(n,fit(s['name'],660,78,WHITE),82,480 if one else 540); put(n,fit(s['sub'],660,38,MPALE,'SemiBold'),146,480 if one else 540); A[f'N{i}']=n
+        n=box(900,150,MAIN+(255,),28); g=txt(str(len(SC)-i if C.get('count') else i+1),F(100),YEL); one=len(SC)==1; one or n.alpha_composite(g,(75,(n.height-g.height)//2)); put(n,fit(s['name'],660,78,WHITE),82,480 if one else 540); put(n,fit(s['sub'],660,38,MPALE,'SemiBold'),146,480 if one else 540); A[f'N{i}']=n
         if 'pass' in s: A[f'B{i}']=boarding(*s['pass'])
         for j,v in enumerate(s.get('ev',[])): A[f'E{i}{j}']=pill(v[2],{'P':RED,'U':GREEN,'Y':YEL}[v[0]],INK if v[0]=='Y' else WHITE,80,126) if v[0] in 'PUY' else card(*([v[0]]+v[2:]))
         for j,(m,_) in enumerate(s.get('why',[])): A[f'W{i}{j}']=tick(m,RED if 'LOSE' in m else GREEN if j==0 else YEL,WHITE if j==0 or 'LOSE' in m else INK).resize((784,200),Image.LANCZOS)
     for n in set(HERO):   # black shapes: nothing given away
         k=src(n).getchannel('A'); k=k.resize((round(k.width*670/k.height),670)); gl=Image.new('L',(k.width+120,790)); gl.paste(k,(60,60)); z=Image.new('RGBA',gl.size,YEL+(255,)); z.putalpha(gl.filter(ImageFilter.GaussianBlur(20)).point(lambda v:int(v*.55)))
         bk=Image.new('RGBA',z.size,((40,8,10) if C.get('loss') else (9,20,16))+(255,)); bk.putalpha(gl); z.alpha_composite(bk); qm=txt('?',F(300),YEL); z.alpha_composite(qm,((z.width-qm.width)//2,(790-qm.height)//2)); A['M'+n]=z
-    A['hook']=head(*C['hook']); A['h']=[pill(t,WHITE,MAIN) for _,t in C['pills']]; A['link']=head(*C['cta'],col=GREEN)
+    A['hook']=head(*C['hook']); A['h']=[pill(t,WHITE,MAIN) for _,t in C['pills']]; A['link']=head(*C['cta'],col=b.GREEN)
     c=box(920,350,WHITE,34); put(c,fit('WE ARE REAL DEALERS',830,130,GREEN),150); put(c,txt('IN THE MARKET, IN DUBAI',F(50,'SemiBold'),GREY),290); A['real']=c
     A['k1']=tick('WE KNOW WHAT SELLS',GREEN,WHITE); A['k2']=tick('WHAT MAKES MONEY',YEL,INK)
     # links in bio: his own profile links screen
@@ -158,7 +167,8 @@ def frame(t):
     elif t<REAL: i=max(j for j,s in enumerate(ST) if t>=s); scene(cv,t,i,(ST+[REAL])[i+1])
     elif t<GUI:
         d=t-REAL; paste(cv,A['real'],MID,620,e(d/.2),.85+.15*back(d/.28))
-        for k,y,a in (('k1',960,at('what sells')),('k2',1200,at('what makes'))): paste(cv,A[k],MID-(1-e((t-a+.05)/.25))*700,y,e((t-a+.05)/.25))
+        if PAT: [paste(cv,A['S'+n],MID+x,1130+(1-e((d-.1*j)/.35))*250,e((d-.1*j)/.35),z) for j,(n,x,z) in enumerate((('n5990',-300,.95),('n5740',300,.95),('n5711',0,1.12)))]
+        for k,y,a in (('k1',960,safe('what sells')),('k2',1200,safe('what makes'))): paste(cv,A[k],MID-(1-e((t-a+.05)/.25))*700,y,e((t-a+.05)/.25))
     S=b.screens
     for j,(k,a0) in enumerate(GD):
         a1=(GD+[('',LINK)])[j+1][1]
@@ -170,12 +180,12 @@ def frame(t):
             pr=max(0,1-abs(((u-.75)%1.5)-.0)/.16) if u>.75 else 0; pr=max(pr,max(0,1-abs(((u-.75)%1.5)-1.5)/.16) if u>.75 else 0); paste(cv,A['row'],MID,y+A['rowy'],e(u/.2),(.88+.12*back(u/.3))*(1-.035*pr)); q=e((u-.25)/.4)
             if pr>0: o=Image.new('RGBA',(300,300)); r=60+80*(1-pr); ImageDraw.Draw(o).ellipse((150-r,150-r,150+r,150+r),outline=YEL+(int(230*pr),),width=10); paste(cv,o,MID+225,y+A['rowy']+5)
             paste(cv,A['hand'],MID+235+(1-q)*200,y+A['rowy']+78+(1-q)*200-12*pr,q)
-    paste(cv,b.A['plq'],MID,290 if t<ST[0] else 316); caption(cv,t); paste(cv,b.A['awc'],MID,1735); return cv.convert('RGB')
+    paste(cv,A['plq'] if t<GUI else b.A['plq'],MID,290 if t<ST[0] else 316); caption(cv,t); paste(cv,b.A['awc'],MID,1735); return cv.convert('RGB')
 def cover(out):
-    cv=b.bgload(BGN[0]).filter(ImageFilter.GaussianBlur(26)); a=(cv.width-W)//2; c=(cv.height-H)//2; cv=cv.crop((a,c,a+W,c+H)).convert('RGBA'); sh=Image.new('L',(1,H)); [sh.putpixel((0,y),int(150*min(1,max(0,(y-1250)/420)))) for y in range(H)]; k=Image.new('RGBA',(W,H),((60,6,10) if C.get('loss') else (4,40,26))+(255,)); k.putalpha(sh.resize((W,H))); cv.alpha_composite(k)
+    cv=bgl(BGN[0]).filter(ImageFilter.GaussianBlur(26)); a=(cv.width-W)//2; c=(cv.height-H)//2; cv=cv.crop((a,c,a+W,c+H)).convert('RGBA'); sh=Image.new('L',(1,H)); [sh.putpixel((0,y),int(150*min(1,max(0,(y-1250)/420)))) for y in range(H)]; k=Image.new('RGBA',(W,H),((60,6,10) if C.get('loss') else (8,16,36) if PAT else (4,40,26))+(255,)); k.putalpha(sh.resize((W,H))); cv.alpha_composite(k)
     L=C.get('cover') or HERO; L=(L*3)[:3]; P=((L[1],250,1170,690,13),(L[2],830,1170,690,-13),(L[0],540,1150,830,0)) if len(set(L))>2 else ((L[0],330,1160,790,8),(L[1],750,1160,790,-8))
     for n,x,y,h,r in P: paste(cv,cut(n,h).rotate(r,Image.BICUBIC,expand=True).convert('RGBa').filter(ImageFilter.GaussianBlur(5)).convert('RGBA'),x,y,.84)
-    paste(cv,b.plaque(230),540,330); paste(cv,A['hook'],540,610); paste(cv,txt('?',F(430),YEL,14),540,1150); p=box(620,92,(12,28,21,255),24); put(p,fit('REAL WATCH DEALERS, DUBAI',550,54,WHITE,'SemiBold'),76); paste(cv,p,540,1600); cv.convert('RGB').save(out,quality=94)
+    paste(cv,plaque(230),540,330); paste(cv,A['hook'],540,610); paste(cv,txt('?',F(430),YEL,14),540,1150); p=box(620,92,(12,18,34,255) if PAT else (12,28,21,255),24); put(p,fit('REAL WATCH DEALERS, DUBAI',550,54,WHITE,'SemiBold'),76); paste(cv,p,540,1600); cv.convert('RGB').save(out,quality=94)
 _i=init
 def init():
     _i()
