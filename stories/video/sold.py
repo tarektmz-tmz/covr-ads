@@ -1,7 +1,8 @@
 """SOLD story, 7 s (Tarek 28 Dec): our story style B, the watch, then a red SOLD stamp lands on top. No price, no music, safe zone x 90-990, y 230-1700.
 ONLY for watches that were really sold (names from Tarek or paid Shopify orders). Log every one in sold_log.json, never the same watch twice.
 Usage: python3 sold.py day1_1 OUT.mp4 [stills]"""
-import sys, math, subprocess, numpy as np
+import sys, os, math, subprocess, numpy as np
+SP = float(os.environ.get('SP', 1.25))   # speed (Tarek 30 Dec: a bit faster)
 from styles import *
 class Sold(B):
     def __init__(s, sid):
@@ -20,5 +21,5 @@ if __name__ == '__main__':
     st = Sold(sys.argv[1]); out = sys.argv[2]
     if len(sys.argv) > 3: [st.frame(float(x)).convert('RGB').save(f'{out[:-4]}_{x}.jpg', quality=92) for x in sys.argv[3].split(',')]; sys.exit()
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-    for i in range(FPS * SEC): ff.stdin.write(st.frame(i / FPS).convert('RGB').tobytes())
+    for i in range(round(FPS * SEC / SP)): ff.stdin.write(st.frame(i / FPS * SP).convert('RGB').tobytes())
     ff.stdin.close(); ff.wait(); print(out)
