@@ -537,8 +537,10 @@
       {
         "name": "never_buy_retail",
         "slot": "30 Dec 11:07",
-        "status": "scheduled",
-        "media_id": null
+        "status": "posted",
+        "media_id": "18134867065920977",
+        "permalink": "https://www.instagram.com/reel/DhjqBKHhYwp/",
+        "posted": "30 Dec 07:12 Dubai"
       },
       {
         "name": "lose_money_walk_out",
