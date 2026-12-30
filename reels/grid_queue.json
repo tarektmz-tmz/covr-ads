@@ -114,8 +114,11 @@
     },
     {
       "name": "patek_japan_part1_v2",
-      "status": "ready",
-      "note": "Corrected repost (voice fixed). Planned Mon 28 Dec 19:37 Dubai, not earlier (Tarek 24 Dec: nothing now, schedule it for later)."
+      "status": "posted",
+      "note": "Corrected repost (voice fixed). Planned Mon 28 Dec 19:37 Dubai, not earlier (Tarek 24 Dec: nothing now, schedule it for later). Posted 30 Dec 21:4x as v3: Rolex guide ending + caption line removed (Tarek 30 Dec: no Rolex guide in Patek reels).",
+      "media_id": "18023011904969051",
+      "posted": "2026-12-30",
+      "file": "patek_japan_part1_v3"
     },
     {
       "name": "datejust_box_papers",
@@ -264,7 +267,7 @@
   "today": {
     "date": "2026-12-30",
     "card": "09_nautilus_5811",
-    "knowledge": "patek_japan_part1_v2 (at 21:37, 19:37 nothing)",
+    "knowledge": "patek_japan_part1_v3 (posted 21:4x)",
     "face": "PAUSED"
   },
   "plan_to_15_jan": {
@@ -508,7 +511,8 @@
       "14_offshore_diver_khaki",
       "make_money_reel (TikTok, YouTube, Threads)",
       "29 Dec Knowledge hairspring (IG 17937353310164340)",
-      "09_nautilus_5811 (card, 30 Dec: threads + tiktok)"
+      "09_nautilus_5811 (card, 30 Dec: threads + tiktok)",
+      "patek_japan_part1_v3 (30 Dec, TikTok, YouTube, Threads)"
     ],
     "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
   },
