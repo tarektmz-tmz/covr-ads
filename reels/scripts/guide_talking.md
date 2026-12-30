@@ -2,6 +2,17 @@
 Reference = a course sales-page video (1 min): big problem > it is simpler now > proof > how it works > skip the hard years > you don't need... > offer. Structure only, own words, all claims from our own sales page.
 Avatar talking (next look: Beach window selfie G d7636290709619391aea5c1d6d3ca71b), cuts to full-screen visuals. About 18 credits (30 per 67 s). The last line can be cut off for the sales page.
 
+v2 (31 Dec, Tarek's changes: problem > solution, "first time a dealer teaches", "buy what you like AND what makes you money", full access):
+
+> Most people spend thousands on a Rolex, with no idea what it's worth the day they walk out. And nobody in the boutique will tell you.
+> Now, a lot of people say, I just buy what I like. And we agree. But how about you buy what you like, and it can make you money too? Sounds better, right?
+> The problem is, nobody ever taught you which ones.
+> So for the first time, we are opening it up. Real dealers, teaching you what we know.
+> We put it all in one guide. You get full access to all the watches you can make money with, and all the watches you can lose money on. So you know what's best for you, before you pay.
+> Here you are. The link is in our bio.
+
+v1 (replaced):
+
 > Most people spend thousands on a Rolex, with no idea what it's worth the day they walk out.
 > And nobody in the boutique will tell you.
 > We know, because we are real dealers in Dubai. We see which watches make money, and which ones lose it.
