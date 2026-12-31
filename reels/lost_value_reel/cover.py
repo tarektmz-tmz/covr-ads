@@ -10,7 +10,7 @@ def soft(im, r):
 b.paste(cv, b.plaque(300), W / 2, 350)
 c = b.box(900, 400, b.WHITE, 34); b.put(c, b.fit('6 ROLEX WATCHES', 820, 150, b.INK), 30 + 100)
 y = b.box(840, 180, b.RED + (255,), 20, pad=0); b.put(y, b.fit('LOST THEIR VALUE', 780, 150, b.WHITE), 90); b.put(c, y, 30 + 285); b.paste(cv, c, W / 2, 680)
-for n, x, h, a in (('cover_starbucks', 240, 610, 9), ('cover_daytona_blue', 840, 610, -9), ('cover_daydate_green_ombre', 540, 700, 0)):
-    b.paste(cv, soft(b.cut(n, h).rotate(a, expand=True, resample=Image.BICUBIC), 13), x, 1240 + (15 if a else 0))
+for n, x, h, a in (('lv3_explorer_224270', 235, 610, 9), ('lv4_seadweller_126603', 845, 610, -9), ('lv2_milgauss_116400gv', 540, 700, 0)):
+    b.paste(cv, b.cut(n, h).rotate(a, expand=True, resample=Image.BICUBIC), x, 1240 + (15 if a else 0))
 b.paste(cv, b.txt('FORMER ROLEX EMPLOYEE', b.F(66), b.YEL, 7), W / 2, 1622)
 cv.convert('RGB').save(sys.argv[1], quality=93)

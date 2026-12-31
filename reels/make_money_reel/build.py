@@ -62,9 +62,8 @@ def caption(cv,t):
 def frame(t):
     cv=bg(t).convert('RGBA')
     if t<PAY:
-        s=.62; i=int((t+.3)/s); d=(t+.3)%s
-        for n,x,q in ((HERO[(i-1)%6],1-e(d/.22),0),(HERO[i%6],e(d/.22),1)):
-            if x>0: paste(cv,A['M'+n],MID+(1-x)*700*(1 if q else -1),1200,x,.92+.08*x)
+        for j,n in ((0,'mint'),(2,'pepsi'),(1,'panda')):   # Tarek 31 Dec: 3 real watches, never '?' silhouettes
+            A.setdefault('hk'+n,cut(n,620 if j==1 else 545)); q=e((t-.08*j)/.35) if t>0 else 0; paste(cv,A['hk'+n],MID+(j-1)*312,1190+(1-q)*140+6*math.sin(t*2.4+j),q)
         paste(cv,A['hook'],MID,560,1,.95+.05*back(t/.3+.5))
         for a0,a1,p in A['h']:
             if a0<=t<a1: paste(cv,p,MID,800,e((t-a0+.05)/.2),.85+.15*back((t-a0+.03)/.25))

@@ -21,11 +21,21 @@ daydate_retail=("3 Day-Dates you should never buy at retail.","1️⃣ Platinum,
 wrong_metal=("Same Rolex. Wrong metal. You lose money.","Sky-Dweller, steel, green dial\n🏬 Boutique $19,600 | 📈 Market $28,600\nSky-Dweller, white gold\n🏬 Boutique $58,340 | 📉 Market $45,100\n\nSubmariner in steel: holds its value\nSubmariner, full yellow gold\n🏬 Boutique $55,640 | 📉 Market $43,400","🔒 The full list of the ones that lose value is inside our guide.","📘 The link is in our bio.","#rolex #skydweller #submariner"),
 boarding2=("Your flight is boarding. The Rolex counter offers you two watches. Which one?","⌚ GMT-Master II \"Batman\", steel: the one everyone is asking for\n⌚ GMT-Master II, full rose gold\n🏬 Boutique $58,100 | 📉 Market $47,000","🔒 Know it before you fly. It's all in our guide.","📘 The link is in our bio.","#rolex #gmtmaster #batman #airport"),
 worth_wait=("Rolex told you to wait? Some watches are worth it. Some will cost you money.","✅ Datejust 41, green dial\n🏬 Boutique $13,050 | 📈 Market $18,900\n\n❌ GMT-Master II, full rose gold\n🏬 Boutique $58,100 | 📉 Market $47,000\n\nAnd the last one: wait, or walk away? 👇","🔒 What to buy, and what to skip: it's all in the guide.","📘 The link is in our bio. Tap it before you say yes to the boutique.","#rolex #datejust #gmtmaster"))
-for n,(h,w,l,b,t) in C.items(): open(f'{P}{n}_caption.txt','w').write('\n\n'.join((h,w,l,b,T,t+' '+H))+'\n')
+GUIDE='📘 Want to know which Rolex make you money, and which ones cost you money? We built a guide that shows you both.\n🔗 The link is in our bio.'   # Tarek 31 Dec: the guide must be clear
+OLD={'never_buy_retail','lose_money_walk_out','always_going_up','lost_value','make_you_money_2'}   # already posted
+for n,(h,w,l,b,t) in C.items():
+  if n in OLD: continue
+  l,b=GUIDE.split('\n'); b=b
+  open(f'{P}{n}_caption.txt','w').write('\n\n'.join((h,w,l,b,T,t+' '+H))+'\n')
 # exact repeats (repeats.py): the old captions, "comment" lines replaced by link in bio
 import re
 Q=P[:-6]
 for n,o in dict(datejust_top5='remake_datejust_top5',four_checks='remake_four_checks',never_buy_retail_v4='never_buy_retail_v4',lost_value_v3='lost_value_v3',rolex_guide_store_offer='rolex_guide_store_offer',top5_first_rolex='remake_top5_first_rolex',going_up_v1='going_up_v1',make_money='make_money',long_game='remake_long_game').items():
     x=open(f'{Q}{o}_caption.txt').read()
     x=re.sub(r"\s*Comment GUIDE and we'll send you the link\.?( 📩)?",' It is in our guide 🔒\n📘 Tap the link in our bio.',x); x=re.sub(r' Comment (LIST|DEALER|NEXT)( for my Rolex Buying Guide)?\.','',x).replace("Join the guide. It is in our guide 🔒","It is in our guide 🔒").replace("what to buy, what to skip, and the real market price. It is in our guide 🔒","what to buy, what to skip, and the real market price.").replace("market price.\n It is in our guide 🔒\n","market price.\n")
+    if '📘' in x: x=re.sub(r'📘[^\n]*',lambda m:GUIDE,x,count=1)
+    L=x.split('\n'); i=next((k for k,v in enumerate(L) if v.startswith('📘')),0)
+    if i and L[i-1].strip():   # no second guide line right before the clear one
+        L[i-1]=re.sub(r'(Want to know which Rolex|Want to know what else)[^\n]*','',L[i-1]).rstrip(); L[i-1]='' if re.search('[Gg]uide|full list|like a dealer',L[i-1]) else L[i-1]; L[i-1]=L[i-1] and L[i-1]+'\n'; x=re.sub(r'\n{3,}','\n\n','\n'.join(L))
+    if n=='four_checks': x=re.sub(r'Rolex GMT-Master II.*?Available now\.','📍 Dubai, UAE',x,flags=re.S)
     open(f'{Q}bio_{n}_caption.txt','w').write(x)

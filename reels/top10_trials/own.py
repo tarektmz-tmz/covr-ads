@@ -27,7 +27,7 @@ def angles(t):
     a=72+(z-72)*clicks(t,tz,tz+1.25,24); m=10
     for k in (4,5,6): m+=10*T.e((t-q[k])/.45)
     kn=T.at('knock it')-.05; a+=60*clicks(t,kn,kn+.5,8); return a,m
-def scene(cv,t):
+def watch(t):
     a,m=angles(t); im=Q['base'].copy(); im.alpha_composite(Q['ring'].rotate(a,Image.BICUBIC,center=(CX,CY)))
     h=Q['hand'].rotate(-(m-10)*6,Image.BICUBIC,center=(HX,HY)); sh=Image.new('RGBA',im.size,(0,0,0,255)); sh.putalpha(h.getchannel('A').filter(ImageFilter.GaussianBlur(5)).point(lambda v:int(v*.55)))
     im.paste(sh,(5,9),sh); im.alpha_composite(h); im.alpha_composite(Q['top']); q=Q['T']; ov=Image.new('RGBA',im.size); d=ImageDraw.Draw(ov); tri=-a-90; mh=m*6-90
@@ -36,8 +36,9 @@ def scene(cv,t):
     if t>=q[3]: # time under water = from the triangle to the minute hand
         s=(mh-tri)%360
         if 1<s<359: d.arc((CX-346,CY-346,CX+346,CY+346),tri,tri+s,fill=(T.RED if q[8]<=t<q[10] else T.YEL)+(255,),width=17)
-    im.alpha_composite(ov); c=im.crop((0,268,im.width,1248)); c.putalpha(ImageChops.multiply(c.getchannel('A'),Q['fade'])); c=c.resize((round(c.width*.9),round(c.height*.9)),Image.BILINEAR)
-    st=q[2]
+    im.alpha_composite(ov); c=im.crop((0,268,im.width,1248)); c.putalpha(ImageChops.multiply(c.getchannel('A'),Q['fade'])); return c.resize((round(c.width*.9),round(c.height*.9)),Image.BILINEAR)
+def scene(cv,t):
+    c=watch(t); q=Q['T']; st=q[2]
     if t<st: T.paste(cv,Q['h'],T.MID,560,1,.95+.05*T.back(t/.3+.5)); y=1150
     else: T.paste(cv,T.A['N0'],T.MID-(1-T.e((t-st)/.3))*900,490); y=1150-150*T.e((t-st)/.3)
     T.paste(cv,c,T.MID+25,y,1)

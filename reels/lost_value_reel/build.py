@@ -186,9 +186,10 @@ def stage(cv, i, t):
             paste(cv, c, W / 2 + 9 * math.sin(a * 22) * (1 - cl(a / 1.6)), 1440, out * o * e(a), 1.35 - .35 * e(a))
         else: paste(cv, c, {'L': 300, 'R': 780, 'C': W / 2}[ev[0]], 1277, out * e(a), .8 + .2 * back(a))
 
+HOOKW = ('lv3_explorer_224270','lv2_milgauss_116400gv','lv4_seadweller_126603')   # Tarek 31 Dec: 3 real watches in the hook, never "?" cards
 def row(cv, t, y, a=1.0):
-    for j in range(6):
-        q = e((t - .1 * j) / .4); paste(cv, A['mys'], 540 + (j - 2.5) * 152, y + (1 - q) * 140 + 6 * math.sin(t * 3 + j), q * a)
+    for j in (0, 2, 1):
+        n = HOOKW[j]; A.setdefault('hk' + n, cut(n, 620 if j == 1 else 545)); q = e((t - .08 * j) / .4); paste(cv, A['hk' + n], 540 + (j - 1) * 312, y + 90 + (1 - q) * 140 + 6 * math.sin(t * 2.4 + j), q * a)
 
 def frame(t):
     cv = bg(t).convert('RGBA')

@@ -368,3 +368,9 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Tarek: the guide goes in ALL trial reels and all of them end with "link in bio", not "Comment guide". Ending visuals = his profile, a tap on the bio link, the Links screen with The Rolex Guide highlighted and Our Website dark, then the guide page: reels/top10_trials/biolink.py (on by default in build.py). Old reels get it with reels/top10_trials/repeats.py (0 credits, his existing voice).
 - Trials 2 to 9 Jan: reels/grid_queue.json, trials_jan (17 reels, each with its own scheduled task).
 - Avatar, when it is already paid for: small faded cut-out in the corner for the ENTIRE video, ending included (corrects "No face at the end").
+
+## Update 31 Dec 2026 (winner style for all trials, clear guide part)
+- Tarek: rebuild his most viewed reels IN THE SAME STYLE that got the views, change only a bit inside. Engine: reels/top10_trials/win.py (`REEL=<name> python3 win.py OUT.mp4`), content in win_reels.py: dark boutique, white + mint title, big watch, #number, price pill, one-word captions (look of "5 best Datejust", 3 Dec).
+- NEVER hide watches with "?" signs, black shapes or blur, in the hook or on the cover. Show about 3 real watches of the topic; they don't have to be the exact ones in the video, but must fit the title (no Pepsi under "never buy at retail").
+- The guide part must be clear, about 15 s: want to learn more, we have a guide, which watch to buy, which to avoid, what makes you money, what costs you money, link in our bio. One shared recording: reels/top10_trials/guide_voice/ (cut from his own voice). Reuse it in every reel.
+- NO new voice or credits when existing recordings can be cut and reused.

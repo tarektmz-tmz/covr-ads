@@ -182,9 +182,10 @@ def stage(cv, i, t):
         a = (t - at('diamonds', s['l'])) / .3
         if a > 0: paste(cv, A['dia'], W / 2, 640, out * e(a), .8 + .2 * back(a))
 
+HOOKW = ('2_skydweller_336938_black_jubilee','1_gmt_126715chnr_black','5_daydate40_228348rbr_black_diamond')   # Tarek 31 Dec: 3 real watches in the hook, never "?" cards
 def row(cv, t, y, a=1.0):
-    for j in range(5):
-        q = e((t - .1 * j) / .4); paste(cv, A['mys'], 540 + (j - 2) * 182, y + (1 - q) * 140 + 6 * math.sin(t * 3 + j), q * a)
+    for j in (0, 2, 1):
+        n = HOOKW[j]; A.setdefault('hk' + n, cut(n, 620 if j == 1 else 545)); q = e((t - .08 * j) / .4); paste(cv, A['hk' + n], 540 + (j - 1) * 312, y + 90 + (1 - q) * 140 + 6 * math.sin(t * 2.4 + j), q * a)
 
 def frame(t):
     cv = bg(t).convert('RGBA')
