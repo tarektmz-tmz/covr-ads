@@ -21,7 +21,7 @@ F,fit,txt,box,put,e,cl,back,paste=b.F,b.fit,b.txt,b.box,b.put,b.e,b.cl,b.back,b.
 GREEN,WHITE,YEL,INK,GREY,RED=b.GREEN,b.WHITE,b.YEL,b.INK,b.GREY,b.RED; PALE=(214,236,224); GOLD=(163,126,44); WINE=(140,20,26)
 MAIN=WINE if C.get('loss') else GREEN; MPALE=(248,220,220) if C.get('loss') else PALE; A={}; PAT=C.get('brand')=='patek'
 if PAT: GREEN=MAIN=(18,38,74); PALE=MPALE=(206,218,240)
-SC=C['scenes']; ST=[at(s['at'])-.05 for s in SC]; REAL=at('We are real dealers')-.05; NOG=not C.get('guide'); GD=[(k,at(p)-.08) for k,p in C.get('guide',[])]; GUI=words[-1]['e']+.2 if NOG else GD[0][1]; LINK=1e9 if NOG else at(C['link'])-.1; TOTAL=round(TOTAL+(1.3 if NOG else 0),2)   # NOG: no guide (Patek reels), own ending
+SC=C['scenes']; ST=[at(s['at'])-.05 for s in SC]; REAL=at(C.get('real','We are real dealers'))-.05; NOG=not C.get('guide'); GD=[(k,at(p)-.08) for k,p in C.get('guide',[])]; GUI=words[-1]['e']+.2 if NOG else GD[0][1]; LINK=1e9 if NOG else at(C['link'])-.1; TOTAL=round(TOTAL+(1.3 if NOG else 0),2)   # NOG: no guide (Patek reels), own ending
 BGT=[0]+ST+[REAL,GUI]+([] if NOG else [LINK]); BGN=[BGS[(C['bg']+i)%6] for i in range(len(BGT))]; BGN=C.get('bgn') or BGN; HERO=C.get('hero') or [w[0] for s in SC for w in s.get('w',[])]
 def src(n):
     p=D+n+'.png' if os.path.exists(D+n+'.png') else HERE+f'../make_money_reel/img/{n}.png'; p=p if os.path.exists(p) else HERE+f'../assets/retail-reel/{n}.png'; im=Image.open(p).convert('RGBA'); return im.crop(im.getchannel('A').getbbox())
