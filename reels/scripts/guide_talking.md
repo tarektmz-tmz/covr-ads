@@ -29,3 +29,5 @@ v1 (replaced):
 > You don't need to be a collector. You don't need years in the market. You just check the list before you pay.
 > Because one wrong Rolex can cost you more than ten thousand dollars.
 > Open the guide before you open your wallet. The link is in our bio.
+
+Version without avatar (Tarek 31 Dec: same voice, visuals fill the screen, 0 credits): guide_talking/build_full.py, file publish/guide_page_sales_video_voice_only_9x16.mp4. Waiting for his OK; the avatar version stays as it is.
