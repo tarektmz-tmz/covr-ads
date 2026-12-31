@@ -33,7 +33,8 @@ def voice(out):
     b=pc(HERE+SRC+'/voice.wav',VSP); b=b[:int(BE*SR)].copy(); b=np.pad(b,(0,max(0,int(BE*SR)-len(b)))); b[-1200:]*=np.linspace(1,0,1200); b*=.115/np.sqrt((b[np.abs(b)>.02]**2).mean()); g=pc(HERE+'guide_voice/voice.wav',1); v=np.concatenate([b]+([] if NOG else [np.zeros(int(GAP*SR),'f4'),g])); v=np.pad(v,(0,SR))[:int(TOTAL*SR)]
     if hasattr(KIND,'sfx'): v=v+KIND.sfx(len(v),SR)
     if NOG: k=np.zeros(len(v),'f4')
-    else: k=TMP+NAME+'_tap.wav'; biolink.taps(k,TOTAL,GS[3],TOTAL-GS[3]); k=pc(k,1); k=np.pad(k,(0,max(0,len(v)-len(k))))[:len(v)]; v=np.tanh((v*1.12+k)*.98); f=wave.open(out,'wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(v,-.98,.98)*32767).astype('<i2').tobytes()); f.close()
+    else: k=TMP+NAME+'_tap.wav'; biolink.taps(k,TOTAL,GS[3],TOTAL-GS[3]); k=pc(k,1); k=np.pad(k,(0,max(0,len(v)-len(k))))[:len(v)]
+    v=np.tanh((v*1.12+k)*.98); f=wave.open(out,'wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(v,-.98,.98)*32767).astype('<i2').tobytes()); f.close()
 # ---- drawing
 def fitl(parts,size,w,weight=b'Bold',stroke=0):
     im=TI(parts,osw(size,weight),stroke=stroke); return im if im.width<=w else im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)

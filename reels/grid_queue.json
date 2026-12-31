@@ -871,5 +871,20 @@
       }
     ],
     "style": "31 Dec: Tarek approved the winner style + clear guide section ('everything is perfect'). ALL trials use it (top10_trials/win.py). again_ = the 5 trials of 30 Dec rebuilt in this style."
+  },
+  "five_tests": {
+    "note": "5 checks on a used Datejust (31 Dec). Own wording of another dealer's idea, 1 speech recording. Engine: top10_trials/five_kind.py",
+    "reel": {
+      "slot": "3 Jan 16:37",
+      "trigger": "trig_015e7iNiEyoks7586pKV1jP2",
+      "files": "five_tests_*",
+      "status": "scheduled, normal reel"
+    },
+    "trial": {
+      "slot": "12 Jan 13:37",
+      "trigger": "trig_01GRmKaAhUk23TPRNGk1P7AQ",
+      "files": "trial_five_tests_*",
+      "status": "scheduled, trial with guide"
+    }
   }
 }
