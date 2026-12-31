@@ -52,7 +52,7 @@ worth_wait=dict(bg=3,hook=('ROLEX SAID "WAIT"?','WORTH IT OR NOT'),pills=[('Role
          dict(name='AND THIS ONE?',sub='TELL US IN THE COMMENTS',at='And this one',w=[('panda','',None)])],
  guide=[('page',"It's all in")],link='The link is in',cta=('BEFORE YOU SAY YES','TAP THE LINK IN BIO')),
 # 31 Dec: New Year warning, Rolex steel prices up 1 Jan (own build: reels/newyear/build.py)
-makelose=dict(bg=1,hook=('MAKES YOU MONEY','VS LOSES YOU MONEY'),pills=[('Rolex','')],hero=['panda'],scenes=[dict(name='',sub='',at='The Daytona',w=[('panda','',None)])],guide=[('page','And we built')],link='Comment guide',cta=('COMMENT','GUIDE'),real='How do we know'),
+makelose=dict(bg=1,hook=('MAKES YOU MONEY','VS LOSES YOU MONEY'),pills=[('Rolex','')],hero=['panda'],scenes=[dict(name='',sub='',at='Daytona Panda',w=[('panda','',None)])],guide=[('page','And we built')],link='Comment guide',cta=('COMMENT','GUIDE'),real='How do we know'),
 resolution=dict(bg=4,hook=('MY 2027','RESOLUTION'),pills=[('My','')],hero=['panda'],scenes=[dict(name='',sub='',at='Most people buy',w=[('panda','',None)]),dict(name='',sub='',at='The moment they'),dict(name='',sub='',at='Because they')],guide=[('page','So we built')],link='Comment guide',cta=('COMMENT','GUIDE'),real='So we built'),
 newyear=dict(bg=3,hook=('ROLEX PRICES GO UP','JANUARY 1'),pills=[('Warning','')],hero=['panda','subdate'],
  scenes=[dict(name='',sub='',at='It is reported',w=[('panda','',None)]),dict(name='',sub='',at='The steel Daytona',w=[('panda','',None)]),dict(name='',sub='',at='The Submariner',w=[('subdate','',None)]),dict(name='',sub='',at='But be careful',w=[('skygreen','',None),('lv3_explorer_224270','',None)][:1])],

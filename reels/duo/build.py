@@ -20,42 +20,31 @@ def flash(cv,col,a,m=110):
     if a>0 and a<1.2: cv.alpha_composite(Image.new('RGBA',(W,H),col+(int(m*math.exp(-a*5)),)))
 # ---------------- 1) split screen
 # image, name, side (0 makes, 1 loses), row, result in the guide, starts at, verdict at
-SW=[('panda','DAYTONA','"PANDA"',0,0,108,'The Daytona','Makes you'),('gmt_rg_126715','GMT-MASTER II','FULL ROSE GOLD',1,0,-10,'The GMT Master in','Loses you'),('brucewayne','GMT-MASTER II','"BRUCE WAYNE"',0,1,75,'The GMT Master Bruce','Makes you#2'),('sub_gold_126618ln','SUBMARINER','FULL YELLOW GOLD',1,1,-22,'The Submariner','Loses you#2')]
+SW=[('panda','DAYTONA','"PANDA"',0,0,108,'Daytona Panda','makes you money'),('gmt_rg_126715','GMT-MASTER II','FULL ROSE GOLD',1,0,-10,'GMT Master full','makes you lose'),('brucewayne','GMT-MASTER II','"BRUCE WAYNE"',0,1,75,'GMT Master Bruce','makes you money#2'),('sub_gold_126618ln','SUBMARINER','FULL YELLOW GOLD',1,1,-22,'Submariner full','makes you lose#2')]
 if ML: SW=[(*s[:6],at(s[6])-.05,at(s[7])-.05) for s in SW]; S1=SW[0][6]
-SX=(285,795); RY=(806,1206)
-def sidehead(l1,l2,col): c=box(456,196,col+(255,),28); put(c,fit(l1,410,66,WHITE),72+8); y=box(410,96,YEL+(255,),16,pad=0); put(y,fit(l2,370,78,INK),48); put(c,y,158); return c
-def halves(cv,l=1,r=1):
-    o=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(o); d.rectangle((0,0,MID,H),fill=(0,120,62,int(150*l))); d.rectangle((MID,0,W,H),fill=(196,16,28,int(150*r))); d.rectangle((MID-5,0,MID+5,H),fill=(255,255,255,235)); cv.alpha_composite(o)
+SX=(285,795); RY=(842,1232)
+def title(l1,l2,col): z=Image.new('RGBA',(470,250)); put(z,fit(l1,400,82,WHITE,stroke=5),62); put(z,fit(l2,410,128,col,stroke=6),172); return z
+def tline(cv,t):
+    """the T: one line across, one line down (Tarek 31 Dec: very simple comparison)"""
+    o=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(o); a=max(.25,e((t+.12)/.3)); b=e((t-.1)/.35); d.rounded_rectangle((MID-450*a,632,MID+450*a,644),6,fill=WHITE+(255,)); b>.02 and d.rounded_rectangle((MID-6,634,MID+6,634+840*b),6,fill=WHITE+(255,)); cv.alpha_composite(o)
 def pct(v,p):
     k=round(abs(v)*p); q=(v,k)
     if q not in A: A[q]=fit(('+' if v>0 else '-')+f'{k}%',236,116,(74,240,140) if v>0 else (255,226,226),stroke=7)
     return A[q]
-def board(cv,t,shift=0):
-    halves(cv); paste(cv,A['sh0'],SX[0],520); paste(cv,A['sh1'],SX[1],520)
+def board(cv,t):
+    tline(cv,t); r=at('versus')-.03; paste(cv,A['sh0'],SX[0],515); paste(cv,A['sh1'],SX[1],515,e((t-r)/.12),1.4-.4*e((t-r)/.16)); k=1-e((t-S1)/.2)
+    for x,n,t0,sg in ((SX[0],'ag',.25,-1),(SX[1],'ar',r+.1,1)):
+        a=t-t0
+        if a>0 and k>0: paste(cv,A[n],x,1040+sg*20*math.sin(a*6),k*e(a/.15),1.25*(.7+.3*back(a/.28)))
     for i,s in enumerate(SW):
-        a=t-s[7]
-        if a<=0: 
-            if t<REAL: continue
-        q=e((a-.34)/.42); x,y=SX[s[3]],RY[s[4]]
-        if a>.34 and q>=.999: paste(cv,A[f's{i}'],x-106,y-14); paste(cv,A[f'n{i}'],x,y+180)
-        if q>.7:
-            b=a-.7; paste(cv,pct(s[5],e(b/.6)),x+98,y+36,e(b/.12)); paste(cv,A['up' if s[5]>0 else 'dn'],x+98,y-78+(-1 if s[5]>0 else 1)*8*math.sin(t*5+i),e(b/.12))
-def split(cv,t):
-    board(cv,t); paste(cv,A['src'],MID,1502,e((t-SW[0][7]-.6)/.3))
-    for i,s in enumerate(SW):
-        a=t-s[6]; v=t-s[7]
-        if a<0 or v>.8: continue
-        end=(SW[i+1][6] if i<3 else REAL); q=e((v-.34)/.42); dim=e(a/.2)*(1-q); cv.alpha_composite(Image.new('RGBA',(W,H),(4,12,14,int(196*dim)))); col=LIME if s[5]>0 else HOT; flash(cv,col,v,150)
-        x,y=SX[s[3]]-106,RY[s[4]]-14; k=1-q; sh=13*math.exp(-v*9)*math.sin(v*60) if v>0 else 0; z=(.4025+.5975*k); X=MID+(x-MID)*q+sh; Y=1010+(y-1010)*q
-        if q<.999: paste(cv,A[f'b{i}'],X+(1-e(a/.35))*(700 if i%2 else -700),Y,e(a/.2),z)
-        if k>0: paste(cv,A[f'p{i}'],MID,500,e((a-.05)/.2)*k,.85+.15*back((a-.05)/.28))
-        if 0<v and k>0: paste(cv,A['v0' if s[5]>0 else 'v1'],MID,1395,k*e(v/.08),2.0-1.0*e(v/.13))
-def mhook(cv,t):
-    r=at('Rolex that lose')-.05; vs=at('versus')-.03; q=e((t-r)/.18); halves(cv,1,.25+.75*q); flash(cv,HOT,t-r,120)
-    for j,(k,x,t0) in enumerate((('g',SX[0],-.2),('r',SX[1],r))):
-        a=t-t0; paste(cv,A['m'+k],x,1140,1 if j==0 else .35+.65*q); paste(cv,A['hh%d'%j],x,610,1 if j==0 else e(a/.12),1 if j==0 else 1.5-.5*e(a/.16))
-        if a>0: paste(cv,A['a'+k],x,1140+(-1 if j==0 else 1)*20*math.sin(a*6),e(a/.15),.7+.3*back(a/.28))
-    pop(cv,A['vs'],MID,925,t-vs,1+.03*math.sin(t*7))
+        a=t-s[6]; v=t-s[7]+.05
+        if a<=0: continue
+        q=e((a-.22)/.32); x,y=SX[s[3]]-106,RY[s[4]]-14
+        if q<.999: paste(cv,A[f'b{i}'],MID+(x-MID)*q,1050+(y-1050)*q,e(a/.1),(.4025+.5975*(1-q))*(.85+.15*back(a/.25)))
+        else: paste(cv,A[f's{i}'],x,y)
+        paste(cv,A[f'n{i}'],SX[s[3]],RY[s[4]]+180,e((a-.45)/.15))
+        if v>0: paste(cv,pct(s[5],e(v/.45)),SX[s[3]]+98,y+50,e(v/.08),.75+.25*back(v/.28)); paste(cv,A['up' if s[5]>0 else 'dn'],SX[s[3]]+98,y-64+(-1 if s[5]>0 else 1)*8*math.sin(t*5+i),e(v/.1))
+    paste(cv,A['src'],MID,1508,e((t-SW[0][7]-.2)/.3))
 # ---------------- 2) resolution
 def bag():
     w,h=620,560; c=box(w,h,(0,92,54,255),12); d=ImageDraw.Draw(c); p=30; d.polygon([(p+w,p+12),(p+w-46,p+60),(p+w-46,p+h),(p+w,p+h)],fill=(0,70,42,255)); d.rectangle((p,p,p+w,p+14),fill=(214,178,96,255)); lg=T.b.A['plq']; put(c,lg.resize((round(lg.width*1.05),round(lg.height*1.05)),Image.LANCZOS),h/2+50); return c
@@ -95,20 +84,16 @@ def guide(cv,t):
 def comment(cv,t):
     d=t-CMT; paste(cv,A['cm'],MID,600,e(d/.2),.85+.15*back(d/.28)); paste(cv,N.cbox(d),MID,1010,e((d-.05)/.2)); a=t-at('and we will')+.05; pop(cv,A['sent'],MID,1250,a,1+.02*math.sin(a*6))
 def init():
-    T.init(); N.T.b.A.setdefault('awc',None); N.A['dg']={c:N.digit(c) for c in '0267'}; A['night']=Image.new('RGBA',(W,H),(4,12,14,150 if ML else 175))
+    T.init(); N.T.b.A.setdefault('awc',None); N.A['dg']={c:N.digit(c) for c in '0267'}; A['night']=Image.new('RGBA',(W,H),(4,12,14,215 if ML else 175))
     A['cm']=T.head('WANT THE LIST?','COMMENT "GUIDE"',GREEN); A['sent']=T.pill('WE SEND YOU THE LINK',LIME,WHITE,72,118); A['first']=T.pill('FOR THE FIRST TIME',YEL,INK,76,118)
     if ML:
-        A['sh0']=sidehead('MAKES YOU','MONEY',(0,104,58)); A['sh1']=sidehead('LOSES YOU','MONEY',(200,20,30))
-        for j,(x,c) in enumerate((('MAKE',LIME),('LOSE',HOT))):
-            z=Image.new('RGBA',(500,430)); [put(z,fit(l,440,s,k,stroke=8),y) for l,s,k,y in (('ROLEX THAT',86,WHITE,60),(x,220,YEL,195),('YOU MONEY',104,WHITE,345))]; A[f'hh{j}']=z
+        A['sh0']=title('MAKES YOU','MONEY',(52,226,120)); A['sh1']=title('MAKES YOU','LOSE MONEY',(255,64,70))
         A['mg'],A['mr']=blur('skygreen',620,13),blur('lv3_explorer_224270',620,13); A['ag'],A['ar']=arrow(LIME,1),arrow(HOT,0); A['up'],A['dn']=arrow(LIME,1,.36),arrow(HOT,0,.36)
-        v=Image.new('RGBA',(260,260)); ImageDraw.Draw(v).ellipse((10,10,250,250),fill=YEL+(255,),outline=WHITE+(255,),width=10); put(v,txt('VS',F(120),INK),130); A['vs']=v
         for i,s in enumerate(SW):
-            A[f'b{i}']=T.cut(s[0],800); A[f's{i}']=T.cut(s[0],322); c=box(900,190,WHITE,28); put(c,fit(s[1],820,88,INK),80); put(c,fit(s[2],820,60,GREEN if s[5]>0 else HOT,'SemiBold'),165); A[f'p{i}']=c
+            A[f'b{i}']=T.cut(s[0],800); A[f's{i}']=T.cut(s[0],322)
             n=Image.new('RGBA',(470,90)); put(n,fit(s[1],440,38,WHITE,stroke=4),24); put(n,fit(s[2],440,36,YEL,'SemiBold',stroke=4),66); A[f'n{i}']=n
-        A['v0']=T.pill('MAKES YOU MONEY',LIME,WHITE,104,150,880); A['v1']=T.pill('LOSES YOU MONEY',HOT,WHITE,104,150,880)
         A['src']=box(560,58,(10,16,18,215),18,pad=6); put(A['src'],fit('Our market data vs Rolex retail',510,32,(225,228,226),'SemiBold'),A['src'].height/2)
-        A['how']=T.pill('HOW DO WE KNOW THIS?',YEL,INK,92,140,880); A['k1']=T.pill('WHAT MAKES YOU MONEY',LIME,WHITE,80,126,880); A['k2']=T.pill('WHAT LOSES YOU MONEY',HOT,WHITE,80,126,880)
+        A['how']=T.pill('HOW DO WE KNOW THIS?',YEL,INK,92,140,880); A['k1']=T.pill('WHAT MAKES YOU MONEY',LIME,WHITE,80,126,880); A['k2']=T.pill('WHAT MAKES YOU LOSE',HOT,WHITE,80,126,880)
         A['ga']=T.pill('AVOID LOSING MONEY',HOT,WHITE,72,112,840); A['gb']=T.pill('MAKE MONEY WITH WATCHES',LIME,WHITE,72,112,840); A['gp']=[('ga',1330,'how to avoid'),('gb',1455,'how to make money')]
     else:
         A['rh']=T.head('MY NEW YEAR','RESOLUTION',GREEN); A['paper']=paper(); A['l1']=fit('Never buy a watch',780,104,INK); A['l2']=fit('that loses money',780,104,HOT); A['ok']=T.pill('START 2027 RIGHT',YEL,INK,84,130); A['mw']=blur('lv3_explorer_224270',760,16); A['bag']=bag()
@@ -119,13 +104,13 @@ def frame(t):
     cv=T.bg(t).convert('RGBA'); cv.alpha_composite(A['night'])
     if t>=CMT: comment(cv,t)
     elif t>=GUI: guide(cv,t)
-    elif ML: mhook(cv,t) if t<S1 else split(cv,t) if t<REAL else real(cv,t)
+    elif ML: board(cv,t) if t<REAL else real(cv,t)
     else: rhook(cv,t) if t<T.ST[0] else buy(cv,t) if t<T.ST[1] else drop(cv,t) if t<T.ST[2] else sold(cv,t)
-    paste(cv,A['plq'],MID,316 if t>=GUI or not ML else 300); T.caption(cv,t); paste(cv,T.b.A['awc'],MID,1735); return cv.convert('RGB')
+    paste(cv,A['plq'],MID,316); T.caption(cv,t); paste(cv,T.b.A['awc'],MID,1735); return cv.convert('RGB')
 def cover(out):
     cv=T.bgl(T.BGN[0]).filter(ImageFilter.GaussianBlur(22)); a=(cv.width-W)//2; c=(cv.height-H)//2; cv=cv.crop((a,c,a+W,c+H)).convert('RGBA'); cv.alpha_composite(A['night'])
     if ML:
-        halves(cv); [paste(cv,blur(n,820,8),x,1120) for n,x in (('panda',SX[0]),('sub_gold_126618ln',SX[1]))]; [paste(cv,A[f'hh{j}'],SX[j],640) for j in (0,1)]; paste(cv,A['ag'],SX[0],1120); paste(cv,A['ar'],SX[1],1120); paste(cv,A['vs'],MID,960)
+        o=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(o); d.rounded_rectangle((90,734,990,748),6,fill=WHITE+(255,)); d.rounded_rectangle((MID-7,736,MID+7,1500),6,fill=WHITE+(255,)); cv.alpha_composite(o); [paste(cv,blur(n,700,8),x,1125) for n,x in (('panda',SX[0]),('sub_gold_126618ln',SX[1]))]; [paste(cv,A[f'sh{j}'],SX[j],600,1,1.02) for j in (0,1)]; paste(cv,A['ag'],SX[0],1125); paste(cv,A['ar'],SX[1],1125)
     else:
         [N.fire(cv,-x,0,r) for x,r in ((1.2,.6),(3.0,.75))]; paste(cv,A['rh'],MID,600); [paste(cv,N.A['dg'][k],MID+(i-1.5)*215,980) for i,k in enumerate('2027')]; l=box(920,300,(250,247,240,255),26); put(l,fit('NEVER BUY A WATCH',800,104,INK),105); put(l,fit('THAT LOSES MONEY',800,112,HOT),235); paste(cv,l,MID,1340)
     paste(cv,A['plq'],540,330); p=box(620,92,(12,28,21,255),24); put(p,fit('REAL WATCH DEALERS, DUBAI',550,54,WHITE,'SemiBold'),76); paste(cv,p,540,1590); cv.convert('RGB').save(out,quality=94)
@@ -145,8 +130,8 @@ def sfx(total,wav):
     def pen(t,d=.5): a=tt(d); add(nm(band(ns(d),1800,6500)*(.5+.5*np.sin(2*np.pi*9*a))),t,.06)
     [whoosh(x) for x in (REAL,GUI,CMT)]; [key(CMT+.35+i*.13) for i in range(5)]; [pp(x) for x in (CMT+1.05,at('and we will'),*[at(p) for _,_,p in A['gp']],at('for the first'))]
     if ML:
-        stamp(.05); pp(at('versus')); stamp(at('Rolex that lose')); [pp(at(x)) for x in ('We are real','We know what','and what loses')]
-        for s in SW: whoosh(s[6]); stamp(s[7]+.04); whoosh(s[7]+.55); (cash if s[5]>0 else down)(s[7]+.85); tickup(s[7]+.75)
+        whoosh(.12); ting(.3); stamp(at('versus')); [pp(at(x)) for x in ('We are real','We know what','and what loses')]
+        for s in SW: whoosh(s[6]+.3); pp(s[6]+.5); (cash if s[5]>0 else down)(s[7]+.05); tickup(s[7])
     else:
         ting(.55); stamp(.6); whoosh(at('Never')-.2); pen(at('Never')); pen(at('that loses')); pp(at('again')+.1); [whoosh(x) for x in T.ST]; stamp(at('boutique')+.35); stamp(at('drops')+.1); down(at('drops')); ting(at('loses value')); pp(at('in the market')); stamp(at('They did not'))
     o=np.tanh(o); f=wave.open(wav,'wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((o*.85*32767).astype('<i2').tobytes()); f.close()
