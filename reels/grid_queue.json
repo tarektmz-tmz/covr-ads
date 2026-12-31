@@ -609,8 +609,9 @@
       {
         "name": "pepsi_bezel",
         "slot": "31 Dec 13:39",
-        "status": "scheduled",
-        "media_id": null
+        "status": "posted",
+        "media_id": "18399979432234944",
+        "posted": "31 Dec 13:40 Dubai"
       },
       {
         "name": "best_datejust",
