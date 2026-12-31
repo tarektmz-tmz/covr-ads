@@ -22,7 +22,7 @@ def find(ws,p):
             n-=1
             if n==0: return i
     raise KeyError(NAME+': '+' '.join(p))
-CUTI=find(BW,C['cut']) if C.get('cut') else len(BW); GAP=.34; BE=BW[CUTI-1]['e']+.14; BW=BW[:CUTI]; G0=BE+GAP
+CUTI=find(BW,C['cut']) if C.get('cut') else len(BW); BE=BW[CUTI-1]['e']+.40; BE=min(BE,BW[CUTI]['s']-.02) if CUTI<len(BW) else BE; G0=BW[CUTI-1]['e']+.48; GAP=G0-BE; BW=BW[:CUTI]   # the last word sounds until about .35 s after its marked end: never cut earlier
 GW=[dict(w=x['w'],s=x['s']+G0,e=x['e']+G0) for x in json.load(open(HERE+'guide_voice/words.json'))]; words=BW+GW; TOTAL=round(GW[-1]['e']+.25,2)
 at=lambda p:words[find(words,p)]['s']; gat=lambda p:GW[find(GW,p)]['s']
 T.words[:]=[dict(w) for w in BW+GW]; T.TOTAL=TOTAL; CAP=None; A={}
@@ -147,6 +147,8 @@ def main():
     if sys.argv[1]=='cover': cover(sys.argv[2]); return
     if sys.argv[1]=='guide':   # only the guide section (for repeats.py)
         init(); i0=round((G0-.12)*FPS); n=round(TOTAL*FPS); voice(TMP+NAME+'_mix.wav'); chunk((i0,n,TMP+'gs_v.mp4')); subprocess.run(['ffmpeg','-v','error','-y','-i',TMP+'gs_v.mp4','-ss',str(i0/FPS),'-i',TMP+NAME+'_mix.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','pcm_s16le',sys.argv[2]],check=True); return
+    if sys.argv[1]=='audio':   # new sound on a finished video, same timing: audio IN.mp4 OUT.mp4
+        voice(TMP+NAME+'_mix.wav'); subprocess.run(['ffmpeg','-v','error','-y','-i',sys.argv[2],'-i',TMP+NAME+'_mix.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',sys.argv[3]],check=True); return
     if len(sys.argv)>2:
         init(); ts=[float(x) for x in sys.argv[2].split(',')] if ',' in sys.argv[2] else [TOTAL*(i+.5)/int(sys.argv[2]) for i in range(int(sys.argv[2]))]; n=min(8,len(ts)); o=Image.new('RGB',(300*n,533*math.ceil(len(ts)/n)))
         for i,x in enumerate(ts): o.paste(frame(x).resize((300,533)),(i%n*300,i//n*533))
