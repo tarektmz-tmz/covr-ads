@@ -513,7 +513,8 @@
       "29 Dec Knowledge hairspring (IG 17937353310164340)",
       "09_nautilus_5811 (card, 30 Dec: threads + tiktok)",
       "patek_japan_part1_v3 (30 Dec, TikTok, YouTube, Threads)",
-      "resolution_2027 (TikTok, YouTube, Threads)"
+      "resolution_2027 (TikTok, YouTube, Threads)",
+      "newyear_warning (TikTok, YouTube, Threads)"
     ],
     "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
   },
@@ -731,8 +732,10 @@
     "permalink": "https://www.instagram.com/reel/Dhmeeq3g9-r/"
   },
   "newyear_warning": {
-    "status": "scheduled 31 Dec 15:37 Dubai, normal reel (Tarek 31 Dec: ok yes)",
-    "files": "reels/publish/newyear_warning_*"
+    "status": "posted, normal reel",
+    "files": "reels/publish/newyear_warning_*",
+    "media_id": "18119589272625625",
+    "posted": "31 Dec 15:38 Dubai"
   },
   "trials_jan": {
     "approved": "Tarek 31 Dec: 'Yes, do both' (link in bio ending on all trials + the 8 new voices)",
