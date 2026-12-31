@@ -605,14 +605,16 @@
         "slot": "31 Dec 10:37",
         "status": "posted",
         "media_id": "18200761564394847",
-        "posted": "31 Dec 10:38 Dubai"
+        "posted": "31 Dec 10:38 Dubai",
+        "permalink": "https://www.instagram.com/reel/DhmmdQ4OAN3/"
       },
       {
         "name": "pepsi_bezel",
         "slot": "31 Dec 13:39",
         "status": "posted",
         "media_id": "18399979432234944",
-        "posted": "31 Dec 13:40 Dubai"
+        "posted": "31 Dec 13:40 Dubai",
+        "permalink": "https://www.instagram.com/reel/Dhm7SBrS4x9/"
       },
       {
         "name": "best_datejust",
@@ -735,7 +737,8 @@
     "status": "posted, normal reel",
     "files": "reels/publish/newyear_warning_*",
     "media_id": "18119589272625625",
-    "posted": "31 Dec 15:38 Dubai"
+    "posted": "31 Dec 15:38 Dubai",
+    "permalink": "https://www.instagram.com/reel/DhnIykTS600/"
   },
   "trials_jan": {
     "approved": "Tarek 31 Dec: 'Yes, do both' (link in bio ending on all trials + the 8 new voices)",
