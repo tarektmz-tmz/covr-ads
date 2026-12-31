@@ -32,6 +32,8 @@ worth_wait=dict(cut="It's all in",title=[ln('ROLEX SAID "WAIT"?'),ln('WORTH IT',
  dict(at='The Datejust',w=['mint'],name=nm('DATEJUST 41','GREEN DIAL'),spec='Steel & white gold  ·  Fluted bezel  ·  Jubilee',pills=[('up','the market','$13,050','$18,900','$13,000','$19,000'),('mint','Wait for it','WAIT FOR IT')]),
  dict(at='The GMT-Master',w=[G],name=nm('GMT-MASTER II','ROSE GOLD'),spec='Full rose gold',pills=[('down','the market#2','$58,100','$47,000','$58,000','$47,000'),('red','Walk away','WALK AWAY')]),
  dict(at='And this one',w=['panda'],name=nm('DAYTONA','"PANDA"'),spec='Steel  ·  White dial',pills=[('mint','Wait or walk','TELL US IN THE COMMENTS')])]),
+five_tests=dict(kind='five',sp=1.0,off=0,title=[ln('USED DATEJUST?'),ln('TIP IT ON ITS SIDE',M)],head=[('5 CHECKS ',W),('BEFORE YOU BUY USED',M)],hook=['mint']),
+five_tests_reel=dict(src='five_tests',noguide=1,kind='five',sp=1.0,off=0,title=[ln('USED DATEJUST?'),ln('TIP IT ON ITS SIDE',M)],head=[('5 CHECKS ',W),('BEFORE YOU BUY USED',M)],hook=['mint']),
 best_datejust=dict(cut='The wrong dial',title=[ln('THE BEST'),ln('ROLEX DATEJUST 41',M),ln('DIALS')],hook=['wimb','mint','djblue'],items=[
  dict(at='If you are going',w=['wimb','mint'],name=nm('DATEJUST 41','FLUTED BEZEL'),spec='White gold fluted bezel  ·  Jubilee bracelet',pills=[('mint','And you need','GO FOR ONE OF THESE TWO DIALS')]),
  dict(n=2,at='The Wimbledon',w=['wimb'],name=nm('DATEJUST 41','WIMBLEDON'),spec='Steel & white gold  ·  Fluted bezel  ·  Jubilee',pills=[('mint','one of the most','ONE OF THE MOST LOVED DIALS')]),
