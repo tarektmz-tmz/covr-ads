@@ -23,6 +23,7 @@ GREEN,WHITE,YEL,INK,GREY,RED=b.GREEN,b.WHITE,b.YEL,b.INK,b.GREY,b.RED; PALE=(214
 MAIN=WINE if C.get('loss') else GREEN; MPALE=(248,220,220) if C.get('loss') else PALE; A={}; PAT=C.get('brand')=='patek'
 if PAT: GREEN=MAIN=(18,38,74); PALE=MPALE=(206,218,240)
 SC=C['scenes']; ST=[at(s['at'])-.05 for s in SC]; REAL=at(C.get('real','We are real dealers'))-.05; NOG=not C.get('guide'); GD=[(k,at(p)-.08) for k,p in C.get('guide',[])]; GUI=words[-1]['e']+.2 if NOG else GD[0][1]; LINK=1e9 if NOG else at(C['link'])-.1; TOTAL=round(TOTAL+(1.3 if NOG else 0),2)   # NOG: no guide (Patek reels), own ending
+BIO=os.environ.get('BIO','1')=='1' and not NOG; LINK=min(LINK,TOTAL-3.8) if BIO else LINK   # BIO (31 Dec): profile -> links -> guide page, see biolink.py
 BGT=[0]+ST+[REAL,GUI]+([] if NOG else [LINK]); BGN=[BGS[(C['bg']+i)%6] for i in range(len(BGT))]; BGN=C.get('bgn') or BGN; HERO=C.get('hero') or [w[0] for s in SC for w in s.get('w',[])]
 def src(n):
     p=D+n+'.png' if os.path.exists(D+n+'.png') else HERE+f'../make_money_reel/img/{n}.png'; p=p if os.path.exists(p) else HERE+f'../assets/retail-reel/{n}.png'; im=Image.open(p).convert('RGBA'); return im.crop(im.getchannel('A').getbbox())
@@ -97,6 +98,7 @@ def init():
     x=r[2].resize((round(rw*1.1),round(rh*1.1)),Image.LANCZOS); p=40; o=Image.new('RGBA',(x.width+2*p,x.height+2*p)); g=Image.new('L',o.size); ImageDraw.Draw(g).rounded_rectangle((p-12,p-12,p+x.width+11,p+x.height+11),42,fill=255); o=Image.new('RGBA',o.size,YEL+(255,)); o.putalpha(g.filter(ImageFilter.GaussianBlur(14)).point(lambda v:int(v*.8))); y=Image.new('RGBA',o.size,YEL+(255,)); y.putalpha(g); o.alpha_composite(y); o.alpha_composite(x,(p,p)); A['row']=o
     h=Image.new('RGBA',(520,520)); d=ImageDraw.Draw(h); ol=lambda f,g,k: (d.rounded_rectangle((200-k,60-k,280+k,360+k),40+k,fill=f),d.rounded_rectangle((270-k,220-k,345+k,380+k),36+k,fill=f),d.rounded_rectangle((335-k,240-k,405+k,390+k),34+k,fill=f),d.rounded_rectangle((200-k,300-k,405+k,480+k),70+k,fill=f),d.polygon([(110-k,290),(150,262-k),(230,350),(230,440+k)],fill=f))
     ol(INK+(255,),0,12); ol(WHITE+(255,),0,0); d.line((274,250,274,330),fill=(170,170,170),width=5); d.line((340,262,340,335),fill=(170,170,170),width=5); A['hand']=h.resize((250,250),Image.LANCZOS)
+    A['biop']=pill('THE ROLEX GUIDE: LINK IN BIO',YEL,INK,84,130)
     A['taph']=pill('TAP "THE ROLEX GUIDE"',YEL,INK,76,120)
     if NAME=='pepsi_bezel': pepinit()
 # ---- pepsi: the real bezel turns on our store photo
@@ -194,13 +196,16 @@ def frame(t):
         a1=(GD+[('',LINK)])[j+1][1]
         if a0<=t<a1+(.25 if j<len(GD)-1 else 0):
             q=e((t-a0)/.35); z=e((t-a1)/.35); u=t-a0; im=b.A['g1'] if k=='page' else b.A['phone']({'verdict':lambda:S.verdict(u,.35,min(1.4,(a1-a0)*.5)),'winners':lambda:S.winners(u),'losers':lambda:S.losers(u),'lists':lambda:S.lists(u)}[k](),0); paste(cv,im,MID+(1-q)*900-z*900,945,q*(1-z))
-    if t>=LINK:
+    if BIO and t>=LINK:
+        import biolink; d=t-LINK; q=e(d/.3); x=biolink.phone(d,TOTAL-LINK); paste(cv,x,MID,990+(1-q)*260,q); paste(cv,A['biop'],MID,370,e(d/.2),.85+.15*back(d/.28))
+    elif t>=LINK:
         d=t-LINK; paste(cv,A['link'],MID,605,e(d/.2),.85+.15*back(d/.28)); q=e((d-.12)/.35); y=1135+(1-q)*200; paste(cv,A['panel'],MID,y,q); u=d-.55
         if u>0:
             pr=max(0,1-abs(((u-.75)%1.5)-.0)/.16) if u>.75 else 0; pr=max(pr,max(0,1-abs(((u-.75)%1.5)-1.5)/.16) if u>.75 else 0); paste(cv,A['row'],MID,y+A['rowy'],e(u/.2),(.88+.12*back(u/.3))*(1-.035*pr)); q=e((u-.25)/.4)
             if pr>0: o=Image.new('RGBA',(300,300)); r=60+80*(1-pr); ImageDraw.Draw(o).ellipse((150-r,150-r,150+r,150+r),outline=YEL+(int(230*pr),),width=10); paste(cv,o,MID+225,y+A['rowy']+5)
             paste(cv,A['hand'],MID+235+(1-q)*200,y+A['rowy']+78+(1-q)*200-12*pr,q)
-    paste(cv,A['plq'] if t<GUI or NOG else b.A['plq'],MID,290 if t<ST[0] else 316); caption(cv,t); paste(cv,b.A['awc'],MID,1735); return cv.convert('RGB')
+    if not (BIO and t>=LINK): paste(cv,A['plq'] if t<GUI or NOG else b.A['plq'],MID,290 if t<ST[0] else 316)
+    caption(cv,t); paste(cv,b.A['awc'],MID,1735); return cv.convert('RGB')
 def cover(out):
     cv=bgl(BGN[0]).filter(ImageFilter.GaussianBlur(26)); a=(cv.width-W)//2; c=(cv.height-H)//2; cv=cv.crop((a,c,a+W,c+H)).convert('RGBA'); sh=Image.new('L',(1,H)); [sh.putpixel((0,y),int(150*min(1,max(0,(y-1250)/420)))) for y in range(H)]; k=Image.new('RGBA',(W,H),((60,6,10) if C.get('loss') else (8,16,36) if PAT else (4,40,26))+(255,)); k.putalpha(sh.resize((W,H))); cv.alpha_composite(k)
     L=C.get('cover') or HERO; L=(L*3)[:3]; P=((L[1],250,1170,690,13),(L[2],830,1170,690,-13),(L[0],540,1150,830,0)) if len(set(L))>2 else ((L[0],330,1160,790,8),(L[1],750,1160,790,-8))
@@ -226,4 +231,4 @@ if __name__=='__main__':
         o.save(sys.argv[1],quality=90); sys.exit()
     n=round(TOTAL*FPS); K=16; st=math.ceil(n/K)
     with Pool(4,initializer=init) as p: ps=p.map(chunk,[(k*st,min(n,(k+1)*st),TMP+f'{NAME}_{k:02d}.mp4') for k in range(K)],1)
-    open(TMP+NAME+'.txt','w').write(''.join(f"file '{x}'\n" for x in ps)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',TMP+NAME+'.txt','-i',D+'voice.wav','-map','0:v','-map','1:a','-c:v','copy','-af',f'atempo={SP},'+AF,'-c:a','aac','-b:a','192k','-ar','48000','-t',str(TOTAL),'-movflags','+faststart',sys.argv[1]],check=True); print('done',NAME,TOTAL)
+    open(TMP+NAME+'.txt','w').write(''.join(f"file '{x}'\n" for x in ps)); BIO and __import__('biolink').taps(TMP+NAME+'_tap.wav',TOTAL,LINK,TOTAL-LINK); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',TMP+NAME+'.txt','-i',D+'voice.wav',*(['-i',TMP+NAME+'_tap.wav'] if BIO else []),'-c:v','copy','-filter_complex',f'[1:a]atempo={SP},'+AF+('[v];[2:a]aformat=sample_rates=48000[s];[v][s]amix=2:duration=first:normalize=0[a]' if BIO else '[a]'),'-map','0:v','-map','[a]','-c:a','aac','-b:a','192k','-ar','48000','-t',str(TOTAL),'-movflags','+faststart',sys.argv[1]],check=True); print('done',NAME,TOTAL)

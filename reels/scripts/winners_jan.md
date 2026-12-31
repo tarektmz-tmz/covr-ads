@@ -2,7 +2,7 @@
 Winners = top 3 of each tab in his 30-day dashboard: 5 best Datejust, Turn this bezel, 4 checks, Never buy at retail, 6 lost value, Guide offer (24 Dec), Airport counter.
 AED prices = Shopify 31 Dec 2026: re-check on posting day. USD boutique/market = his approved guide data.
 
-ENDING RULE (Tarek 31 Dec, later): ALL reels end with "link in bio" (not "comment guide"), with the photo he is sending on screen at that moment. Repeats: swap the ending with his existing link-in-bio voice lines (top10_trials), 0 credits.
+ENDING RULE (Tarek 31 Dec, later): ALL reels end with "link in bio" (not "comment guide"), with his two photos as an animation: profile -> tap bio link -> Links (The Rolex Guide lit, Our Website dark) -> tap -> guide page opens (top10_trials/biolink.py, BIO=1 default, 3.8 s). Example sent 31 Dec, waiting for his OK. Repeats: swap the ending with his existing link-in-bio voice lines (top10_trials), 0 credits.
 
 ## Exact recreations
 - Turn this bezel: trial 31 Dec 13:39. Airport: trial 1 Jan 10:37 (both already have the guide).
