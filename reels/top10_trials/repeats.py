@@ -5,12 +5,12 @@ H=os.path.dirname(os.path.abspath(__file__))+'/'; TMP=os.environ.get('TMPD','/tm
 R=dict(
  datejust_top5=('remake_datejust_top5',[(0,45.0)],'best_datejust',"That's why we",None),
  four_checks=('remake_four_checks',[(0,27.55)],'make_you_money_2','If you want to learn',None),
- never_buy_retail_v4=('never_buy_retail_v4',[(0,39.35),(42.75,79.75)],'never_buy_retail','If you want to join','bio.'),
- lost_value_v3=('lost_value_v3',[(0,41.25),(44.55,83.45)],'lost_value','We have a full',None),
- rolex_guide_store_offer=('rolex_guide_store_offer',[(0,20.5)],'ranking_availability','The link is',None),
+ never_buy_retail_v4=('never_buy_retail_v4',[(0,39.35),(42.75,76.78,.04)],'never_buy_retail','And we have a','bio.'),
+ lost_value_v3=('lost_value_v3',[(0,41.22,.05),(44.55,83.38,.05)],'lost_value','We have a full',None),
+ rolex_guide_store_offer=('rolex_guide_store_offer',[(0,20.22,.06)],'ranking_availability','The link is',None),
  top5_first_rolex=('remake_top5_first_rolex',[(0,39.2)],'first_rolex','Start with the',None),
- going_up_v1=('going_up_v1',[(0,46.05),(49.35,88.15)],'always_going_up','The link for',None),
- make_money=('make_money',[(0,51.25)],'pepsi_bezel','Open our profile',None),
+ going_up_v1=('going_up_v1',[(0,46.05),(-49.5,88.12,.05)],'always_going_up','The link for',None),
+ make_money=('make_money',[(0,51.15,.1)],'pepsi_bezel','How Open our',None),
  long_game=('remake_long_game',[(0,64.95)],'lose_money_walk_out','We put the',None))
 def pcm(p,af=None): return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',p,*(['-af',af] if af else []),'-ac','1','-ar','48000','-f','s16le','-']),'<i2').astype('f4')/32768
 def quiet(x,t,r=.25):
@@ -19,7 +19,7 @@ def lufs(p): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',subprocess.run(['ff
 if __name__=='__main__':
     name=sys.argv[1]; f,parts,src,first,last=R[name]; base=P+f+'_reel_9x16.mp4'; os.environ['REEL']=src; sys.argv=['x']
     sp=importlib.util.spec_from_file_location('tp',H+'build.py'); T=importlib.util.module_from_spec(sp); sys.modules['tp']=T; sp.loader.exec_module(T); import biolink
-    t0=T.at(first)-.06; t1=min(T.TOTAL,next(w['e'] for w in T.words if w['w']==last and w['s']>t0)+.12) if last else T.TOTAL; D=max(3.8,t1-t0)
+    t0=T.at(first)-.06; t1=min(T.TOTAL,next(w['e'] for w in T.words if w['w']==last and w['s']>t0)+.12) if last else T.TOTAL; D=t1-t0
     T.LINK=T.GUI=T.REAL=t0; T.TOTAL=t0+D; T.init(); tv=TMP+f'rp_{name}_t.mp4'; n=round(D*30)
     ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-crf','18','-pix_fmt','yuv420p',tv],stdin=subprocess.PIPE)
     for i in range(n): ff.stdin.write(T.frame(t0+i/30).tobytes())
@@ -27,7 +27,7 @@ if __name__=='__main__':
     v=pcm(T.D+'voice.wav',f'atempo={T.SP}')[int(t0*48000):int(t1*48000)]; tail=np.zeros(round(n/30*48000),'f4'); v=v[:len(tail)]; tail[:len(v)]=v; taps=TMP+f'rp_{name}_k.wav'; biolink.taps(taps,D,0,D)
     x=pcm(base); g=lambda a:np.clip(a,-1,1); wr=lambda p,a:(lambda w:(w.setnchannels(1),w.setsampwidth(2),w.setframerate(48000),w.writeframes((g(a)*32767).astype('<i2').tobytes()),w.close()))(wave.open(p,'wb'))
     wr(TMP+f'rp_{name}_v.wav',tail); gb=10**((-19-lufs(base))/20); gt=10**((-19-lufs(TMP+f'rp_{name}_v.wav'))/20); k=pcm(taps); k=np.pad(k,(0,max(0,len(tail)-len(k))))[:len(tail)]
-    pp=[(0 if a==0 else quiet(x,a),quiet(x,b)) for a,b in parts]; print(name,pp,'tail',round(D,2),'gain',round(gb,2),round(gt,2)); au=[]
+    pp=[(0 if a==0 else -a if a<0 else quiet(x,a),quiet(x,b,*r)) for a,b,*r in parts]; print(name,pp,'tail',round(D,2),'gain',round(gb,2),round(gt,2)); au=[]
     for a,b in pp: y=x[round(a*48000):round(b*48000)].copy()*gb; m=240; y[:m]*=np.linspace(0,1,m) if a else 1; y[-m:]*=np.linspace(1,0,m); au.append(y)
     wr(TMP+f'rp_{name}_a.wav',np.tanh(np.concatenate(au+[tail*gt+k])*.98))
     fc=''.join(f'[0:v]trim=start_frame={round(a*30)}:end_frame={round(b*30)},setpts=PTS-STARTPTS,fps=30,format=yuv420p,setsar=1[p{i}];' for i,(a,b) in enumerate(pp))+'[1:v]setsar=1,format=yuv420p[z];'+''.join(f'[p{i}]' for i in range(len(pp)))+f'[z]concat=n={len(pp)+1}:v=1:a=0[o]'
