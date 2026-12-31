@@ -602,8 +602,9 @@
       {
         "name": "ranking_availability",
         "slot": "31 Dec 10:37",
-        "status": "scheduled",
-        "media_id": null
+        "status": "posted",
+        "media_id": "18200761564394847",
+        "posted": "31 Dec 10:38 Dubai"
       },
       {
         "name": "pepsi_bezel",
