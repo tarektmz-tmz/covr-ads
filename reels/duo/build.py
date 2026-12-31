@@ -54,7 +54,7 @@ def paper():
     return c
 def rchart(cv,a,t0):
     """value line: flat in the shop, falls at the door"""
-    o=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(o); x0,x1,xd=150,930,520; f=lambda x:1000 if x<xd else 1000+300*(1-math.exp(-(x-xd)/105)); u=e(cl(a/.5))*.47+(.53*cl((t0)/.55) if t0>0 else 0); X=x0+(x1-x0)*min(1,u)
+    o=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(o); x0,x1,xd=150,930,520; f=lambda x:1000 if x<xd else 1000+(165 if AV else 300)*(1-math.exp(-(x-xd)/105)); u=e(cl(a/.5))*.47+(.53*cl((t0)/.55) if t0>0 else 0); X=x0+(x1-x0)*min(1,u)
     P=[(x,f(x)) for x in range(x0,int(X)+1,4)]
     if len(P)>1: d.polygon(P+[(P[-1][0],1390),(x0,1390)],fill=(232,26,34,70) if t0>0 else (20,176,92,70)); G=[p for p in P if p[0]<=xd]; B=[p for p in P if p[0]>=xd]; d.line(G,fill=(52,226,120,255),width=16,joint='curve'); len(B)>1 and d.line(B,fill=(255,60,66,255),width=16,joint='curve'); d.ellipse((P[-1][0]-20,P[-1][1]-20,P[-1][0]+20,P[-1][1]+20),fill=WHITE+(255,),outline=(232,26,34,255) if t0>0 else (20,176,92,255),width=8)
     for y in range(860,1390,40): d.line((xd,y,xd,y+22),fill=(255,255,255,210),width=6)
@@ -74,22 +74,23 @@ def drop(cv,t):
     a=t-T.ST[1]; w=t-at('walk out')-.25; k=t-at('drops')+.05; sh=16*math.exp(-k*8)*math.sin(k*55) if k>0 else 0; flash(cv,HOT,k,170); paste(cv,A['h2'],MID+sh,540,e(a/.2),.85+.15*back(a/.28)); rchart(cv,a+.2,k); pop(cv,A['door'],520,820,w+.2); 
     if k>0: N.slam(cv,A['drop'],720,970,at('drops')+.1,t,6)
 def sold(cv,t):
-    a=t-T.ST[2]; k=t-at('They did not')+.05; paste(cv,A['mw'],330,1070,e((a-.1)/.3),1.0); N.swing(cv,A['tag'],775,790,at('loses value')-.1,t,0); paste(cv,A['h3'],MID,540,e(a/.2),.85+.15*back(a/.28)); pop(cv,A['kn'],775,1240,t-at('in the market')+.05); pop(cv,A['dk'],775,1375,k)
-    if k>0: N.tapes(cv,t,((1478,1,-2),),e(k/.2))
+    a=t-T.ST[2]; k=t-at('They did not')+.05; paste(cv,A['mw'],330,1010 if AV else 1070,e((a-.1)/.3),.88 if AV else 1.0); N.swing(cv,A['tag'],775,790,at('loses value')-.1,t,0); paste(cv,A['h3'],MID,540,e(a/.2),.85+.15*back(a/.28)); pop(cv,A['kn'],*((335,1270) if AV else (775,1240)),t-at('in the market')+.05); pop(cv,A['dk'],*((335,1385) if AV else (775,1375)),k)
+    if k>0 and not AV: N.tapes(cv,t,((1478,1,-2),),e(k/.2))
 # ---------------- shared ending
 def real(cv,t):
     d=t-REAL; board(cv,t); cv.alpha_composite(Image.new('RGBA',(W,H),(4,12,14,int(205*e(d/.25)))));k=t-at('We are real')+.05; pop(cv,A['how'],MID,560,d); pop(cv,A['real'],MID,850,k); pop(cv,A['k1'],MID,1150,t-at('We know what')+.05); pop(cv,A['k2'],MID,1320,t-at('and what loses')+.05)
 def guide(cv,t):
-    d=t-GUI; q=e(d/.35); paste(cv,A['gt'],MID-(1-q)*900,480,q); paste(cv,T.laptop(d),MID+(1-q)*900,905,q,.88); [pop(cv,A[k],MID,y,t-at(p)+.05) for k,y,p in A['gp']]; pop(cv,A['first'],MID,1330,(t-at('for the first')+.05) if t<at(A['gp'][0][2])-.05 else -1)
+    d=t-GUI; q=e(d/.35); paste(cv,A['gt'],MID-(1-q)*900,480,q); paste(cv,T.laptop(d),MID+(1-q)*900,905,q,.88); [pop(cv,A[k],LX,y,t-at(p)+.05) for k,y,p in A['gp']]; pop(cv,A['first'],LX,1330,(t-at('for the first')+.05) if t<at(A['gp'][0][2])-.05 else -1)
 def comment(cv,t):
-    d=t-CMT; paste(cv,A['cm'],MID,600,e(d/.2),.85+.15*back(d/.28)); paste(cv,N.cbox(d),MID,1010,e((d-.05)/.2)); a=t-at('and we will')+.05; pop(cv,A['sent'],MID,1250,a,1+.02*math.sin(a*6))
-AV=os.environ.get('AVATAR')   # folder with cut-out frames (00000.png.., 30 fps): Tarek 31 Dec: only in the hook, small and faded in the corner, Rolex store behind. No face at the end, cut right after "link"
+    d=t-CMT; paste(cv,A['cm'],MID,600,e(d/.2),.85+.15*back(d/.28)); paste(cv,N.cbox(d),MID,1010,e((d-.05)/.2)); a=t-at('and we will')+.05; pop(cv,A['sent'],LX,1250,a,1+.02*math.sin(a*6))
+AV=os.environ.get('AVATAR')   # folder with cut-out frames (00000.png.., 30 fps): Tarek 31 Dec: small, faded in the corner for the whole video, Rolex store behind, cut right after "link"
+LX,PW=(375,560) if AV else (MID,840)   # labels sit left of him
 if not ML: TOTAL=round(T.words[-1]['e']+.25,2)
 def corner(cv,t):
     n=min(len(os.listdir(AV))-1,int(t*FPS)); im=Image.open(f'{AV}/{n:05d}.png'); im.putalpha(im.getchannel('A').point(lambda v:int(v*.93))); im=im.resize((round(im.width*.84),round(im.height*.84)),Image.LANCZOS); paste(cv,im,W-im.width/2+5,1170+im.height/2,1)
 def init():
     T.init(); N.T.b.A.setdefault('awc',None); N.A['dg']={c:N.digit(c) for c in '0267'}; A['night']=Image.new('RGBA',(W,H),(4,12,14,215 if ML else 175))
-    A['cm']=T.head('WANT THE LIST?','COMMENT "GUIDE"',GREEN); A['sent']=T.pill('WE SEND YOU THE LINK',LIME,WHITE,72,118); A['first']=T.pill('FOR THE FIRST TIME',YEL,INK,76,118)
+    A['cm']=T.head('WANT THE LIST?','COMMENT "GUIDE"',GREEN); A['sent']=T.pill('WE SEND YOU THE LINK',LIME,WHITE,72,118,PW); A['first']=T.pill('FOR THE FIRST TIME',YEL,INK,76,118,PW)
     if ML:
         A['sh0']=title('MAKES YOU','MONEY',(52,226,120)); A['sh1']=title('MAKES YOU','LOSE MONEY',(255,64,70))
         A['mg'],A['mr']=blur('skygreen',620,13),blur('lv3_explorer_224270',620,13); A['ag'],A['ar']=arrow(LIME,1),arrow(HOT,0); A['up'],A['dn']=arrow(LIME,1,.36),arrow(HOT,0,.36)
@@ -103,14 +104,14 @@ def init():
         A['rh']=T.head('MY NEW YEAR','RESOLUTION',GREEN); A['paper']=paper(); A['l1']=fit('Never buy a watch',780,104,INK); A['l2']=fit('that loses money',780,104,HOT); A['ok']=T.pill('START 2027 RIGHT',YEL,INK,84,130); A['mw']=blur('lv3_explorer_224270',760,16); A['bag']=bag()
         A['h1']=T.head('THEY BUY THE FIRST ROLEX','THE BOUTIQUE OFFERS',GREEN); A['h2']=T.head('THE MOMENT YOU WALK OUT','IT DROPS',HOT); A['h3']=T.head('THEY WERE SOLD A WATCH','THAT LOSES VALUE',HOT); A['door']=T.pill('BOUTIQUE DOOR',WHITE,INK,48,84,380); A['drop']=N.word('DROPS',HOT,400)
         A['tag']=N.tag('THIS WATCH','LOSES VALUE',HOT); A['kn']=T.pill('THE MARKET KNOWS',WHITE,INK,54,100,390); A['dk']=T.pill('THEY DID NOT',HOT,WHITE,60,106,390)
-        A['ga']=T.pill('BUY THE RIGHT WATCH',LIME,WHITE,72,104,840); A['gb']=T.pill('UNDERSTAND THE MARKET',LIME,WHITE,72,104,840); A['gp']=[('ga',1322,'To buy the right'),('gb',1430,'to understand')]
+        A['ga']=T.pill('BUY THE RIGHT WATCH',LIME,WHITE,72,104,PW); A['gb']=T.pill('UNDERSTAND THE MARKET',LIME,WHITE,72,104,PW); A['gp']=[('ga',1322,'To buy the right'),('gb',1430,'to understand')]
 def frame(t):
     cv=T.bg(t).convert('RGBA'); cv.alpha_composite(A['night'])
     if t>=CMT: comment(cv,t)
     elif t>=GUI: guide(cv,t)
     elif ML: board(cv,t) if t<REAL else real(cv,t)
     else: rhook(cv,t) if t<T.ST[0] else buy(cv,t) if t<T.ST[1] else drop(cv,t) if t<T.ST[2] else sold(cv,t)
-    if AV and t<T.ST[0]: corner(cv,t)
+    if AV: corner(cv,t)
     paste(cv,A['plq'],MID,316); T.caption(cv,t); paste(cv,T.b.A['awc'],MID,1735); return cv.convert('RGB')
 def cover(out):
     cv=T.bgl(T.BGN[0]).filter(ImageFilter.GaussianBlur(22)); a=(cv.width-W)//2; c=(cv.height-H)//2; cv=cv.crop((a,c,a+W,c+H)).convert('RGBA'); cv.alpha_composite(A['night'])
