@@ -359,3 +359,7 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 
 ## Update 30 Dec 2026 (guide reply wording)
 - Guide comments (GUIDE / ROLEX / LIST / NEXT / Link) now get: "@username Just sent you the link in your DMs! 📥 Check your hidden messages too." Tarek still sends the DMs himself: always give him the usernames.
+
+## Update 31 Dec 2026 (reel endings + avatar size)
+- Reels cut right after the last spoken word ("...we will send you the link"). No pause or held screen at the end (top10_trials/build.py TAIL=.25).
+- Avatar is never full screen: small, faded cut-out in the bottom corner with a Rolex store background behind, as usual. No face at the end.

@@ -66,7 +66,7 @@ def rhook(cv,t):
         paste(cv,A['paper'],MID,870+(1-q)*600,q)
         for k,y,p in (('l1',705+85,'Never'),('l2',705+225,'that loses')):
             n=cl((t-at(p)+.05)/.55); im=A[k]; c=im.crop((0,0,max(1,round(im.width*n)),im.height)); cv.alpha_composite(c,(round(MID-390),round(y+50-im.height/2+20)))
-        a=t-at('again')-.1; pop(cv,A['ok'],MID,1290,a)
+        a=t-at('again')-.1; AV or pop(cv,A['ok'],MID,1290,a)
 def buy(cv,t):
     a=t-T.ST[0]; q=e((a-.1)/.5); f=cl((t-at('boutique')+.1)/.45); y=1000+330*f*f; paste(cv,A['h1'],MID,540,e(a/.2),.85+.15*back(a/.28)); paste(cv,A['mw'],MID,y,q,.82-.22*f); 
     o=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(o); w=e((t-at('first Rolex'))/.3); by=1230+(1-w)*700; d.arc((MID-120,by-400,MID+120,by-150),180,360,fill=(214,178,96,255),width=12); cv.alpha_composite(o); paste(cv,A['bag'],MID,by)
@@ -83,22 +83,10 @@ def guide(cv,t):
     d=t-GUI; q=e(d/.35); paste(cv,A['gt'],MID-(1-q)*900,480,q); paste(cv,T.laptop(d),MID+(1-q)*900,905,q,.88); [pop(cv,A[k],MID,y,t-at(p)+.05) for k,y,p in A['gp']]; pop(cv,A['first'],MID,1330,(t-at('for the first')+.05) if t<at(A['gp'][0][2])-.05 else -1)
 def comment(cv,t):
     d=t-CMT; paste(cv,A['cm'],MID,600,e(d/.2),.85+.15*back(d/.28)); paste(cv,N.cbox(d),MID,1010,e((d-.05)/.2)); a=t-at('and we will')+.05; pop(cv,A['sent'],MID,1250,a,1+.02*math.sin(a*6))
-AV=os.environ.get('AVATAR')   # folder with the avatar frames (0001.jpg.., 30 fps, same timing as the voice): he is full screen in the hook and at the end
-if AV: TOTAL=27.2
-def avatar(t):
-    n=max(1,min(len(os.listdir(AV)),1+int(t*FPS))); return Image.open(f'{AV}/{n:04d}.jpg').convert('RGBA')
-def ahook(cv,t):
-    f=Image.new('RGBA',(W,H)); N.fire(f,.4,t,.34); f.putalpha(Image.composite(Image.new('L',(W,H)),f.getchannel('A'),A['face'])); cv.alpha_composite(f); q=e((t-(at('Never')-.2))/.25)   # fireworks stay behind his head
-    if q<1:
-        paste(cv,A['rs'],MID,1130,1-q); [paste(cv,N.A['dg'][k],MID+(i-1.5)*165,1360,1-q,.72) for i,k in enumerate('2027')] if t>.75 else ahookyear(cv,t)
-    if q>0:
-        paste(cv,A['strip'],MID,1295+(1-q)*400,q)
-        for k,y,p in (('l1',1230,'Never'),('l2',1360,'that loses')): n=cl((t-at(p)+.05)/.5); im=A[k]; cv.alpha_composite(im.crop((0,0,max(1,round(im.width*n)),im.height)),(round(MID-im.width/2),round(y-im.height/2)))
-def ahookyear(cv,t):
-    for i in range(4):
-        o,n='2026'[i],'2027'[i]; q=cl((t-.35)/.35); im=N.A['dg'][o if q<.5 else n]; k=1 if o==n else max(.03,abs(math.cos(math.pi*q))); paste(cv,im.resize((round(im.width*.72),max(6,round(im.height*.72*k))),Image.BILINEAR),MID+(i-1.5)*165,1360)
-def aend(cv,t):
-    d=t-CMT; pop(cv,A['cg'],MID,1120,d+.05); paste(cv,N.cbox(d),MID,1285,e((d-.05)/.2),.95); pop(cv,A['sent'],MID,1450,t-at('and we will')+.05,.9)
+AV=os.environ.get('AVATAR')   # folder with cut-out frames (00000.png.., 30 fps): Tarek 31 Dec: only in the hook, small and faded in the corner, Rolex store behind. No face at the end, cut right after "link"
+if not ML: TOTAL=round(T.words[-1]['e']+.25,2)
+def corner(cv,t):
+    n=min(len(os.listdir(AV))-1,int(t*FPS)); im=Image.open(f'{AV}/{n:05d}.png'); im.putalpha(im.getchannel('A').point(lambda v:int(v*.93))); im=im.resize((round(im.width*.84),round(im.height*.84)),Image.LANCZOS); paste(cv,im,W-im.width/2+5,1170+im.height/2,1)
 def init():
     T.init(); N.T.b.A.setdefault('awc',None); N.A['dg']={c:N.digit(c) for c in '0267'}; A['night']=Image.new('RGBA',(W,H),(4,12,14,215 if ML else 175))
     A['cm']=T.head('WANT THE LIST?','COMMENT "GUIDE"',GREEN); A['sent']=T.pill('WE SEND YOU THE LINK',LIME,WHITE,72,118); A['first']=T.pill('FOR THE FIRST TIME',YEL,INK,76,118)
@@ -112,20 +100,17 @@ def init():
         A['how']=T.pill('HOW DO WE KNOW THIS?',YEL,INK,92,140,880); A['k1']=T.pill('WHAT MAKES YOU MONEY',LIME,WHITE,80,126,880); A['k2']=T.pill('WHAT MAKES YOU LOSE',HOT,WHITE,80,126,880)
         A['ga']=T.pill('AVOID LOSING MONEY',HOT,WHITE,72,112,840); A['gb']=T.pill('MAKE MONEY WITH WATCHES',LIME,WHITE,72,112,840); A['gp']=[('ga',1330,'how to avoid'),('gb',1455,'how to make money')]
     else:
-        m=Image.new('L',(W//4,H//4)); ImageDraw.Draw(m).ellipse((66,40,214,280),fill=255); ImageDraw.Draw(m).rectangle((0,255,270,480),fill=255); A['face']=m.filter(ImageFilter.GaussianBlur(5)).resize((W,H))
-        A['rs']=T.pill('MY RESOLUTION',YEL,INK,104,150,840); A['strip']=box(900,300,(250,247,240,255),26); A['cg']=T.pill('COMMENT "GUIDE"',YEL,INK,96,140,840); g=Image.new('L',(1,H)); [g.putpixel((0,y),int(170*cl((y-950)/500))) for y in range(H)]; A['foot']=Image.new('RGBA',(W,H),(4,12,14,255)); A['foot'].putalpha(g.resize((W,H)))
         A['rh']=T.head('MY NEW YEAR','RESOLUTION',GREEN); A['paper']=paper(); A['l1']=fit('Never buy a watch',780,104,INK); A['l2']=fit('that loses money',780,104,HOT); A['ok']=T.pill('START 2027 RIGHT',YEL,INK,84,130); A['mw']=blur('lv3_explorer_224270',760,16); A['bag']=bag()
         A['h1']=T.head('THEY BUY THE FIRST ROLEX','THE BOUTIQUE OFFERS',GREEN); A['h2']=T.head('THE MOMENT YOU WALK OUT','IT DROPS',HOT); A['h3']=T.head('THEY WERE SOLD A WATCH','THAT LOSES VALUE',HOT); A['door']=T.pill('BOUTIQUE DOOR',WHITE,INK,48,84,380); A['drop']=N.word('DROPS',HOT,400)
         A['tag']=N.tag('THIS WATCH','LOSES VALUE',HOT); A['kn']=T.pill('THE MARKET KNOWS',WHITE,INK,54,100,390); A['dk']=T.pill('THEY DID NOT',HOT,WHITE,60,106,390)
         A['ga']=T.pill('BUY THE RIGHT WATCH',LIME,WHITE,72,104,840); A['gb']=T.pill('UNDERSTAND THE MARKET',LIME,WHITE,72,104,840); A['gp']=[('ga',1322,'To buy the right'),('gb',1430,'to understand')]
 def frame(t):
     cv=T.bg(t).convert('RGBA'); cv.alpha_composite(A['night'])
-    if AV and (t<T.ST[0] or t>=CMT):
-        z=1+.03*cl((t if t<T.ST[0] else t-CMT)/4); im=avatar(t); w,h=W/z,H/z; cv=im.resize((W,H),Image.BILINEAR,box=((W-w)/2,(H-h)/3,(W+w)/2,(H-h)/3+h)); cv.alpha_composite(A['foot']); (ahook if t<T.ST[0] else aend)(cv,t); T.caption(cv,t); paste(cv,T.b.A['awc'],MID,1735); return cv.convert('RGB')
     if t>=CMT: comment(cv,t)
     elif t>=GUI: guide(cv,t)
     elif ML: board(cv,t) if t<REAL else real(cv,t)
     else: rhook(cv,t) if t<T.ST[0] else buy(cv,t) if t<T.ST[1] else drop(cv,t) if t<T.ST[2] else sold(cv,t)
+    if AV and t<T.ST[0]: corner(cv,t)
     paste(cv,A['plq'],MID,316); T.caption(cv,t); paste(cv,T.b.A['awc'],MID,1735); return cv.convert('RGB')
 def cover(out):
     cv=T.bgl(T.BGN[0]).filter(ImageFilter.GaussianBlur(22)); a=(cv.width-W)//2; c=(cv.height-H)//2; cv=cv.crop((a,c,a+W,c+H)).convert('RGBA'); cv.alpha_composite(A['night'])

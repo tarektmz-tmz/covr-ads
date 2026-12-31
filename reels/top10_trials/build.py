@@ -7,7 +7,8 @@ HERE=os.path.dirname(os.path.abspath(__file__))+'/'; LV=HERE+'../lost_value_reel
 sp=importlib.util.spec_from_file_location('lv',LV+'build.py'); b=importlib.util.module_from_spec(sp); sp.loader.exec_module(b)
 from reels import REELS, BGS
 NAME=os.environ['REEL']; C=REELS[NAME]; D=HERE+NAME+'/'
-W,H,FPS=1080,1920,30; MID=W/2; OFF=.12; SP=float(os.environ.get('SP','1.10')); words=[dict(w=x['w'],s=(x['s']-OFF)/SP,e=(x['e']-OFF)/SP) for x in json.load(open(D+'words.json'))]; TOTAL=round(words[-1]['e']+2.6,2); AF=os.environ.get('AF','volume=-1.0dB,alimiter=limit=0.9:level=false,apad')
+W,H,FPS=1080,1920,30; MID=W/2; OFF=.12; SP=float(os.environ.get('SP','1.10')); words=[dict(w=x['w'],s=(x['s']-OFF)/SP,e=(x['e']-OFF)/SP) for x in json.load(open(D+'words.json'))]; TOTAL=round(words[-1]['e']+float(os.environ.get('TAIL','.25')),2)   # Tarek 31 Dec: no pause at the end, cut right after the last word
+AF=os.environ.get('AF','volume=-1.0dB,alimiter=limit=0.9:level=false,apad')
 cln=lambda x:re.sub(r"[^a-z0-9%']",'',x.lower())
 def at(p):
     """'phrase' or 'phrase#2' (second time it is said)"""
