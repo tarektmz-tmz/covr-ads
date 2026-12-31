@@ -1,6 +1,194 @@
 {
+  "REEL_SPACING": "Tarek 31 Dec 2026: slow down, at least 5 HOURS between any two reels, trials + normal counted together, on all platforms. Slots (Dubai): 10:17, 15:27, 20:37, max 3 a day. A new reel takes the next FREE slot at the end of reel_schedule, never an extra slot. Card (image) 17:37 and stories 12:17 stay.",
+  "reel_schedule": [
+    {
+      "date": "2027-01-01",
+      "time": "10:17",
+      "name": "trial_best_datejust",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "15:27",
+      "name": "trial_airport",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "20:37",
+      "name": "remake_sky_dweller_bezel",
+      "kind": "normal"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "10:17",
+      "name": "trial_first_rolex",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:27",
+      "name": "trial_daydate5",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "20:37",
+      "name": "nautilus5",
+      "kind": "normal"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "10:17",
+      "name": "bio_never_buy_retail_v4",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "15:27",
+      "name": "bio_rolex_guide_store_offer",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "20:37",
+      "name": "datejust_box_papers",
+      "kind": "normal"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "10:17",
+      "name": "trial_five_tests",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "15:27",
+      "name": "trial_daydate_retail",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "20:37",
+      "name": "remake_ranking_12_tier_list",
+      "kind": "normal"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "10:17",
+      "name": "trial_dealer4",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "15:27",
+      "name": "trial_rosegold5",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "20:37",
+      "name": "remake_pepsi_bezel",
+      "kind": "normal"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "10:17",
+      "name": "bio_datejust_top5",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "15:27",
+      "name": "bio_lost_value_v3",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "20:37",
+      "name": "trial_sub_bezel",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "10:17",
+      "name": "trial_boarding2",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "15:27",
+      "name": "trial_worth_wait",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "20:37",
+      "name": "bio_four_checks",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-08",
+      "time": "10:17",
+      "name": "bio_top5_first_rolex",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-08",
+      "time": "15:27",
+      "name": "trial_wrong_metal",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-08",
+      "time": "20:37",
+      "name": "bio_going_up_v1",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-09",
+      "time": "10:17",
+      "name": "bio_make_money",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-09",
+      "time": "15:27",
+      "name": "bio_long_game",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-09",
+      "time": "20:37",
+      "name": "again_lose_money_walk_out",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "10:17",
+      "name": "again_never_buy_retail",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "15:27",
+      "name": "again_make_you_money_2",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "20:37",
+      "name": "again_lost_value",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-11",
+      "time": "10:17",
+      "name": "again_always_going_up",
+      "kind": "trial"
+    }
+  ],
   "CROSSPOST_ALL": "Tarek 31 Dec 2026: Metricool upgraded. EVERY reel (normal AND trial, duplicates fine) goes to Instagram + TikTok + YouTube Shorts + Threads. Steps: reels/POSTING.md, helper reels/crosspost.py NAME. Cards: Instagram + Threads + TikTok. If a cross-post fails with \"account limit\": tell Tarek, add to metricool_backlog.",
-  "FACE_PAUSED_30DEC_TO_3JAN": "READ FIRST, overrides the grid routine for 30 Dec to 5 Jan (Tarek approved the plan 30 Dec). Card 17:37 goes out every day even if Knowledge or Face is empty. 'PAUSED' = that slot posts NOTHING and is not 'missing'. 30 + 31 Dec: 19:37 nothing (a trial goes out), 21:37 posts the KNOWLEDGE reel (30 Dec patek_japan_part1_v2, 31 Dec datejust_box_papers), Face PAUSED. 1 Jan: 19:37 remake_sky_dweller_bezel, 21:37 nothing. 2 Jan: 19:37 nautilus5 (normal reel), 21:37 nothing. 3 Jan: 19:37 nothing (repeat trial goes out by its own task), 21:37 nothing. 4 Jan: 19:37 nothing, 21:37 FACE remake_ranking_12_tier_list. 5 Jan: 19:37 nothing, 21:37 FACE remake_pepsi_bezel (four_checks goes out as a trial 4 Jan). Trials are in trials_jan (own tasks).",
   "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
   "availability": {
     "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
@@ -272,9 +460,7 @@
   "face_order_note": "23 Dec: ordered by views of the original (double down). Airport remake: 75K views in its first day.",
   "today": {
     "date": "2026-12-31",
-    "card": "04_offshore_26238st",
-    "knowledge": "datejust_box_papers (21:37, NOT 19:37)",
-    "face": "PAUSED"
+    "note": "No more reels today (5 h rule)."
   },
   "plan_to_15_jan": {
     "made": "2026-12-25 (moved: feed restarts Sunday 27 Dec)",
@@ -495,7 +681,8 @@
         "face_status": "HeyGen"
       }
     ],
-    "face_note": "29 Dec: the old remakes of pepsi_bezel, ranking_availability, datejust, first Rolex, never buy retail and always going up have new trial versions: do not post the old ones as well. Free finished Face reels after 3 Jan: remake_four_checks, remake_long_game, remake_ranking_12_tier_list."
+    "face_note": "29 Dec: the old remakes of pepsi_bezel, ranking_availability, datejust, first Rolex, never buy retail and always going up have new trial versions: do not post the old ones as well. Free finished Face reels after 3 Jan: remake_four_checks, remake_long_game, remake_ranking_12_tier_list.",
+    "superseded": "31 Dec: reel times and dates come from reel_schedule. This list is only ideas for reels to build next."
   },
   "RESCHEDULED": "25 Dec, Tarek: 'dont post anything today only stories, everything else reschedule till Sunday, start again the normal reels and posts'. Feed restarts Sunday 27 Dec per plan_to_15_jan; stories + comments run every day (cron normal). Grid routine trig_01VY2ysgtX2f8RGaBAXGppTu has a cron that skips days 25 and 26: from 27 Dec put the plain daily cron back (37 17,19,21 * * *). Tarek is finishing a new reel himself (course/guide push): post it when he sends it and says so. GUIDE commenters: list to Tarek, reply 'Just sent you the link in your DMs' only after he confirms. [27 Dec: plain daily cron restored, feed restarted.]",
   "posted_outside_grid": [
@@ -597,19 +784,19 @@
       },
       {
         "name": "best_datejust",
-        "slot": "31 Dec 19:41",
+        "slot": "1 Jan 10:17",
         "status": "scheduled",
         "media_id": null
       },
       {
         "name": "airport",
-        "slot": "1 Jan 10:37",
+        "slot": "1 Jan 15:27",
         "status": "scheduled",
         "media_id": null
       },
       {
         "name": "first_rolex",
-        "slot": "1 Jan 13:39",
+        "slot": "2 Jan 10:17",
         "status": "scheduled",
         "media_id": null
       }
@@ -725,133 +912,133 @@
     "items": [
       {
         "name": "trial_daydate5",
-        "slot": "2 Jan 10:37",
+        "slot": "2 Jan 15:27",
         "trigger": "trig_012h7z1QztcUR7ZttEsV9vzd",
         "status": "scheduled"
       },
       {
         "name": "bio_datejust_top5",
-        "slot": "2 Jan 13:37",
+        "slot": "6 Jan 10:17",
         "trigger": "trig_01KBjFL33pAaHHT3c2UMotJR",
         "status": "scheduled"
       },
       {
         "name": "bio_never_buy_retail_v4",
-        "slot": "3 Jan 10:37",
+        "slot": "3 Jan 10:17",
         "trigger": "trig_018mtugGuXEb4Rre9RDj8b8p",
         "status": "scheduled"
       },
       {
         "name": "trial_daydate_retail",
-        "slot": "3 Jan 13:37",
+        "slot": "4 Jan 15:27",
         "trigger": "trig_01Jhj7g42PYH8M5E8QmrJGsb",
         "status": "scheduled"
       },
       {
         "name": "bio_rolex_guide_store_offer",
-        "slot": "3 Jan 19:37",
+        "slot": "3 Jan 15:27",
         "trigger": "trig_01FSNvYNNLz6Me6Up42eLndn",
         "status": "scheduled"
       },
       {
         "name": "bio_four_checks",
-        "slot": "4 Jan 10:37",
+        "slot": "7 Jan 20:37",
         "trigger": "trig_01GwPqaj9MoWQjgtJ19mWyiE",
         "status": "scheduled"
       },
       {
         "name": "trial_dealer4",
-        "slot": "4 Jan 13:37",
+        "slot": "5 Jan 10:17",
         "trigger": "trig_01FttqCAnChLPDxtmHE33291",
         "status": "scheduled"
       },
       {
         "name": "trial_sub_bezel",
-        "slot": "5 Jan 10:37",
+        "slot": "6 Jan 20:37",
         "trigger": "trig_01RAP8mp82xuMGhWTCeSFH4f",
         "status": "scheduled"
       },
       {
         "name": "trial_rosegold5",
-        "slot": "5 Jan 13:37",
+        "slot": "5 Jan 15:27",
         "trigger": "trig_012wgvk616BqNb1kGLjfazNR",
         "status": "scheduled"
       },
       {
         "name": "bio_lost_value_v3",
-        "slot": "6 Jan 10:37",
+        "slot": "6 Jan 15:27",
         "trigger": "trig_01JzFTZPu4tuFYt9a97xei29",
         "status": "scheduled"
       },
       {
         "name": "trial_wrong_metal",
-        "slot": "6 Jan 13:37",
+        "slot": "8 Jan 15:27",
         "trigger": "trig_01HpFiAnrsZeJPAebZtwaSZ3",
         "status": "scheduled"
       },
       {
         "name": "trial_boarding2",
-        "slot": "7 Jan 10:37",
+        "slot": "7 Jan 10:17",
         "trigger": "trig_01CkPZHBJXpWJXAeuicVUW9N",
         "status": "scheduled"
       },
       {
         "name": "trial_worth_wait",
-        "slot": "7 Jan 13:37",
+        "slot": "7 Jan 15:27",
         "trigger": "trig_01VTVHmVYErSQFNj8v9qX8DH",
         "status": "scheduled"
       },
       {
         "name": "bio_top5_first_rolex",
-        "slot": "8 Jan 10:37",
+        "slot": "8 Jan 10:17",
         "trigger": "trig_01Voet6Pyzp7GgLxTyDZ3pf6",
         "status": "scheduled"
       },
       {
         "name": "bio_going_up_v1",
-        "slot": "8 Jan 13:37",
+        "slot": "8 Jan 20:37",
         "trigger": "trig_01HPNTJHBaCsnpBWkvWBFPuq",
         "status": "scheduled"
       },
       {
         "name": "bio_make_money",
-        "slot": "9 Jan 10:37",
+        "slot": "9 Jan 10:17",
         "trigger": "trig_01TGP2241uDJWiHFBppQG7rF",
         "status": "scheduled"
       },
       {
         "name": "bio_long_game",
-        "slot": "9 Jan 13:37",
+        "slot": "9 Jan 15:27",
         "trigger": "trig_011yQSULbdjtCUBn96K3wQxv",
         "status": "scheduled"
       },
       {
         "name": "again_lose_money_walk_out",
-        "slot": "10 Jan 10:37",
+        "slot": "9 Jan 20:37",
         "trigger": "trig_01JHDU3jDt3ApN9PmdqcTP9k",
         "status": "scheduled"
       },
       {
         "name": "again_make_you_money_2",
-        "slot": "10 Jan 13:37",
+        "slot": "10 Jan 15:27",
         "trigger": "trig_017Cnts226DQekmEgoGeou7S",
         "status": "scheduled"
       },
       {
         "name": "again_never_buy_retail",
-        "slot": "11 Jan 10:37",
+        "slot": "10 Jan 10:17",
         "trigger": "trig_01Wa3arMwxuu59NgsqMUhEDX",
         "status": "scheduled"
       },
       {
         "name": "again_lost_value",
-        "slot": "11 Jan 13:37",
+        "slot": "10 Jan 20:37",
         "trigger": "trig_01SanBVR1wFcquYpHdophkK8",
         "status": "scheduled"
       },
       {
         "name": "again_always_going_up",
-        "slot": "12 Jan 10:37",
+        "slot": "11 Jan 10:17",
         "trigger": "trig_01TofvvwHf7czA4YPWGQhaj7",
         "status": "scheduled"
       }
@@ -875,7 +1062,7 @@
       }
     },
     "trial": {
-      "slot": "1 Jan 16:37",
+      "slot": "4 Jan 10:17",
       "trigger": "trig_01GRmKaAhUk23TPRNGk1P7AQ",
       "files": "trial_five_tests_*",
       "status": "scheduled, trial with guide"

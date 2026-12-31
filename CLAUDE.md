@@ -378,3 +378,6 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 ## Update 31 Dec 2026 (all reels on 4 places again)
 - Tarek upgraded Metricool. EVERY reel, normal AND trial, goes to Instagram + TikTok + YouTube Shorts + Threads, even if it is a duplicate. Replaces "No Metricool" and "trials are not cross-posted". Steps: reels/POSTING.md; helper: reels/crosspost.py NAME. Cards: Instagram + Threads + TikTok. Stories: Instagram only.
 - Posts missed 23 to 31 Dec are listed in reels/grid_queue.json, metricool_backlog (send only if he says so).
+
+## Update 31 Dec 2026 (5 hours between reels)
+- Tarek: slow down. At least 5 HOURS between any two reels, trials and normal reels counted together, on all platforms. Replaces every older pace rule (3 a day at 2 h, 4 h gaps, sets of 3). Slots (Dubai): 10:17, 15:27, 20:37. Full list: reel_schedule in reels/grid_queue.json (1 to 11 Jan). New reels take the next free slot at the end. Card 17:37 and stories 12:17 unchanged.
