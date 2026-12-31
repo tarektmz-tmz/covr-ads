@@ -55,4 +55,47 @@ datejust5b=dict(sp=1.0,off=0,title=[ln('THE 5 BEST'),ln('ROLEX DATEJUST',M),ln('
  dict(n=3,at='Number three',w=['mint'],name=nm('DATEJUST 41','MINT GREEN DIAL'),spec='Steel & white gold  ·  Fluted bezel  ·  Ref. 126334',pills=[('aed','68,500',68500)]),
  dict(n=2,at='Number two',w=['dj_wimbtt'],name=nm('DATEJUST 41','WIMBLEDON TWO-TONE'),spec='Steel & yellow gold  ·  Fluted bezel  ·  Ref. 126333',pills=[('aed','76,000',76000)]),
  dict(n=1,at='And number one',w=['dj_choc'],name=nm('DATEJUST 41','CHOCOLATE DIAMOND DIAL'),spec='Steel & Everose gold  ·  Fluted bezel  ·  Ref. 126331',pills=[('aed','diamond dial',89000)])]),
+
+retail5=dict(sp=1.0,off=0,title=[ln('5 ROLEX WATCHES'),ln('NEVER BUY THESE',M),ln('AT RETAIL')],head=[('5 ROLEX ',W),('NEVER BUY AT RETAIL',M)],hook=['2_skydweller_336938_black_jubilee',G,P5],items=[
+ dict(n=1,at='One the',w=[G],name=nm('GMT-MASTER II','ROSE GOLD'),spec='Full rose gold',pills=[('down','$58,100','$58,100','$47,000','$58,100','$47,000'),('red',"That's",'YOU LOSE $11,100')]),
+ dict(n=2,at='Two the',w=[S],name=nm('SKY-DWELLER','WHITE GOLD'),spec='Full white gold  ·  Oysterflex',pills=[('down','$58,340','$58,340','$45,100','$58,340','$45,100'),('red',"That's#2",'YOU LOSE $13,240')]),
+ dict(n=3,at='Three the',w=['2_skydweller_336938_black_jubilee'],name=nm('SKY-DWELLER','YELLOW GOLD'),spec='Full yellow gold  ·  Jubilee',pills=[('down','$67,200','$67,200','$53,900','$67,200','$53,900'),('red',"that's#3",'YOU LOSE $13,300')]),
+ dict(n=4,at='Four the',w=[B],name=nm('SUBMARINER','YELLOW GOLD'),spec='Full yellow gold  ·  Black dial',pills=[('down','$55,640','$55,640','$43,400','$55,640','$43,400'),('red','You lose','YOU LOSE $12,240')]),
+ dict(n=5,at='Five the',w=[P5],name=nm('DAY-DATE 40','DIAMOND DIAL & BEZEL'),spec='Yellow gold  ·  Diamond bezel  ·  President',pills=[('down','$85,100','$85,100','$71,980','$85,100','$71,980'),('red',"That's over",'YOU LOSE $13,120')])]),
+lost6=dict(sp=1.0,off=0,title=[ln('6 ROLEX WATCHES'),ln('THAT LOST',M),ln('THEIR VALUE',M)],hook=['lv3_explorer_224270','lv2_milgauss_116400gv','lv4_seadweller_126603'],items=[
+ dict(n=1,at='One Rolex',w=['lv1_airking_126900'],name=nm('AIR-KING','STEEL'),spec='Oystersteel  ·  Black dial',pills=[('red','It peaked','2022 PEAK: $8,500'),('red','Today','TODAY: $7,600'),('red','High supply','HIGH SUPPLY, NO DEMAND')]),
+ dict(n=2,at='Two Rolex',w=['lv2_milgauss_116400gv'],name=nm('MILGAUSS','STEEL'),spec='Oystersteel  ·  Green crystal',pills=[('red','It hit','2022: $22,000'),('red',"Now it's",'NOW: UNDER $11,000'),('red',"That's a",'52% DROP')]),
+ dict(n=3,at='Three Rolex',w=['lv3_explorer_224270'],name=nm('EXPLORER','STEEL'),spec='Oystersteel  ·  Black dial',pills=[('red','No color','NO COLOR, NO STORY'),('red','There is no','NO HYPE'),('red','It lost its','LOST ITS DEMAND')]),
+ dict(n=4,at='Four two-tone',w=['lv4_seadweller_126603'],name=nm('SEA-DWELLER','TWO-TONE'),spec='Steel & yellow gold',pills=[('red','A big','BIG AND CHUNKY'),('red','The price is','COSTS MORE THAN STEEL'),('red','no demand for it','NO DEMAND')]),
+ dict(n=5,at='Five full',w=['2_skydweller_336938_black_jubilee'],name=nm('SKY-DWELLER','YELLOW GOLD'),spec='Full yellow gold  ·  Jubilee',pills=[('red','Another big','BIG AND FLASHY'),('red','the market price','20 TO 30% LESS THAN RETAIL')]),
+ dict(n=6,at='Six Rolex#2',w=['lv6_deepsea_challenge_126067'],name=nm('DEEPSEA CHALLENGE','50 MM'),spec='Titanium',pills=[('red','a 50','50 MM ON THE WRIST?'),('red','a real challenge','HARD TO FIND A BUYER')])]),
+going5=dict(sp=1.0,off=0,title=[ln('5 ROLEX WATCHES'),ln('ALWAYS GOING UP',M),ln('IN VALUE')],hook=['skygreen','panda','pepsi'],items=[
+ dict(n=1,at='One the',w=['pepsi'],name=nm('GMT-MASTER II','"PEPSI"'),spec='Steel  ·  Jubilee',pills=[('up','$13,000','$13,000','$35,400','$13,000','$35,400'),('mint','172%','172% UP IN VALUE')]),
+ dict(n=2,at='Two the',w=['panda'],name=nm('DAYTONA','"PANDA"'),spec='Steel  ·  White dial',pills=[('up','$18,300','$18,300','$38,700','$18,300','$38,700'),('mint','111%','111% UP IN VALUE')]),
+ dict(n=3,at='Three the',w=['skygreen'],name=nm('SKY-DWELLER','GREEN DIAL'),spec='Steel & white gold  ·  Jubilee',pills=[('up','$19,600','$19,600','$28,600','$19,600','$28,600'),('mint','45%','45% UP IN VALUE')]),
+ dict(n=4,at='Four the',w=['mint'],name=nm('DATEJUST 41','GREEN DIAL'),spec='Steel & white gold  ·  Fluted bezel  ·  Jubilee',pills=[('up','$13,050','$13,050','$18,900','$13,050','$18,900'),('mint','45%#2','45% UP IN VALUE')]),
+ dict(n=5,at='Five the',w=['ombre_rose'],name=nm('DAY-DATE 40','OMBRÉ DIAL'),spec='Rose gold  ·  President',pills=[('up','$59,450','$59,450','$64,100','$59,450','$64,100'),('mint','8% up','8% UP IN VALUE')])]),
+money5=dict(sp=1.0,off=0,title=[ln('ROLEX WATCHES'),ln('THAT MAKE YOU',M),ln('MONEY',M)],hook=['pepsi','panda','batman'],items=[
+ dict(at='Pay attention',w=['batman','panda','pepsi'],name=ln('WE ARE REAL DEALERS'),spec='In the market, in Dubai',pills=[('mint','what sells','WE KNOW WHAT SELLS'),('mint','what makes','WE KNOW WHAT MAKES MONEY')]),
+ dict(n=1,at='If you are',w=['panda','dayblack'],name=nm('DAYTONA','GO FOR FULL STEEL'),spec='White dial "Panda" or black dial',pills=[('mint','high demand','IN HIGH DEMAND'),('mint','that will make','THEY MAKE YOU MONEY')]),
+ dict(n=2,at='If you are#2',w=['pepsi','batman','wayne'],name=nm('GMT-MASTER II','GO FOR STEEL ONLY'),spec='"Pepsi", "Batman" or "Bruce Wayne"',pills=[('mint','Everyone is','EVERYONE IS ASKING FOR THEM'),('mint','easy to sell','EASY TO SELL ANYTIME')])]),
+first5=dict(sp=1.0,off=0,title=[ln('TOP 5 PICKS FOR'),ln('YOUR FIRST ROLEX',M),ln('ENTRY TO LUXURY')],head=[('TOP 5 PICKS FOR ',W),('YOUR FIRST ROLEX',M)],hook=['mint','panda','yg_gombre'],items=[
+ dict(n=1,at='One the',w=['mint','wimb'],name=nm('DATEJUST 41','ENTRY LEVEL'),spec='Mint green or Wimbledon dial',pills=[('w','or Wimbledon','AED 68,500  |  AED 65,000'),('mint','the perfect everyday','THE PERFECT EVERYDAY CLASSIC')]),
+ dict(n=2,at='Two the',w=['subdate','starbucks'],name=nm('SUBMARINER','SPORT'),spec='Black or green',pills=[('w','black or','AED 59,000  |  AED 60,000'),('mint','The Ultimate','THE ULTIMATE SPORT ROLEX'),('mint','it holds','HOLDS VALUE LIKE A ROCK')]),
+ dict(n=3,at='Three the',w=['batman','wayne'],name=nm('GMT-MASTER II','STATEMENT'),spec='"Batman" or "Bruce Wayne"',pills=[('w','Batman or','AED 68,000  |  AED 84,000'),('mint','the high demand','EVERYONE IS CHASING IT')]),
+ dict(n=4,at='Four the',w=['panda','dayblack'],name=nm('DAYTONA','ICON'),spec='"Panda" or black dial',pills=[('w','Panda or','AED 140,000  |  AED 119,000'),('mint','one of the greatest','ONE OF THE GREATEST ROLEX')]),
+ dict(n=5,at='Five the',w=['rg_slate','yg_gombre'],name=nm('DAY-DATE 40','LUXURY'),spec='Rose gold slate or yellow gold green ombré',pills=[('w','gold slate','AED 240,000  |  AED 250,000'),('mint','with the presidential','THE PRESIDENT BRACELET'),('mint','Start anywhere',"YOU CAN'T GO WRONG")])]),
+offer5=dict(sp=1.0,off=0,title=[ln('OFFERED A ROLEX?'),ln('IS IT A',M),ln('GOOD BUY?',M)],hook=['mint','subdate',S],items=[
+ dict(at='Will it',w=[S],name=ln('WILL IT LOSE ITS VALUE?',M),spec='From the boutique'),
+ dict(at='Or a',w=['subdate'],name=ln('OVERCHARGED?',M),spec='From a dealer',pills=[('w','paying market','OR PAYING MARKET PRICE?')])]),
+steel_era=dict(sp=1.0,off=0,title=[ln('IS THE STEEL'),ln('ROLEX ERA',M),ln('OVER?')],hook=['subdate','panda','batman'],items=[
+ dict(at='During the',w=['subdate','panda','batman'],name=nm('STEEL SPORTS','WENT CRAZY'),spec='During the pandemic',pills=[('mint','Daytona sold','DAYTONA: MULTIPLES OF RETAIL'),('mint','Submariners and','ALMOST IMPOSSIBLE TO BUY')]),
+ dict(at='Then the market',w=['panda'],name=nm('THE MARKET','PEAKED'),spec='Spring 2022',pills=[('red','fallen more','DOWN MORE THAN A THIRD'),('w',"Hype doesn't","HYPE DOESN'T LAST")]),
+ dict(at='The market is getting',w=['n1908','mint'],name=nm('THE MARKET IS','GETTING DRESSIER'),spec='Smaller watches, gold, dress watches',pills=[('mint','Young buyers','YOUNG BUYERS CHOOSE DRESS')]),
+ dict(at='In 2023',w=['n1908'],name=nm('ROLEX 1908','2023'),spec='A real dress watch',pills=[('mint','brand new gold','2025: NEW GOLD BRACELET')]),
+ dict(at='launched the Land',w=['land'],name=nm('LAND-DWELLER','2025'),spec='Slimmer  ·  Integrated bracelet',pills=[('mint','36 millimeters','IN 36 MM TOO')]),
+ dict(at='In 2025#2',w=['mint','wimb'],name=nm('BEST PERFORMING','IN 2025'),spec='Source: WatchCharts',pills=[('mint','They were','DATE, CELLINI, DATEJUST')]),
+ dict(at='Rolex also',w=['land','n1908'],name=nm('ROLEX BOUGHT','BUCHERER'),spec="One of the world's biggest watch retailers",pills=[('mint','it can see','IT SEES WHAT PEOPLE BUY')]),
+ dict(at='And Rolex has no',w=['subdate','n1908','land'],name=nm('NO','SHAREHOLDERS'),spec='Owned by the Hans Wilsdorf Foundation',pills=[('mint','think in decades','IT CAN THINK IN DECADES')]),
+ dict(at='Land Dweller#2',w=['land'],name=nm('LAND-DWELLER 40','WHITE DIAL'),spec='Steel & white gold  ·  Ref. 127334',pills=[('aed','available now',85000)])]),
 )

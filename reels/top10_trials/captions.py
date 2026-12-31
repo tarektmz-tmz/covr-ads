@@ -37,5 +37,6 @@ for n,o in dict(datejust_top5='remake_datejust_top5',four_checks='remake_four_ch
     L=x.split('\n'); i=next((k for k,v in enumerate(L) if v.startswith('📘')),0)
     if i and L[i-1].strip():   # no second guide line right before the clear one
         L[i-1]=re.sub(r'(Want to know which Rolex|Want to know what else)[^\n]*','',L[i-1]).rstrip(); L[i-1]='' if re.search('[Gg]uide|full list|like a dealer',L[i-1]) else L[i-1]; L[i-1]=L[i-1] and L[i-1]+'\n'; x=re.sub(r'\n{3,}','\n\n','\n'.join(L))
+    if n=='make_money': x=x.replace('6 Rolex watches that','Rolex watches that').replace('\n3 to 6: 🔒','')
     if n=='four_checks': x=re.sub(r'Rolex GMT-Master II.*?Available now\.','📍 Dubai, UAE',x,flags=re.S)
     open(f'{Q}bio_{n}_caption.txt','w').write(x)
