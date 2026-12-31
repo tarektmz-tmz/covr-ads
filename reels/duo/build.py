@@ -83,6 +83,22 @@ def guide(cv,t):
     d=t-GUI; q=e(d/.35); paste(cv,A['gt'],MID-(1-q)*900,480,q); paste(cv,T.laptop(d),MID+(1-q)*900,905,q,.88); [pop(cv,A[k],MID,y,t-at(p)+.05) for k,y,p in A['gp']]; pop(cv,A['first'],MID,1330,(t-at('for the first')+.05) if t<at(A['gp'][0][2])-.05 else -1)
 def comment(cv,t):
     d=t-CMT; paste(cv,A['cm'],MID,600,e(d/.2),.85+.15*back(d/.28)); paste(cv,N.cbox(d),MID,1010,e((d-.05)/.2)); a=t-at('and we will')+.05; pop(cv,A['sent'],MID,1250,a,1+.02*math.sin(a*6))
+AV=os.environ.get('AVATAR')   # folder with the avatar frames (0001.jpg.., 30 fps, same timing as the voice): he is full screen in the hook and at the end
+if AV: TOTAL=27.2
+def avatar(t):
+    n=max(1,min(len(os.listdir(AV)),1+int(t*FPS))); return Image.open(f'{AV}/{n:04d}.jpg').convert('RGBA')
+def ahook(cv,t):
+    f=Image.new('RGBA',(W,H)); N.fire(f,.4,t,.34); f.putalpha(Image.composite(Image.new('L',(W,H)),f.getchannel('A'),A['face'])); cv.alpha_composite(f); q=e((t-(at('Never')-.2))/.25)   # fireworks stay behind his head
+    if q<1:
+        paste(cv,A['rs'],MID,1130,1-q); [paste(cv,N.A['dg'][k],MID+(i-1.5)*165,1360,1-q,.72) for i,k in enumerate('2027')] if t>.75 else ahookyear(cv,t)
+    if q>0:
+        paste(cv,A['strip'],MID,1295+(1-q)*400,q)
+        for k,y,p in (('l1',1230,'Never'),('l2',1360,'that loses')): n=cl((t-at(p)+.05)/.5); im=A[k]; cv.alpha_composite(im.crop((0,0,max(1,round(im.width*n)),im.height)),(round(MID-im.width/2),round(y-im.height/2)))
+def ahookyear(cv,t):
+    for i in range(4):
+        o,n='2026'[i],'2027'[i]; q=cl((t-.35)/.35); im=N.A['dg'][o if q<.5 else n]; k=1 if o==n else max(.03,abs(math.cos(math.pi*q))); paste(cv,im.resize((round(im.width*.72),max(6,round(im.height*.72*k))),Image.BILINEAR),MID+(i-1.5)*165,1360)
+def aend(cv,t):
+    d=t-CMT; pop(cv,A['cg'],MID,1120,d+.05); paste(cv,N.cbox(d),MID,1285,e((d-.05)/.2),.95); pop(cv,A['sent'],MID,1450,t-at('and we will')+.05,.9)
 def init():
     T.init(); N.T.b.A.setdefault('awc',None); N.A['dg']={c:N.digit(c) for c in '0267'}; A['night']=Image.new('RGBA',(W,H),(4,12,14,215 if ML else 175))
     A['cm']=T.head('WANT THE LIST?','COMMENT "GUIDE"',GREEN); A['sent']=T.pill('WE SEND YOU THE LINK',LIME,WHITE,72,118); A['first']=T.pill('FOR THE FIRST TIME',YEL,INK,76,118)
@@ -96,12 +112,16 @@ def init():
         A['how']=T.pill('HOW DO WE KNOW THIS?',YEL,INK,92,140,880); A['k1']=T.pill('WHAT MAKES YOU MONEY',LIME,WHITE,80,126,880); A['k2']=T.pill('WHAT MAKES YOU LOSE',HOT,WHITE,80,126,880)
         A['ga']=T.pill('AVOID LOSING MONEY',HOT,WHITE,72,112,840); A['gb']=T.pill('MAKE MONEY WITH WATCHES',LIME,WHITE,72,112,840); A['gp']=[('ga',1330,'how to avoid'),('gb',1455,'how to make money')]
     else:
+        m=Image.new('L',(W//4,H//4)); ImageDraw.Draw(m).ellipse((66,40,214,280),fill=255); ImageDraw.Draw(m).rectangle((0,255,270,480),fill=255); A['face']=m.filter(ImageFilter.GaussianBlur(5)).resize((W,H))
+        A['rs']=T.pill('MY RESOLUTION',YEL,INK,104,150,840); A['strip']=box(900,300,(250,247,240,255),26); A['cg']=T.pill('COMMENT "GUIDE"',YEL,INK,96,140,840); g=Image.new('L',(1,H)); [g.putpixel((0,y),int(170*cl((y-950)/500))) for y in range(H)]; A['foot']=Image.new('RGBA',(W,H),(4,12,14,255)); A['foot'].putalpha(g.resize((W,H)))
         A['rh']=T.head('MY NEW YEAR','RESOLUTION',GREEN); A['paper']=paper(); A['l1']=fit('Never buy a watch',780,104,INK); A['l2']=fit('that loses money',780,104,HOT); A['ok']=T.pill('START 2027 RIGHT',YEL,INK,84,130); A['mw']=blur('lv3_explorer_224270',760,16); A['bag']=bag()
         A['h1']=T.head('THEY BUY THE FIRST ROLEX','THE BOUTIQUE OFFERS',GREEN); A['h2']=T.head('THE MOMENT YOU WALK OUT','IT DROPS',HOT); A['h3']=T.head('THEY WERE SOLD A WATCH','THAT LOSES VALUE',HOT); A['door']=T.pill('BOUTIQUE DOOR',WHITE,INK,48,84,380); A['drop']=N.word('DROPS',HOT,400)
         A['tag']=N.tag('THIS WATCH','LOSES VALUE',HOT); A['kn']=T.pill('THE MARKET KNOWS',WHITE,INK,54,100,390); A['dk']=T.pill('THEY DID NOT',HOT,WHITE,60,106,390)
         A['ga']=T.pill('BUY THE RIGHT WATCH',LIME,WHITE,72,104,840); A['gb']=T.pill('UNDERSTAND THE MARKET',LIME,WHITE,72,104,840); A['gp']=[('ga',1322,'To buy the right'),('gb',1430,'to understand')]
 def frame(t):
     cv=T.bg(t).convert('RGBA'); cv.alpha_composite(A['night'])
+    if AV and (t<T.ST[0] or t>=CMT):
+        z=1+.03*cl((t if t<T.ST[0] else t-CMT)/4); im=avatar(t); w,h=W/z,H/z; cv=im.resize((W,H),Image.BILINEAR,box=((W-w)/2,(H-h)/3,(W+w)/2,(H-h)/3+h)); cv.alpha_composite(A['foot']); (ahook if t<T.ST[0] else aend)(cv,t); T.caption(cv,t); paste(cv,T.b.A['awc'],MID,1735); return cv.convert('RGB')
     if t>=CMT: comment(cv,t)
     elif t>=GUI: guide(cv,t)
     elif ML: board(cv,t) if t<REAL else real(cv,t)
@@ -133,7 +153,7 @@ def sfx(total,wav):
         whoosh(.12); ting(.3); stamp(at('versus')); [pp(at(x)) for x in ('We are real','We know what','and what loses')]
         for s in SW: whoosh(s[6]+.3); pp(s[6]+.5); (cash if s[5]>0 else down)(s[7]+.05); tickup(s[7])
     else:
-        ting(.55); stamp(.6); whoosh(at('Never')-.2); pen(at('Never')); pen(at('that loses')); pp(at('again')+.1); [whoosh(x) for x in T.ST]; stamp(at('boutique')+.35); stamp(at('drops')+.1); down(at('drops')); ting(at('loses value')); pp(at('in the market')); stamp(at('They did not'))
+        ting(.55); whoosh(at('Never')-.2); pen(at('Never')); pen(at('that loses')); pp(at('again')+.1); [whoosh(x) for x in T.ST]; stamp(at('boutique')+.35); stamp(at('drops')+.1); down(at('drops')); ting(at('loses value')); pp(at('in the market')); stamp(at('They did not'))
     o=np.tanh(o); f=wave.open(wav,'wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((o*.85*32767).astype('<i2').tobytes()); f.close()
 TMP=os.environ.get('TMPD','/tmp')+'/'
 def chunk(a):
