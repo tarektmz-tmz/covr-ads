@@ -58,6 +58,11 @@
         "id": "09_nautilus_5811",
         "media_id": "18114611426263512",
         "date": "2026-12-30"
+      },
+      {
+        "id": "04_offshore_26238st",
+        "media_id": "17953937541364070",
+        "date": "2026-12-31"
       }
     ]
   },
@@ -265,9 +270,9 @@
   "files": "reels/publish/<name>_reel_9x16.mp4, <name>_cover_9x16.jpg, <name>_caption.txt (raw: https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/claude/amazing-archimedes-nqhbup/reels/publish/...)",
   "face_order_note": "23 Dec: ordered by views of the original (double down). Airport remake: 75K views in its first day.",
   "today": {
-    "date": "2026-12-30",
-    "card": "09_nautilus_5811",
-    "knowledge": "patek_japan_part1_v3 (posted 21:4x)",
+    "date": "2026-12-31",
+    "card": "04_offshore_26238st",
+    "knowledge": "datejust_box_papers (21:37, NOT 19:37)",
     "face": "PAUSED"
   },
   "plan_to_15_jan": {
@@ -514,7 +519,8 @@
       "09_nautilus_5811 (card, 30 Dec: threads + tiktok)",
       "patek_japan_part1_v3 (30 Dec, TikTok, YouTube, Threads)",
       "resolution_2027 (TikTok, YouTube, Threads)",
-      "newyear_warning (TikTok, YouTube, Threads)"
+      "newyear_warning (TikTok, YouTube, Threads)",
+      "04_offshore_26238st (card, 31 Dec: threads + tiktok)"
     ],
     "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
   },
