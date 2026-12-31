@@ -51,6 +51,10 @@ worth_wait=dict(bg=3,hook=('ROLEX SAID "WAIT"?','WORTH IT OR NOT'),pills=[('Role
          dict(name='GMT-MASTER II',sub='FULL ROSE GOLD',at='The GMT-Master',w=[('1_gmt_126715chnr_black','',None)]),
          dict(name='AND THIS ONE?',sub='TELL US IN THE COMMENTS',at='And this one',w=[('panda','',None)])],
  guide=[('page',"It's all in")],link='The link is in',cta=('BEFORE YOU SAY YES','TAP THE LINK IN BIO')),
+# 31 Dec: New Year warning, Rolex steel prices up 1 Jan (own build: reels/newyear/build.py)
+newyear=dict(bg=3,hook=('ROLEX PRICES GO UP','JANUARY 1'),pills=[('Warning','')],hero=['panda','subdate'],
+ scenes=[dict(name='',sub='',at='It is reported',w=[('panda','',None)]),dict(name='',sub='',at='The steel Daytona',w=[('panda','',None)]),dict(name='',sub='',at='The Submariner',w=[('subdate','',None)]),dict(name='',sub='',at='But be careful',w=[('skygreen','',None),('lv3_explorer_224270','',None)][:1])],
+ guide=[('page','And we put')],link='Comment guide',cta=('COMMENT','GUIDE')),
 # 30 Dec: Tarek's Nautilus request (reference script, shorter). Patek boutique until the guide, then Rolex boutique (the guide is Rolex only)
 nautilus5=dict(brand='patek',count=1,bg=0,bgn=['patek_02_entrance','patek_01_salon','patek_03_storefront','patek_02_entrance','patek_01_salon','patek_03_storefront','patek_02_entrance','patek_01_salon'],
  hook=('5 NAUTILUS MODELS','EVERY COLLECTOR SHOULD KNOW'),pills=[('Here','FROM REAL WATCH DEALERS')],hero=['n5711','n5740','n5990','n5712','n5726'],cover=['n5711','n5990','n5740'],
