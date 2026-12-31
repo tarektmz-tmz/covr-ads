@@ -18,7 +18,7 @@ def line(p,mode,W_=900,H_=430):
     q=P[-1]; d.ellipse((q[0]-22,q[1]-22,q[0]+22,q[1]+22),fill=WHITE+(255,)); return o
 def init():
     b.init(); g=lambda a,h,c: glass(a,h,c,40,(8,14,12,222))
-    for n in set(SB):
+    for n in set(SB)-{'course'}:
         z=Image.open(b.HERE+f'../backgrounds/rolex/rolex_{n}.jpg').convert('RGB').resize((1166,2074),Image.LANCZOS).filter(ImageFilter.GaussianBlur(2)); X['bg'+n]=ImageEnhance.Brightness(z).enhance(.5 if n[:2] in('03','06') else .62)
     X['big']=cutw(DNS[1],1130); X['mid']=cutw(DNS[1],640); X['like']=cutw('mint',930); X['likeS']=cutw('mint',500); X['heartL']=heart(200); X['heartM']=heart(130)
     X['s0']=ttl('THOUSANDS','ON A ROLEX',MINT,130); X['chc']=g(960,600,RED); t=fitl([('WHAT IT IS WORTH',GREY)],56,600,b'SemiBold'); X['chc'].alpha_composite(t,(48,38)); X['door']=w.pillt('THE DAY YOU WALK OUT',RED,RED,60)

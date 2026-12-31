@@ -31,3 +31,5 @@ v1 (replaced):
 > Open the guide before you open your wallet. The link is in our bio.
 
 Version without avatar (Tarek 31 Dec: same voice, visuals fill the screen, 0 credits): guide_talking/build_full.py, file publish/guide_page_sales_video_voice_only_9x16.mp4. Waiting for his OK; the avatar version stays as it is.
+
+v3 (Tarek 31 Dec: from "So for the first time" to the end only the guide itself on screen): guide_talking/build_course.py, publish/guide_page_sales_video_v3_guide_ending_9x16.mp4; ending alone: publish/guide_ending_only_v3.mp4. Screens = the recording already public on the sales page. Waiting for his OK; live page not touched.
