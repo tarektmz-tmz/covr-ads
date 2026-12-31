@@ -1,4 +1,4 @@
-# New Year warning reel (Tarek 31 Dec: New Year style + warning + offers the guide). STATUS: silent preview sent, waiting for his OK, then voice (1 credit). Post 31 Dec.
+# New Year warning reel (Tarek 31 Dec: New Year style + warning + offers the guide). STATUS: voice done, scheduled 31 Dec 15:37 Dubai as normal reel.
 Facts: WatchPro 23 Dec 2026, repeated by several outlets: US list prices of STEEL Rolex up 10-15% on 1 Jan 2027, gold and two-tone unchanged. Daytona 126500LN $16,900 > $19,100; Submariner Date black $11,350 > $12,400. NOT confirmed by Rolex, no UAE figures: always say "reported", US prices.
 
 > Warning. Before you buy a Rolex in the new year, watch this.

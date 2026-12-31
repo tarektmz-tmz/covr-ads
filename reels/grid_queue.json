@@ -725,5 +725,9 @@
     "media_id": "18200806936404162",
     "files": "reels/publish/resolution_2027_*",
     "look": "G"
+  },
+  "newyear_warning": {
+    "status": "scheduled 31 Dec 15:37 Dubai, normal reel (Tarek 31 Dec: ok yes)",
+    "files": "reels/publish/newyear_warning_*"
   }
 }
