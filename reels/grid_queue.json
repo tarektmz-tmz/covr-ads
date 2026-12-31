@@ -1055,11 +1055,7 @@
       "media_id": "17914516062325672",
       "posted": "31 Dec 18:38 Dubai",
       "permalink": "https://www.instagram.com/reel/DhndYpthXwo/",
-      "crosspost": {
-        "tiktok_youtube": 496272554,
-        "threads": 496272934,
-        "time": "31 Dec 19:00"
-      }
+      "crosspost": "failed 31 Dec 19:00, account limit"
     },
     "trial": {
       "slot": "4 Jan 10:17",
@@ -1091,8 +1087,10 @@
       "patek_japan_part1_v3 (30 Dec, TikTok, YouTube, Threads)",
       "resolution_2027 (TikTok, YouTube, Threads)",
       "newyear_warning (TikTok, YouTube, Threads)",
-      "04_offshore_26238st (card, 31 Dec: threads + tiktok)"
+      "04_offshore_26238st (card, 31 Dec: threads + tiktok)",
+      "five_tests (TikTok, YouTube, Threads)"
     ],
-    "note": "Not sent. Send only if Tarek says so."
+    "note": "Not sent. Send only if Tarek says so.",
+    "status": "31 Dec 19:00 test after the upgrade still failed: account limit. Tarek must check the upgrade is on the right Metricool account. Next try: 1 Jan 10:27."
   }
 }
