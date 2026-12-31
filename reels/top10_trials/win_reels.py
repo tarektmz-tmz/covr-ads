@@ -98,4 +98,25 @@ steel_era=dict(sp=1.0,off=0,title=[ln('IS THE STEEL'),ln('ROLEX ERA',M),ln('OVER
  dict(at='Rolex also',w=['land','n1908'],name=nm('ROLEX BOUGHT','BUCHERER'),spec="One of the world's biggest watch retailers",pills=[('mint','it can see','IT SEES WHAT PEOPLE BUY')]),
  dict(at='And Rolex has no',w=['subdate','n1908','land'],name=nm('NO','SHAREHOLDERS'),spec='Owned by the Hans Wilsdorf Foundation',pills=[('mint','think in decades','IT CAN THINK IN DECADES')]),
  dict(at='Land Dweller#2',w=['land'],name=nm('LAND-DWELLER 40','WHITE DIAL'),spec='Steel & white gold  ·  Ref. 127334',pills=[('aed','available now',85000)])]),
+# ---- the 5 trials of 30 Dec, rebuilt in the same style (Tarek 31 Dec: all trials consistent)
+never_buy_retail=dict(cut='And we have a guide',title=[ln('ROLEX WATCHES'),ln('NEVER BUY THESE',M),ln('AT RETAIL')],head=[('ROLEX WATCHES: ',W),('NEVER BUY AT RETAIL',M)],hook=[S,G,B],items=[
+ dict(n=1,at='If you are',w=[G],name=nm('GMT-MASTER II','ROSE GOLD'),spec='Full rose gold',pills=[('down','$58,100','$58,100','$47,000','$58,100','$47,000'),('red',"That's",'YOU LOSE $11,100')]),
+ dict(n=2,at='If you are#2',w=[S],name=nm('SKY-DWELLER','WHITE GOLD'),spec='Full white gold  ·  Oysterflex',pills=[('down','$58,340','$58,340','$45,100','$58,340','$45,100'),('red',"That's#2",'YOU LOSE $13,240')]),
+ dict(at='We are real',w=[S,G],name=ln('WE ARE REAL DEALERS'),spec='In the market, in Dubai',pills=[('mint','what makes','WE KNOW WHAT MAKES MONEY')])]),
+lose_money_walk_out=dict(cut='So before you buy',title=[ln('YOU LOSE MONEY'),ln('THE SECOND',M),ln('YOU WALK OUT',M)],hook=['2_skydweller_336938_black_jubilee',B,P5],items=[
+ dict(n=1,at='If you are',w=['2_skydweller_336938_black_jubilee'],name=nm('SKY-DWELLER','YELLOW GOLD'),spec='Full yellow gold  ·  Jubilee',pills=[('down','$67,200','$67,200','$53,900','$67,200','$53,900'),('red','You lose#2','YOU LOSE $13,300')]),
+ dict(n=2,at='If you are#2',w=[B],name=nm('SUBMARINER','YELLOW GOLD'),spec='Full yellow gold  ·  Black dial',pills=[('down','$55,640','$55,640','$43,400','$55,640','$43,400'),('red','You lose#3','YOU LOSE $12,240')]),
+ dict(at='We are real',w=['2_skydweller_336938_black_jubilee',B],name=ln('WE ARE REAL DEALERS'),spec='In the market, in Dubai',pills=[('mint','what makes','WE KNOW WHAT MAKES MONEY')])]),
+always_going_up=dict(cut='And if you want',title=[ln('THESE ROLEX ARE'),ln('ALWAYS GOING UP',M),ln('IN VALUE')],hook=['skygreen','pepsi','mint'],items=[
+ dict(n=1,at='If you are',w=['skygreen'],name=nm('SKY-DWELLER','GREEN DIAL'),spec='Steel & white gold  ·  Jubilee',pills=[('up','$19,600','$19,600','$28,600','$19,600','$28,600'),('mint',"That's",'45% UP IN VALUE')]),
+ dict(n=2,at='If you are#2',w=['mint'],name=nm('DATEJUST 41','GREEN DIAL'),spec='Steel & white gold  ·  Fluted bezel  ·  Jubilee',pills=[('up','$13,050','$13,050','$18,900','$13,050','$18,900'),('mint',"That's#2",'45% UP IN VALUE')]),
+ dict(at='We are real',w=['skygreen','mint'],name=ln('WE ARE REAL DEALERS'),spec='In the market, in Dubai',pills=[('mint','what makes','WE KNOW WHAT MAKES MONEY')])]),
+lost_value=dict(cut='We have a full',title=[ln('THESE ROLEX'),ln('LOST THEIR VALUE',M)],hook=['lv3_explorer_224270','lv6_deepsea_challenge_126067','lv2_milgauss_116400gv'],items=[
+ dict(n=1,at='If you are',w=['lv3_explorer_224270'],name=nm('EXPLORER','STEEL'),spec='Oystersteel  ·  Black dial',pills=[('red','No color','NO COLOR, NO STORY'),('red','It lost','LOST ITS DEMAND'),('red','and no one','NO ONE IS ASKING FOR IT')]),
+ dict(n=2,at='If you are#2',w=['lv6_deepsea_challenge_126067'],name=nm('DEEPSEA CHALLENGE','50 MM'),spec='Titanium',pills=[('red','50 millimeters','50 MM ON THE WRIST'),('red','a real challenge','HARD TO FIND A BUYER')]),
+ dict(at='We are real',w=['lv3_explorer_224270','lv6_deepsea_challenge_126067'],name=ln('WE ARE REAL DEALERS'),spec='In the market, in Dubai',pills=[('mint','what makes','WE KNOW WHAT MAKES MONEY')])]),
+make_you_money_2=dict(cut='If you want to learn',title=[ln('ROLEX THAT HOLD'),ln('YOUR MONEY',M),ln('AND MAKE YOU MORE',M)],head=[('ROLEX THAT ',W),('HOLD YOUR MONEY',M)],hook=['skyblue','subdate','skygreen'],items=[
+ dict(n=1,at='If you are',w=['nodate','subdate','starbucks'],name=nm('SUBMARINER','GO FOR STEEL ONLY'),spec='Black no date, black date or green',pills=[('mint','one of these','PICK ONE OF THESE THREE')]),
+ dict(n=2,at='If you are#2',w=['skyblue','skygreen'],name=nm('SKY-DWELLER','STEEL & WHITE GOLD'),spec='Blue dial or green dial',pills=[('mint','the blue','BLUE OR GREEN DIAL ONLY'),('red','Other dials','OTHER DIALS LOSE VALUE')]),
+ dict(at='We are real',w=['subdate','skygreen'],name=ln('WE ARE REAL DEALERS'),spec='In the market, in Dubai',pills=[('mint','what makes','WE KNOW WHAT MAKES MONEY')])]),
 )

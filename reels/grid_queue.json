@@ -837,7 +837,38 @@
         "slot": "9 Jan 13:37",
         "trigger": "trig_011yQSULbdjtCUBn96K3wQxv",
         "status": "scheduled"
+      },
+      {
+        "name": "again_lose_money_walk_out",
+        "slot": "10 Jan 10:37",
+        "trigger": "trig_01JHDU3jDt3ApN9PmdqcTP9k",
+        "status": "scheduled"
+      },
+      {
+        "name": "again_make_you_money_2",
+        "slot": "10 Jan 13:37",
+        "trigger": "trig_017Cnts226DQekmEgoGeou7S",
+        "status": "scheduled"
+      },
+      {
+        "name": "again_never_buy_retail",
+        "slot": "11 Jan 10:37",
+        "trigger": "trig_01Wa3arMwxuu59NgsqMUhEDX",
+        "status": "scheduled"
+      },
+      {
+        "name": "again_lost_value",
+        "slot": "11 Jan 13:37",
+        "trigger": "trig_01SanBVR1wFcquYpHdophkK8",
+        "status": "scheduled"
+      },
+      {
+        "name": "again_always_going_up",
+        "slot": "12 Jan 10:37",
+        "trigger": "trig_01TofvvwHf7czA4YPWGQhaj7",
+        "status": "scheduled"
       }
-    ]
+    ],
+    "style": "31 Dec: Tarek approved the winner style + clear guide section ('everything is perfect'). ALL trials use it (top10_trials/win.py). again_ = the 5 trials of 30 Dec rebuilt in this style."
   }
 }
