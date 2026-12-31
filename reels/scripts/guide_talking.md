@@ -1,4 +1,4 @@
-# Talking video for the Rolex Buying Guide (Tarek 30 Dec). STATUS: 31 Dec he said go (about 20 credits): built in reels/guide_talking/ (look F, 12 credits used). For the guide sales page: last line = "Tap the button below, and pick your next watch like a dealer."
+# Talking video for the Rolex Buying Guide (Tarek 30 Dec). STATUS: 31 Dec he said go (about 20 credits): built in reels/guide_talking/ (look F, 12 credits used). For the guide sales page: last line = "Tap the button below, and pick your next watch like a dealer." APPROVED by Tarek 31 Dec for the top of the guide page: publish/guide_page_sales_video_9x16.mp4.
 Reference = a course sales-page video (1 min): big problem > it is simpler now > proof > how it works > skip the hard years > you don't need... > offer. Structure only, own words, all claims from our own sales page.
 Avatar talking (next look: Beach window selfie G d7636290709619391aea5c1d6d3ca71b), cuts to full-screen visuals. About 18 credits (30 per 67 s). The last line can be cut off for the sales page.
 
