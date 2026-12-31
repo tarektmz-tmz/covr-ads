@@ -142,7 +142,7 @@ def init(): _in(); A['gd']=T.pill('COMMENT "GUIDE"',YEL,INK,76,120)
 def cover(out):
     cv=T.bgl(T.BGN[0]).filter(ImageFilter.GaussianBlur(22)); a=(cv.width-W)//2; c=(cv.height-H)//2; cv=cv.crop((a,c,a+W,c+H)).convert('RGBA'); cv.alpha_composite(A['night']); [fire(cv,-x,0,r) for x,r in ((1.2,.6),(3.0,.75))]
     for n,x,r in (('panda',300,8),('subdate',780,-8)): paste(cv,T.cut(n,790).rotate(r,Image.BICUBIC,expand=True),x,1130)
-    paste(cv,A['plq'],540,330); paste(cv,T.head('STEEL ROLEX PRICES','UP JANUARY 1',HOT),540,610); paste(cv,word('+15%',HOT,520).rotate(8,Image.BICUBIC,expand=True),540,1200); paste(cv,T.pill('REPORTED: UP TO',WHITE,INK,70,108,520),540,985); tapes(cv,.4,((1450,1,-3),)); 
+    paste(cv,A['plq'],540,330); paste(cv,T.head('REPORTED: STEEL ROLEX','UP JANUARY 1',HOT),540,610); paste(cv,word('+15%',HOT,520).rotate(8,Image.BICUBIC,expand=True),540,1200); paste(cv,T.pill('UP TO',WHITE,INK,70,108,300),540,985); tapes(cv,.4,((1450,1,-3),)); 
     p=box(620,92,(12,28,21,255),24); put(p,fit('REAL WATCH DEALERS, DUBAI',550,54,WHITE,'SemiBold'),76); paste(cv,p,540,1590); cv.convert('RGB').save(out,quality=94)
 def sfx(total,wav):
     SR=48000; N=int(SR*total); o=np.zeros(N); g=np.random.default_rng(3); tt=lambda d:np.arange(int(d*SR))/SR; nm=lambda x:x/np.abs(x).max()
