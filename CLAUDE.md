@@ -384,3 +384,6 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 
 ## Correction 31 Dec 2026 (Windsor, not Metricool)
 - The plan Tarek upgraded is WINDSOR (Basic), not Metricool (free, at its limit). TikTok, YouTube Shorts and Threads go through Windsor once he connects them there; steps in reels/POSTING.md. Do not use Metricool. Windsor also holds redeye_army and padel.covr: always use the Advance Watch account id (Instagram 17841447657748130).
+
+## Update 31 Dec 2026 (Windsor first, free Metricool as extra)
+- Tarek: all posting through Windsor; Metricool's free 20 a month as an extra from January. Metricool counts EACH APP as 1 (one reel on 3 apps = 3), so about 6 reels a month on 3 apps. Rules: reels/POSTING.md step 5b; count: metricool_free in reels/grid_queue.json.
