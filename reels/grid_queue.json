@@ -1,4 +1,5 @@
 {
+  "CROSSPOST_ALL": "Tarek 31 Dec 2026: Metricool upgraded. EVERY reel (normal AND trial, duplicates fine) goes to Instagram + TikTok + YouTube Shorts + Threads. Steps: reels/POSTING.md, helper reels/crosspost.py NAME. Cards: Instagram + Threads + TikTok. If a cross-post fails with \"account limit\": tell Tarek, add to metricool_backlog.",
   "FACE_PAUSED_30DEC_TO_3JAN": "READ FIRST, overrides the grid routine for 30 Dec to 5 Jan (Tarek approved the plan 30 Dec). Card 17:37 goes out every day even if Knowledge or Face is empty. 'PAUSED' = that slot posts NOTHING and is not 'missing'. 30 + 31 Dec: 19:37 nothing (a trial goes out), 21:37 posts the KNOWLEDGE reel (30 Dec patek_japan_part1_v2, 31 Dec datejust_box_papers), Face PAUSED. 1 Jan: 19:37 remake_sky_dweller_bezel, 21:37 nothing. 2 Jan: 19:37 nautilus5 (normal reel), 21:37 nothing. 3 Jan: 19:37 nothing (repeat trial goes out by its own task), 21:37 nothing. 4 Jan: 19:37 nothing, 21:37 FACE remake_ranking_12_tier_list. 5 Jan: 19:37 nothing, 21:37 FACE remake_pepsi_bezel (four_checks goes out as a trial 4 Jan). Trials are in trials_jan (own tasks).",
   "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
   "availability": {
@@ -496,35 +497,6 @@
     ],
     "face_note": "29 Dec: the old remakes of pepsi_bezel, ranking_availability, datejust, first Rolex, never buy retail and always going up have new trial versions: do not post the old ones as well. Free finished Face reels after 3 Jan: remake_four_checks, remake_long_game, remake_ranking_12_tier_list."
   },
-  "metricool_blocked": {
-    "since": "2026-12-23",
-    "error": "You have reached your Metricool account limit.",
-    "owed": [
-      "08_aquanaut_5168g (TikTok, Threads)",
-      "patek_japan_part1 (TikTok, YouTube, Threads)",
-      "remake_top5_first_rolex (TikTok, YouTube, Threads)",
-      "13_daytona_green (TikTok, Threads)",
-      "never_buy_retail_v4 (TikTok, YouTube, Threads)",
-      "lost_value_v3 (TikTok + YouTube + Threads)",
-      "05_royaloak_jumbo (card, 27 Dec: threads + tiktok)",
-      "pepsi_1954 (TikTok, YouTube, Threads)",
-      "remake_datejust_top5 (TikTok, YouTube, Threads)",
-      "going_up_v1 (TikTok, YouTube, Threads)",
-      "02_aquanaut_5167a (card, 28 Dec: threads + tiktok)",
-      "rm27_04_strings (TikTok, YouTube, Threads)",
-      "many_rolex_drop (TikTok, YouTube, Threads)",
-      "14_offshore_diver_khaki",
-      "make_money_reel (TikTok, YouTube, Threads)",
-      "29 Dec Knowledge hairspring (IG 17937353310164340)",
-      "09_nautilus_5811 (card, 30 Dec: threads + tiktok)",
-      "patek_japan_part1_v3 (30 Dec, TikTok, YouTube, Threads)",
-      "resolution_2027 (TikTok, YouTube, Threads)",
-      "newyear_warning (TikTok, YouTube, Threads)",
-      "04_offshore_26238st (card, 31 Dec: threads + tiktok)",
-      "five_tests (TikTok, YouTube, Threads)"
-    ],
-    "note": "Do not create more Metricool posts until the limit is lifted; add each new post to owed."
-  },
   "RESCHEDULED": "25 Dec, Tarek: 'dont post anything today only stories, everything else reschedule till Sunday, start again the normal reels and posts'. Feed restarts Sunday 27 Dec per plan_to_15_jan; stories + comments run every day (cron normal). Grid routine trig_01VY2ysgtX2f8RGaBAXGppTu has a cron that skips days 25 and 26: from 27 Dec put the plain daily cron back (37 17,19,21 * * *). Tarek is finishing a new reel himself (course/guide push): post it when he sends it and says so. GUIDE commenters: list to Tarek, reply 'Just sent you the link in your DMs' only after he confirms. [27 Dec: plain daily cron restored, feed restarted.]",
   "posted_outside_grid": [
     {
@@ -564,7 +536,7 @@
     "permalink": "https://www.instagram.com/reel/DhiRwdQTqRp/"
   },
   "trials_top10": {
-    "rule": "Tarek 29 Dec: 10 rebuilt top reels as TRIAL reels (his voice, no avatar, no music), 2 a day 11:07 + 15:17 Dubai, 30 Dec to 3 Jan, at least 4 h between any two videos. Files reels/publish/trial_<name>_{reel_9x16.mp4,cover_9x16.jpg,caption.txt}. Not cross-posted. Compare which link-in-bio line works best.",
+    "rule": "Tarek 29 Dec: 10 rebuilt top reels as TRIAL reels (his voice, no avatar, no music), 2 a day 11:07 + 15:17 Dubai, 30 Dec to 3 Jan, at least 4 h between any two videos. Files reels/publish/trial_<name>_{reel_9x16.mp4,cover_9x16.jpg,caption.txt}. Cross-posted since 31 Dec evening. Compare which link-in-bio line works best.",
     "face_slot_paused": "21:37 Face slot: post NOTHING on 30, 31 Dec, 1, 2, 3 Jan (trials replace it). Card 17:37 and Knowledge 19:37 stay as normal.",
     "items": [
       {
@@ -749,7 +721,7 @@
   },
   "trials_jan": {
     "approved": "Tarek 31 Dec: 'Yes, do both' (link in bio ending on all trials + the 8 new voices)",
-    "how": "trial reels, graduation MANUAL, guide in all, every reel ends with link in bio. Files publish/<name>_reel_9x16.mp4, _cover_9x16.jpg, _caption.txt. No Metricool. trial_ = new idea, bio_ = exact repeat with the new ending",
+    "how": "trial reels, graduation MANUAL, guide in all, every reel ends with link in bio. Files publish/<name>_reel_9x16.mp4, _cover_9x16.jpg, _caption.txt. Also TikTok, YouTube, Threads (POSTING.md). trial_ = new idea, bio_ = exact repeat with the new ending",
     "items": [
       {
         "name": "trial_daydate5",
@@ -895,7 +867,12 @@
       "status": "posted, normal reel",
       "media_id": "17914516062325672",
       "posted": "31 Dec 18:38 Dubai",
-      "permalink": "https://www.instagram.com/reel/DhndYpthXwo/"
+      "permalink": "https://www.instagram.com/reel/DhndYpthXwo/",
+      "crosspost": {
+        "tiktok_youtube": 496272554,
+        "threads": 496272934,
+        "time": "31 Dec 19:00"
+      }
     },
     "trial": {
       "slot": "1 Jan 16:37",
@@ -903,5 +880,32 @@
       "files": "trial_five_tests_*",
       "status": "scheduled, trial with guide"
     }
+  },
+  "metricool_backlog": {
+    "from": "23 to 31 Dec, while the plan was at its limit",
+    "items": [
+      "08_aquanaut_5168g (TikTok, Threads)",
+      "patek_japan_part1 (TikTok, YouTube, Threads)",
+      "remake_top5_first_rolex (TikTok, YouTube, Threads)",
+      "13_daytona_green (TikTok, Threads)",
+      "never_buy_retail_v4 (TikTok, YouTube, Threads)",
+      "lost_value_v3 (TikTok + YouTube + Threads)",
+      "05_royaloak_jumbo (card, 27 Dec: threads + tiktok)",
+      "pepsi_1954 (TikTok, YouTube, Threads)",
+      "remake_datejust_top5 (TikTok, YouTube, Threads)",
+      "going_up_v1 (TikTok, YouTube, Threads)",
+      "02_aquanaut_5167a (card, 28 Dec: threads + tiktok)",
+      "rm27_04_strings (TikTok, YouTube, Threads)",
+      "many_rolex_drop (TikTok, YouTube, Threads)",
+      "14_offshore_diver_khaki",
+      "make_money_reel (TikTok, YouTube, Threads)",
+      "29 Dec Knowledge hairspring (IG 17937353310164340)",
+      "09_nautilus_5811 (card, 30 Dec: threads + tiktok)",
+      "patek_japan_part1_v3 (30 Dec, TikTok, YouTube, Threads)",
+      "resolution_2027 (TikTok, YouTube, Threads)",
+      "newyear_warning (TikTok, YouTube, Threads)",
+      "04_offshore_26238st (card, 31 Dec: threads + tiktok)"
+    ],
+    "note": "Not sent. Send only if Tarek says so."
   }
 }

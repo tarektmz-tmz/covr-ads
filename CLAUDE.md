@@ -374,3 +374,7 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - NEVER hide watches with "?" signs, black shapes or blur, in the hook or on the cover. Show about 3 real watches of the topic; they don't have to be the exact ones in the video, but must fit the title (no Pepsi under "never buy at retail").
 - The guide part must be clear, about 15 s: want to learn more, we have a guide, which watch to buy, which to avoid, what makes you money, what costs you money, link in our bio. One shared recording: reels/top10_trials/guide_voice/ (cut from his own voice). Reuse it in every reel.
 - NO new voice or credits when existing recordings can be cut and reused.
+
+## Update 31 Dec 2026 (all reels on 4 places again)
+- Tarek upgraded Metricool. EVERY reel, normal AND trial, goes to Instagram + TikTok + YouTube Shorts + Threads, even if it is a duplicate. Replaces "No Metricool" and "trials are not cross-posted". Steps: reels/POSTING.md; helper: reels/crosspost.py NAME. Cards: Instagram + Threads + TikTok. Stories: Instagram only.
+- Posts missed 23 to 31 Dec are listed in reels/grid_queue.json, metricool_backlog (send only if he says so).
