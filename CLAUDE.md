@@ -381,3 +381,6 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 
 ## Update 31 Dec 2026 (5 hours between reels)
 - Tarek: slow down. At least 5 HOURS between any two reels, trials and normal reels counted together, on all platforms. Replaces every older pace rule (3 a day at 2 h, 4 h gaps, sets of 3). Slots (Dubai): 10:17, 15:27, 20:37. Full list: reel_schedule in reels/grid_queue.json (1 to 11 Jan). New reels take the next free slot at the end. Card 17:37 and stories 12:17 unchanged.
+
+## Correction 31 Dec 2026 (Windsor, not Metricool)
+- The plan Tarek upgraded is WINDSOR (Basic), not Metricool (free, at its limit). TikTok, YouTube Shorts and Threads go through Windsor once he connects them there; steps in reels/POSTING.md. Do not use Metricool. Windsor also holds redeye_army and padel.covr: always use the Advance Watch account id (Instagram 17841447657748130).

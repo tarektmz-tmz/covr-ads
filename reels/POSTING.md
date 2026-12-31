@@ -9,8 +9,8 @@ If Tarek asked in the chat to stop or change something, follow that instead.
    - TRIAL: trial_params {"graduation_strategy":"MANUAL"}, never as a normal reel.
    - NORMAL: share_to_feed true, no trial_params.
    On a timeout do NOT post again: check recent media with get_data.
-5. Only after Instagram worked: `python3 reels/crosspost.py NAME` prints a date and two JSONs. Send each with Metricool createScheduledPost (blogId 8141175). Never send the same one twice: check getScheduledPosts first if unsure.
+5. Only after Instagram worked, the other 3 places through WINDSOR (not Metricool: that account is on the free plan and at its limit). get_connectors: which of tiktok_organic, youtube, threads have the Advance Watch account connected? `python3 reels/crosspost.py NAME` prints connector, action and params for each; run execute_action with that connector's own account id. Never another brand's account (Windsor also holds redeye_army and padel.covr). On a timeout check get_action_history before any retry. A place that is not connected: skip it, add the reel to metricool_backlog.items, no message to Tarek about it.
 6. Write media_id, permalink, time and crosspost ids in the queue; commit, push.
-7. Next time you are awake, check the last cross-posts with getScheduledPosts: PUBLISHED = done. "Could not upload video thumbnail" on YouTube is only a warning. "account limit" = tell Tarek and add the reel to metricool_backlog.items.
+7. TikTok: AI label on (is_ai_generated true), because the voice is AI made and TikTok requires the label.
 8. One short line to Tarek. Normal reels: remind him of the Dubai location tag.
-Cards: Threads + TikTok (photo post; tiktokData.title = first caption line). Stories: Instagram only.
+Cards: Instagram, then Windsor threads create_image_post {image_url, text under 500 characters} and tiktok_organic create_photo_post {photo_urls, title = first caption line, caption, auto_add_music false, is_brand_organic true}. YouTube takes no images. Stories: Instagram only.

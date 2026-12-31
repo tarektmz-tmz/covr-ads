@@ -188,7 +188,7 @@
       "kind": "trial"
     }
   ],
-  "CROSSPOST_ALL": "Tarek 31 Dec 2026: Metricool upgraded. EVERY reel (normal AND trial, duplicates fine) goes to Instagram + TikTok + YouTube Shorts + Threads. Steps: reels/POSTING.md, helper reels/crosspost.py NAME. Cards: Instagram + Threads + TikTok. If a cross-post fails with \"account limit\": tell Tarek, add to metricool_backlog.",
+  "CROSSPOST_ALL": "Tarek 31 Dec 2026: EVERY reel (normal AND trial, duplicates fine) goes to Instagram + TikTok + YouTube Shorts + Threads. Through WINDSOR (he pays Windsor Basic), NOT Metricool (free plan, at its limit). Any Metricool step in a scheduled task = do it as in reels/POSTING.md instead. Places not connected in Windsor yet: skip, add to metricool_backlog.",
   "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
   "availability": {
     "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
@@ -1091,6 +1091,6 @@
       "five_tests (TikTok, YouTube, Threads)"
     ],
     "note": "Not sent. Send only if Tarek says so.",
-    "status": "31 Dec 19:00 test after the upgrade still failed: account limit. Tarek must check the upgrade is on the right Metricool account. Next try: 1 Jan 10:27."
+    "status": "31 Dec: Metricool is on the free plan. Send through Windsor once TikTok, YouTube, Threads are connected there, if Tarek says so."
   }
 }

@@ -1,8 +1,8 @@
-"""Make the 2 Metricool posts (TikTok+YouTube, Threads) for a reel that is live on Instagram.
-python3 crosspost.py NAME [YYYY-MM-DDTHH:MM:SS Dubai]   (default: now + 10 min; NAME = publish/<NAME>_reel_9x16.mp4)
-Prints date + two info JSONs for createScheduledPost, blogId 8141175. Posts nothing itself."""
-import json,sys,subprocess,datetime as D,pathlib
-R=pathlib.Path(__file__).parent; TZ=D.timezone(D.timedelta(hours=4))
+"""Windsor calls for TikTok, YouTube Shorts and Threads, for a reel that is live on Instagram.
+python3 crosspost.py NAME   (NAME = publish/<NAME>_reel_9x16.mp4)
+Prints connector, action and params for execute_action. Posts nothing itself."""
+import json,sys,subprocess,pathlib
+R=pathlib.Path(__file__).parent
 def threads(cap,n=480):
     ls=cap.split('\n'); first=next(l for l in ls if l.strip())
     keep=lambda l: l==first or any(k in l for k in ('AED','🇦🇪','📍','📲','📘','ink in bio','link in our bio'))
@@ -19,16 +19,12 @@ def title(cap):
     if m: return m[0]
     c=t[:88]; k=max(c.rfind('. '),c.rfind('? '),c.rfind('! '))
     return c[:k+1] if k>15 else c[:c.rfind(' ')]
-def make(name,when):
+def make(name):
     sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
-    u=f'https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/{sha}/reels/publish/{name}'
+    v=f'https://raw.githubusercontent.com/tarektmz-tmz/covr-ads/{sha}/reels/publish/{name}_reel_9x16.mp4'
     cap=(R/f'publish/{name}_caption.txt').read_text().strip()
-    base=dict(autoPublish=True,draft=False,media=[u+'_reel_9x16.mp4'],publicationDate=dict(dateTime=when,timezone='Asia/Dubai'))
-    a=dict(base,text=cap,videoThumbnailUrl=u+'_cover_9x16.jpg',providers=[{'network':'tiktok'},{'network':'youtube'}],
-        tiktokData=dict(title=title(cap),commercialContentOwnBrand=True,autoAddMusic=False,privacyOption='PUBLIC_TO_EVERYONE'),
-        youtubeData=dict(title=title(cap),type='short',privacy='public',madeForKids=False))
-    return a,dict(base,text=threads(cap),providers=[{'network':'threads'}],threadsData={})
+    return [('tiktok_organic','create_video_post',dict(video_url=v,caption=cap,is_brand_organic=True,is_ai_generated=True)),
+            ('youtube','upload_video',dict(video_url=v,title=title(cap),description=cap,made_for_kids=False,privacy_status='public',default_language='en',default_audio_language='en')),
+            ('threads','create_video_post',dict(video_url=v,text=threads(cap)))]
 if __name__=='__main__':
-    w=sys.argv[2] if len(sys.argv)>2 else (D.datetime.now(TZ)+D.timedelta(minutes=10)).strftime('%Y-%m-%dT%H:%M:00')
-    print('date:',w+'+04:00')
-    for x in make(sys.argv[1],w): print(json.dumps(x,ensure_ascii=False))
+    for c,a,p in make(sys.argv[1]): print(c,a,json.dumps(p,ensure_ascii=False))
