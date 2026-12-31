@@ -363,3 +363,8 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 ## Update 31 Dec 2026 (reel endings + avatar size)
 - Reels cut right after the last spoken word ("...we will send you the link"). No pause or held screen at the end (top10_trials/build.py TAIL=.25).
 - Avatar is never full screen: small, faded cut-out in the bottom corner with a Rolex store background behind, as usual. No face at the end.
+
+## Update 31 Dec 2026 (link in bio ending, January trials)
+- Tarek: the guide goes in ALL trial reels and all of them end with "link in bio", not "Comment guide". Ending visuals = his profile, a tap on the bio link, the Links screen with The Rolex Guide highlighted and Our Website dark, then the guide page: reels/top10_trials/biolink.py (on by default in build.py). Old reels get it with reels/top10_trials/repeats.py (0 credits, his existing voice).
+- Trials 2 to 9 Jan: reels/grid_queue.json, trials_jan (17 reels, each with its own scheduled task).
+- Avatar, when it is already paid for: small faded cut-out in the corner for the ENTIRE video, ending included (corrects "No face at the end").

@@ -22,11 +22,11 @@ F,fit,txt,box,put,e,cl,back,paste=b.F,b.fit,b.txt,b.box,b.put,b.e,b.cl,b.back,b.
 GREEN,WHITE,YEL,INK,GREY,RED=b.GREEN,b.WHITE,b.YEL,b.INK,b.GREY,b.RED; PALE=(214,236,224); GOLD=(163,126,44); WINE=(140,20,26)
 MAIN=WINE if C.get('loss') else GREEN; MPALE=(248,220,220) if C.get('loss') else PALE; A={}; PAT=C.get('brand')=='patek'
 if PAT: GREEN=MAIN=(18,38,74); PALE=MPALE=(206,218,240)
-SC=C['scenes']; ST=[at(s['at'])-.05 for s in SC]; REAL=at(C.get('real','We are real dealers'))-.05; NOG=not C.get('guide'); GD=[(k,at(p)-.08) for k,p in C.get('guide',[])]; GUI=words[-1]['e']+.2 if NOG else GD[0][1]; LINK=1e9 if NOG else at(C['link'])-.1; TOTAL=round(TOTAL+(1.3 if NOG else 0),2)   # NOG: no guide (Patek reels), own ending
-BIO=os.environ.get('BIO','1')=='1' and not NOG; LINK=min(LINK,TOTAL-3.8) if BIO else LINK   # BIO (31 Dec): profile -> links -> guide page, see biolink.py
+SC=C['scenes']; ST=[at(s['at'])-.05 for s in SC]; REAL=at(C.get('real') or C.get('bio') or 'We are real dealers')-.05; NOG=not C.get('guide'); GD=[(k,at(p)-.08) for k,p in C.get('guide',[])]; GUI=words[-1]['e']+.2 if NOG else GD[0][1]; LINK=1e9 if NOG else at(C['link'])-.1; TOTAL=round(TOTAL+(1.3 if NOG else 0),2)   # NOG: no guide (Patek reels), own ending
+BIO=os.environ.get('BIO','1')=='1' and not NOG; LINK=(at(C['bio'])-.08+C.get('biod',0) if C.get('bio') else min(LINK,TOTAL-3.8)) if BIO else LINK; NOLAP=BIO and GUI>=LINK-.5; GUI=min(GUI,LINK) if BIO else GUI; GUI=LINK if NOLAP else GUI; REAL=min(REAL,GUI)   # BIO (31 Dec): profile -> links -> guide page, see biolink.py
 BGT=[0]+ST+[REAL,GUI]+([] if NOG else [LINK]); BGN=[BGS[(C['bg']+i)%6] for i in range(len(BGT))]; BGN=C.get('bgn') or BGN; HERO=C.get('hero') or [w[0] for s in SC for w in s.get('w',[])]
 def src(n):
-    p=D+n+'.png' if os.path.exists(D+n+'.png') else HERE+f'../make_money_reel/img/{n}.png'; p=p if os.path.exists(p) else HERE+f'../assets/retail-reel/{n}.png'; im=Image.open(p).convert('RGBA'); return im.crop(im.getchannel('A').getbbox())
+    p=D+n+'.png' if os.path.exists(D+n+'.png') else HERE+f'../make_money_reel/img/{n}.png'; p=p if os.path.exists(p) else HERE+f'dd/{n}.png'; p=p if os.path.exists(p) else HERE+f'../assets/retail-reel/{n}.png'; im=Image.open(p).convert('RGBA'); return im.crop(im.getchannel('A').getbbox())
 def cut(n,h):
     im=src(n); im=im.resize((round(im.width*h/im.height),h),Image.LANCZOS); p=60; o=Image.new('RGBA',(im.width+2*p,h+2*p)); a=Image.new('L',o.size,0); a.paste(im.getchannel('A').point(lambda v:int(v*.55)),(p+10,p+20)); o.putalpha(a.filter(ImageFilter.GaussianBlur(16))); o.alpha_composite(im,(p,p)); return o
 def pill(t,bg,fg,s=62,h=108,w=820): x=fit(t,w,s,fg); c=box(x.width+80,h,bg+(255,),28); put(c,x,c.height/2); return c
@@ -79,7 +79,7 @@ def init():
         for v in s.get('w',[]):
             A['L'+v[0]]=cut(v[0],670 if not s.get('ev') else 625); k=len(s['w']); A['S'+v[0]]=cut(v[0],{1:650,2:620,3:540}[k])
             if v[1]: l=fit(v[1],780,58,WHITE); q=box(l.width+90,96,GREEN+(255,),26); put(q,l,q.height/2); A['T'+v[0]]=q
-        n=box(900,150,MAIN+(255,),28); g=txt(str(len(SC)-i if C.get('count') else i+1),F(100),YEL); one=len(SC)==1; one or n.alpha_composite(g,(75,(n.height-g.height)//2)); put(n,fit(s['name'],660,78,WHITE),82,480 if one else 540); put(n,fit(s['sub'],660,38,MPALE,'SemiBold'),146,480 if one else 540); A[f'N{i}']=n
+        n=box(900,150,MAIN+(255,),28); g=txt(str(len(SC)-i if C.get('count') else i+1),F(100),YEL); one=len(SC)==1 or bool(C.get('nonum')); one or n.alpha_composite(g,(75,(n.height-g.height)//2)); put(n,fit(s['name'],660,78,WHITE),82,480 if one else 540); put(n,fit(s['sub'],660,38,MPALE,'SemiBold'),146,480 if one else 540); A[f'N{i}']=n
         if 'pass' in s: A[f'B{i}']=boarding(*s['pass'])
         for j,v in enumerate(s.get('ev',[])): A[f'E{i}{j}']=pill(v[2],{'P':RED,'U':GREEN,'Y':YEL}[v[0]],INK if v[0]=='Y' else WHITE,80,126) if v[0] in 'PUY' else card(*([v[0]]+v[2:]))
         for j,(m,_) in enumerate(s.get('why',[])): A[f'W{i}{j}']=tick(m,RED if 'LOSE' in m else GREEN if j==0 else YEL,WHITE if j==0 or 'LOSE' in m else INK).resize((784,200),Image.LANCZOS)
@@ -150,7 +150,8 @@ def scene(cv,t,i,s1):
     paste(cv,A[f'N{i}'],MID-(1-e(d/.3))*900,490); ev=s.get('ev',[])
     if 'pass' in s: q=e((d-.1)/.35); paste(cv,A[f'B{i}'],MID,970+(1-q)*220+5*math.sin(d*2),q)
     vs=s.get('w',[]); k=len(vs)
-    if ev and vs: q=e((d-.12)/.3); paste(cv,A['L'+vs[0][0]],MID,903+math.sin(d*2)*4,q,min(1.02,.96+.008*d))
+    if s.get('art'): OWN.art(cv,s['art'],t,d)
+    if ev and vs and not s.get('all'): q=e((d-.12)/.3); paste(cv,A['L'+vs[0][0]],MID,903+math.sin(d*2)*4,q,min(1.02,.96+.008*d))
     elif vs:
         cur=[v for v in vs if t>=at(v[2])-.08]; X=safe(s['all'])-.05; w=W/k*.93
         if t>=X or not cur:
@@ -178,6 +179,7 @@ def pepscene(cv,t,i):
 def frame(t):
     cv=bg(t).convert('RGBA')
     if NAME=='pepsi_bezel' and t<REAL: pepscene(cv,t,0)
+    elif C.get('own') and t<REAL: OWN.scene(cv,t)
     elif t<ST[0]:
         hookbg(cv,t); paste(cv,A['hook'],MID,560,1,.95+.05*back(t/.3+.5)); hs=[at(p)-.05 for p,_ in C['pills']]; hs[0]=0
         for a0,a1,p in zip(hs,hs[1:]+[ST[0]],A['h']):
@@ -190,7 +192,7 @@ def frame(t):
     S=b.screens
     if NOG and t>=GUI:
         d=t-GUI; paste(cv,A['link'],MID,600,e(d/.2),.85+.15*back(d/.28)); [paste(cv,A['S'+n],MID+x,1120+(1-e((d-.08*j)/.35))*200+5*math.sin(d*2+j),e((d-.08*j)/.35),z) for j,(n,x,z) in enumerate((('n5712',-300,.95),('n5726',300,.95),('n5711',0,1.12)))]; paste(cv,A['endp'],MID,1530,e((d-.5)/.2),(.8+.2*back((d-.5)/.28))*(1+.02*math.sin(d*6)))
-    if GV and not NOG and GUI<=t<LINK+.25:
+    if GV and not NOG and not NOLAP and GUI<=t<LINK+.25:
         d=t-GUI; q=e(d/.35); z=e((t-LINK)/.35); paste(cv,A['gt'],MID-(1-q)*900-z*900,530,q*(1-z)); paste(cv,laptop(d),MID+(1-q)*900-z*900,1035,q*(1-z),.9)
     for j,(k,a0) in enumerate([] if GV else GD):
         a1=(GD+[('',LINK)])[j+1][1]
@@ -207,6 +209,7 @@ def frame(t):
     if not (BIO and t>=LINK): paste(cv,A['plq'] if t<GUI or NOG else b.A['plq'],MID,290 if t<ST[0] else 316)
     caption(cv,t); paste(cv,b.A['awc'],MID,1735); return cv.convert('RGB')
 def cover(out):
+    if C.get('own'): return OWN.cover(out)
     cv=bgl(BGN[0]).filter(ImageFilter.GaussianBlur(26)); a=(cv.width-W)//2; c=(cv.height-H)//2; cv=cv.crop((a,c,a+W,c+H)).convert('RGBA'); sh=Image.new('L',(1,H)); [sh.putpixel((0,y),int(150*min(1,max(0,(y-1250)/420)))) for y in range(H)]; k=Image.new('RGBA',(W,H),((60,6,10) if C.get('loss') else (8,16,36) if PAT else (4,40,26))+(255,)); k.putalpha(sh.resize((W,H))); cv.alpha_composite(k)
     L=C.get('cover') or HERO; L=(L*3)[:3]; P=((L[1],250,1170,690,13),(L[2],830,1170,690,-13),(L[0],540,1150,830,0)) if len(set(L))>2 else ((L[0],330,1160,790,8),(L[1],750,1160,790,-8))
     for n,x,y,h,r in P: paste(cv,cut(n,h).rotate(r,Image.BICUBIC,expand=True).convert('RGBa').filter(ImageFilter.GaussianBlur(5)).convert('RGBA'),x,y,.84)
@@ -218,6 +221,9 @@ def init():
         A['pp']=[]
         for j,(tx,p,q,c) in enumerate(C['pep']): A[f'pp{j}']=pill(tx,c,INK if c==YEL else WHITE,72,120); A['pp'].append((f'pp{j}',p,q))
         for n in range(1,6): A[f'ck{n}']=pill(f'CLICK {n}  =  +{n} HOUR'+('S' if n>1 else ''),YEL,INK,72,120)
+if C.get('own') or any(s.get('art') for s in SC):
+    import own as OWN; OWN.setup(sys.modules[__name__]); _j=init
+    def init(): _j(); OWN.init()
 TMP=os.environ.get('TMPD','/tmp')+'/'
 def chunk(a):
     i0,i1,p=a; ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','18','-pix_fmt','yuv420p',p],stdin=subprocess.PIPE)

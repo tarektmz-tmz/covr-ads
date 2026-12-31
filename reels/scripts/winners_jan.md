@@ -41,3 +41,6 @@ Your flight is boarding. The Rolex counter offers you two watches. You have five
 6 Jan 10:37 6 lost value | 13:37 New 6
 7 Jan 10:37 New 7 | 13:37 New 8
 Replaced repeats (no guide inside): remake_airport 2 Jan, remake_datejust_top5 3 Jan. Moved to 8-9 Jan: lost_value_v3 goes to 6 Jan, first Rolex, going up, make money, long game to 8-9 Jan. 4 checks: trial 4 Jan instead of normal on 5 Jan 21:37.
+
+## Status 31 Dec
+All 8 voices made, all 8 new reels + 9 repeats built with the link in bio ending and scheduled as trials 2 to 9 Jan (list: grid_queue.json, trials_jan). Exact spoken words: top10_trials/display_words.py.

@@ -120,6 +120,6 @@ if __name__=='__main__':
         o.save(out,quality=90); sys.exit()
     n=round(TOTAL*FPS); K=16; st=math.ceil(n/K)
     with Pool(4,initializer=init) as p: ps=p.map(chunk,[(k*st,min(n,(k+1)*st),TMP+f'ww_{k:02d}.mp4') for k in range(K)],1)
-    open(TMP+'ww.txt','w').write(''.join(f"file '{x}'\n" for x in ps)); sfx(TOTAL,TMP+'ww.wav'); V=os.environ.get('VOICE')
-    au=['-i',V,'-filter_complex',f'[2:a]atempo={T.SP},apad[v];[1:a]volume=.45[s];[v][s]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.9:level=false[a]','-map','0:v','-map','[a]'] if V else ['-map','0:v','-map','1:a']
+    open(TMP+'ww.txt','w').write(''.join(f"file '{x}'\n" for x in ps)); sfx(TOTAL,TMP+'ww.wav'); __import__('biolink').taps(TMP+'ww_tap.wav',TOTAL,LINK,TOTAL-LINK); V=os.environ.get('VOICE')
+    au=['-i',V,'-i',TMP+'ww_tap.wav','-filter_complex',f'[2:a]atempo={T.SP},apad[v];[1:a]volume=.45[s];[3:a]aformat=sample_rates=48000[k];[v][s][k]amix=inputs=3:duration=shortest:normalize=0,alimiter=limit=0.9:level=false[a]','-map','0:v','-map','[a]'] if V else ['-map','0:v','-map','1:a']
     subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',TMP+'ww.txt','-i',TMP+'ww.wav',*au,'-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-t',str(TOTAL),'-movflags','+faststart',out],check=True); print('done',TOTAL)

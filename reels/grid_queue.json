@@ -1,5 +1,5 @@
 {
-  "FACE_PAUSED_30DEC_TO_3JAN": "READ FIRST, overrides the grid routine for 30 Dec to 5 Jan (Tarek approved the plan 30 Dec). Card 17:37 goes out every day even if Knowledge or Face is empty. 'PAUSED' = that slot posts NOTHING and is not 'missing'. 30 + 31 Dec: 19:37 nothing (a trial goes out), 21:37 posts the KNOWLEDGE reel (30 Dec patek_japan_part1_v2, 31 Dec datejust_box_papers), Face PAUSED. 1 Jan: 19:37 remake_sky_dweller_bezel, 21:37 nothing. 2 Jan: 19:37 nautilus5 (normal reel), 21:37 nothing. 3 Jan: 19:37 nothing (repeat trial goes out by its own task), 21:37 nothing. 4 Jan: 19:37 nothing, 21:37 FACE remake_ranking_12_tier_list. 5 Jan: 19:37 nothing, 21:37 FACE remake_four_checks. Repeat trials are in repeat_trials (own tasks).",
+  "FACE_PAUSED_30DEC_TO_3JAN": "READ FIRST, overrides the grid routine for 30 Dec to 5 Jan (Tarek approved the plan 30 Dec). Card 17:37 goes out every day even if Knowledge or Face is empty. 'PAUSED' = that slot posts NOTHING and is not 'missing'. 30 + 31 Dec: 19:37 nothing (a trial goes out), 21:37 posts the KNOWLEDGE reel (30 Dec patek_japan_part1_v2, 31 Dec datejust_box_papers), Face PAUSED. 1 Jan: 19:37 remake_sky_dweller_bezel, 21:37 nothing. 2 Jan: 19:37 nautilus5 (normal reel), 21:37 nothing. 3 Jan: 19:37 nothing (repeat trial goes out by its own task), 21:37 nothing. 4 Jan: 19:37 nothing, 21:37 FACE remake_ranking_12_tier_list. 5 Jan: 19:37 nothing, 21:37 FACE remake_pepsi_bezel (four_checks goes out as a trial 4 Jan). Trials are in trials_jan (own tasks).",
   "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
   "availability": {
     "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
@@ -178,7 +178,7 @@
     },
     {
       "name": "remake_four_checks",
-      "status": "ready",
+      "status": "scheduled_as_trial",
       "note": "Face cover built 22 Dec with reels/face_cover/build.py (approved airport layout)",
       "guide_line": "G2",
       "original_views": "52K (4 Dec)"
@@ -368,7 +368,7 @@
         "card_status": "made",
         "knowledge": "PAUSED",
         "knowledge_status": "Submariner reel on hold",
-        "face": "remake_four_checks",
+        "face": "remake_pepsi_bezel",
         "face_status": "ready"
       },
       {
@@ -676,49 +676,50 @@
       {
         "name": "lost_value_v3",
         "slot": "2 Jan 10:37",
-        "status": "scheduled"
+        "status": "replaced by trials_jan"
       },
       {
         "name": "remake_airport",
         "slot": "2 Jan 13:37",
-        "status": "scheduled"
+        "status": "replaced by trials_jan"
       },
       {
         "name": "never_buy_retail_v4",
         "slot": "3 Jan 10:37",
-        "status": "scheduled"
+        "status": "replaced by trials_jan"
       },
       {
         "name": "remake_datejust_top5",
         "slot": "3 Jan 13:37",
-        "status": "scheduled"
+        "status": "replaced by trials_jan"
       },
       {
         "name": "rolex_guide_store_offer",
         "slot": "3 Jan 19:37",
-        "status": "scheduled"
+        "status": "replaced by trials_jan"
       },
       {
         "name": "remake_top5_first_rolex",
         "slot": "4 Jan 10:37",
-        "status": "scheduled"
+        "status": "replaced by trials_jan"
       },
       {
         "name": "going_up_v1",
         "slot": "4 Jan 13:37",
-        "status": "scheduled"
+        "status": "replaced by trials_jan"
       },
       {
         "name": "make_money",
         "slot": "5 Jan 10:37",
-        "status": "scheduled"
+        "status": "replaced by trials_jan"
       },
       {
         "name": "remake_long_game",
         "slot": "5 Jan 13:37",
-        "status": "scheduled"
+        "status": "replaced by trials_jan"
       }
-    ]
+    ],
+    "status": "REPLACED 31 Dec by trials_jan (same reels with the link in bio ending). Do not post from this list."
   },
   "resolution_2027": {
     "status": "v1 (media 18200806936404162) deleted by Tarek 31 Dec: face too big, long pause at the end. v2 built (small faded in the corner, no face at the end, cuts after 'link'): shown to him, waiting for his yes to post as normal reel",
@@ -728,5 +729,113 @@
   "newyear_warning": {
     "status": "scheduled 31 Dec 15:37 Dubai, normal reel (Tarek 31 Dec: ok yes)",
     "files": "reels/publish/newyear_warning_*"
+  },
+  "trials_jan": {
+    "approved": "Tarek 31 Dec: 'Yes, do both' (link in bio ending on all trials + the 8 new voices)",
+    "how": "trial reels, graduation MANUAL, guide in all, every reel ends with link in bio. Files publish/<name>_reel_9x16.mp4, _cover_9x16.jpg, _caption.txt. No Metricool. trial_ = new idea, bio_ = exact repeat with the new ending",
+    "items": [
+      {
+        "name": "trial_daydate5",
+        "slot": "2 Jan 10:37",
+        "trigger": "trig_012h7z1QztcUR7ZttEsV9vzd",
+        "status": "scheduled"
+      },
+      {
+        "name": "bio_datejust_top5",
+        "slot": "2 Jan 13:37",
+        "trigger": "trig_01KBjFL33pAaHHT3c2UMotJR",
+        "status": "scheduled"
+      },
+      {
+        "name": "bio_never_buy_retail_v4",
+        "slot": "3 Jan 10:37",
+        "trigger": "trig_018mtugGuXEb4Rre9RDj8b8p",
+        "status": "scheduled"
+      },
+      {
+        "name": "trial_daydate_retail",
+        "slot": "3 Jan 13:37",
+        "trigger": "trig_01Jhj7g42PYH8M5E8QmrJGsb",
+        "status": "scheduled"
+      },
+      {
+        "name": "bio_rolex_guide_store_offer",
+        "slot": "3 Jan 19:37",
+        "trigger": "trig_01FSNvYNNLz6Me6Up42eLndn",
+        "status": "scheduled"
+      },
+      {
+        "name": "bio_four_checks",
+        "slot": "4 Jan 10:37",
+        "trigger": "trig_01GwPqaj9MoWQjgtJ19mWyiE",
+        "status": "scheduled"
+      },
+      {
+        "name": "trial_dealer4",
+        "slot": "4 Jan 13:37",
+        "trigger": "trig_01FttqCAnChLPDxtmHE33291",
+        "status": "scheduled"
+      },
+      {
+        "name": "trial_sub_bezel",
+        "slot": "5 Jan 10:37",
+        "trigger": "trig_01RAP8mp82xuMGhWTCeSFH4f",
+        "status": "scheduled"
+      },
+      {
+        "name": "trial_rosegold5",
+        "slot": "5 Jan 13:37",
+        "trigger": "trig_012wgvk616BqNb1kGLjfazNR",
+        "status": "scheduled"
+      },
+      {
+        "name": "bio_lost_value_v3",
+        "slot": "6 Jan 10:37",
+        "trigger": "trig_01JzFTZPu4tuFYt9a97xei29",
+        "status": "scheduled"
+      },
+      {
+        "name": "trial_wrong_metal",
+        "slot": "6 Jan 13:37",
+        "trigger": "trig_01HpFiAnrsZeJPAebZtwaSZ3",
+        "status": "scheduled"
+      },
+      {
+        "name": "trial_boarding2",
+        "slot": "7 Jan 10:37",
+        "trigger": "trig_01CkPZHBJXpWJXAeuicVUW9N",
+        "status": "scheduled"
+      },
+      {
+        "name": "trial_worth_wait",
+        "slot": "7 Jan 13:37",
+        "trigger": "trig_01VTVHmVYErSQFNj8v9qX8DH",
+        "status": "scheduled"
+      },
+      {
+        "name": "bio_top5_first_rolex",
+        "slot": "8 Jan 10:37",
+        "trigger": "trig_01Voet6Pyzp7GgLxTyDZ3pf6",
+        "status": "scheduled"
+      },
+      {
+        "name": "bio_going_up_v1",
+        "slot": "8 Jan 13:37",
+        "trigger": "trig_01HPNTJHBaCsnpBWkvWBFPuq",
+        "status": "scheduled"
+      },
+      {
+        "name": "bio_make_money",
+        "slot": "9 Jan 10:37",
+        "trigger": "trig_01TGP2241uDJWiHFBppQG7rF",
+        "status": "scheduled"
+      },
+      {
+        "name": "bio_long_game",
+        "slot": "9 Jan 13:37",
+        "trigger": "trig_011yQSULbdjtCUBn96K3wQxv",
+        "status": "scheduled"
+      }
+    ]
   }
 }
