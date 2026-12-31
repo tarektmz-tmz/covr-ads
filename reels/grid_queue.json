@@ -532,6 +532,12 @@
       "posted": "2026-12-27 11:52 Dubai",
       "type": "normal reel",
       "cta": "Comment GUIDE"
+    },
+    {
+      "date": "2026-12-31 07:48 Dubai",
+      "what": "trial makelose (T comparison: makes you money vs makes you lose money), Tarek: trial, now",
+      "media_id": "17927090280536967",
+      "files": "reels/publish/trial_makelose_*"
     }
   ],
   "waiting_ok": [],
@@ -712,5 +718,8 @@
         "status": "scheduled"
       }
     ]
+  },
+  "resolution_2027": {
+    "status": "voice done (duo/resolution_final.mp4). Tarek 31 Dec: add his avatar video, post as NORMAL reel. Look G, about 13 credits: waiting for his yes"
   }
 }
