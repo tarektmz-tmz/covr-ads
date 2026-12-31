@@ -722,9 +722,11 @@
     "status": "REPLACED 31 Dec by trials_jan (same reels with the link in bio ending). Do not post from this list."
   },
   "resolution_2027": {
-    "status": "v1 (media 18200806936404162) deleted by Tarek 31 Dec: face too big, long pause at the end. v2 built (small faded in the corner, no face at the end, cuts after 'link'): shown to him, waiting for his yes to post as normal reel",
+    "status": "POSTED 31 Dec 09:28 Dubai as normal reel (v3, avatar small in the corner all video), Tarek OK",
     "files": "reels/publish/resolution_2027_*",
-    "look": "G"
+    "look": "G",
+    "media_id": "17968242149997504",
+    "permalink": "https://www.instagram.com/reel/Dhmeeq3g9-r/"
   },
   "newyear_warning": {
     "status": "scheduled 31 Dec 15:37 Dubai, normal reel (Tarek 31 Dec: ok yes)",
