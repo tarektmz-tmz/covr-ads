@@ -5,7 +5,8 @@
       "date": "2027-01-01",
       "time": "10:17",
       "name": "trial_best_datejust",
-      "kind": "trial"
+      "kind": "trial",
+      "media_id": "18392370634236206"
     },
     {
       "date": "2027-01-01",
@@ -785,8 +786,9 @@
       {
         "name": "best_datejust",
         "slot": "1 Jan 10:17",
-        "status": "scheduled",
-        "media_id": null
+        "status": "posted",
+        "media_id": "18392370634236206",
+        "posted_at": "2027-01-01 10:18 Dubai"
       },
       {
         "name": "airport",
@@ -1088,7 +1090,8 @@
       "resolution_2027 (TikTok, YouTube, Threads)",
       "newyear_warning (TikTok, YouTube, Threads)",
       "04_offshore_26238st (card, 31 Dec: threads + tiktok)",
-      "five_tests (TikTok, YouTube, Threads)"
+      "five_tests (TikTok, YouTube, Threads)",
+      "trial_best_datejust"
     ],
     "note": "Not sent. Send only if Tarek says so.",
     "status": "31 Dec: Metricool is on the free plan. Send through Windsor once TikTok, YouTube, Threads are connected there, if Tarek says so."
