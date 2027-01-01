@@ -12,7 +12,8 @@
       "date": "2027-01-01",
       "time": "15:27",
       "name": "trial_airport",
-      "kind": "trial"
+      "kind": "trial",
+      "media_id": "17919911601280855"
     },
     {
       "date": "2027-01-01",
@@ -811,8 +812,14 @@
       {
         "name": "airport",
         "slot": "1 Jan 15:27",
-        "status": "scheduled",
-        "media_id": null
+        "status": "posted",
+        "media_id": "17919911601280855",
+        "permalink": "https://www.instagram.com/reel/DhpsccauIqk/",
+        "crosspost": {
+          "tiktok": "posted (no id returned)",
+          "youtube": "mjiXB0l5bTw"
+        },
+        "posted": "2027-01-01 15:28"
       },
       {
         "name": "first_rolex",
