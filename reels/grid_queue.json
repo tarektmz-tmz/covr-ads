@@ -19,7 +19,14 @@
       "date": "2027-01-01",
       "time": "20:37",
       "name": "remake_sky_dweller_bezel",
-      "kind": "normal"
+      "kind": "normal",
+      "media_id": "18112285505569580",
+      "permalink": "https://www.instagram.com/reel/DhqP8PWHyxn/",
+      "crosspost": {
+        "tiktok": "posted (no id returned)",
+        "youtube": "9Ur4Ucx_NU4",
+        "threads_metricool": "497974493"
+      }
     },
     {
       "date": "2027-01-02",
@@ -1130,7 +1137,7 @@
   "metricool_free": {
     "month": "2027-01",
     "limit": 20,
-    "used": 0,
+    "used": 1,
     "note": "Threads only. 1 per reel."
   },
   "GUIDE_RULE": "Tarek 1 Jan 2027: EVERY reel and trial ends with about 10-15 s of the Rolex Buying Guide and \"link in our bio\" (video AND caption), Patek reels too. No reel goes out without it. Same saved voice (top10_trials/guide_voice, 0 credits), a different look each time. Before posting, look at the last 12 s of the video."
