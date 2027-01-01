@@ -3,8 +3,15 @@ import math,random
 import numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFilter,ImageFont,ImageChops
 def get(w):
-    R=type('K',(),{})(); P={}; at=w.at; MID=w.MID; e=w.e; W,M,RD=w.WHITE,w.MINT,w.RED; D=w.HERE+'five_tests/'; L=Image.LANCZOS; BI=Image.BICUBIC
-    ST=[at(x)-.08 for x in ('Two','Three','Four','Five Got','Failing','So before')]; NM=['THE BRACELET','THE BEZEL','THE CROWN','THE DATE','THE CHRONOGRAPH']; Z=.58
+    R=type('K',(),{})(); P={}; SPL=w.C.get('only')   # only = one part of the 5 checks (parts in win_reels.py); phrases that are not said are 'never' (1e5)
+    def at(p):
+        try: return w.at(p)
+        except KeyError: return 1e5
+    MID=w.MID; e=w.e; W,M,RD=w.WHITE,w.MINT,w.RED; D=w.HERE+'five_tests/'; L=Image.LANCZOS; BI=Image.BICUBIC
+    ST=[at(x)-.08 for x in (('Rotate','Wind','Move','Got a','Failing','So before') if SPL else ('Two','Three','Four','Five Got','Failing','So before'))]; ORD=({'bracelet':[0],'bezel':[1,2],'date':[3,4]}[SPL] if SPL else [0,1,2,3,4])
+    if SPL and SPL!='bracelet': ST[ORD[0]-1]=-1
+    NM=['THE BRACELET','THE BEZEL','THE CROWN','THE DATE','THE CHRONOGRAPH']; Z=.58
+    F0=min(ST)   # end of the bracelet check
     def poly(size,pts,r=.7):
         m=Image.new('L',size); ImageDraw.Draw(m).polygon(pts,fill=255); return m.filter(ImageFilter.GaussianBlur(r))
     def inpaint(im,mask,r=5):
@@ -107,7 +114,7 @@ def get(w):
         c=M if ok else RD; x=w.fitl([(t,W)],62,660); g=w.glass(x.width+160,112,c,56); g.alpha_composite(x,(44,56-x.height//2)); g.alpha_composite(w.tick(72,ok),(g.width-94,20)); return g
     def init():
         initdj(); initdate(); initdt(); initgear(); initsub()
-        P['n']=[w.fitl([(f'#{i+1}  ',M),(x,W)],100,900) for i,x in enumerate(NM)]
+        P['n']=[w.fitl(([(f'#{ORD.index(i)+1 if i in ORD else 0}  ',M)] if len(ORD)>1 else [])+[(x,W)],100,900) for i,x in enumerate(NM)]
         P['p']={k:pl(*v) for k,v in dict(chain=('LIKE A LOOSE CHAIN',False),str=('STRETCHED LINKS',False),ok1=('TIGHT',True),ok2=('SHARP CLICKS',True),play=('ANY PLAY?',False),smooth=('SMOOTH',True),sand=('SAND IN A GEARBOX',False),svc=('IT NEEDS A SERVICE',False),jump=('JUMPS IN ONE GO',True),stuck=('STUCK HALFWAY',False),zero=('RIGHT AT TWELVE',True)).items()}
         P['q']={k:w.pillt(v,c,c,62) for k,v,c in (('five','5 CHECKS BEFORE YOU BUY',M),('gent','WIND IT GENTLY',W),('start','START',M),('stop','STOP',W),('reset','RESET',M),('one','ONE FAIL? NOT THE END',W))}
         for h in ('10:10 PM',): pass
@@ -125,7 +132,7 @@ def get(w):
     def tlabel(m): h=int(m//60)%12 or 12; return w.pillt(f'{h}:{int(m%60):02d} '+('PM' if m<720 else 'AM'),W,M,70)
     def draw(cv,t):
         z=lambda p:t-at(p)+.06; o_=lambda end:1-w.cl((t-end+.13)/.13)
-        if t<ST[0]:
+        if t<F0:
             td=at('drop')-.02; q=e((t-.1)/.75); dr=62*spring(t-td) if t<at('links')-.1 else 62; s2=at('links')-.12
             if t<s2:
                 if q<1:   # tips over
@@ -135,13 +142,17 @@ def get(w):
                 for i,x in enumerate(w.A['title']): w.paste(cv,x,MID,315+i*138)
                 w.pop(cv,P['p']['chain'],MID,1455,z('like a loose'))
             else:
-                a=e((t-s2)/.3); o=o_(ST[0]); w.paste(cv,w.A['head'],MID,262); w.paste(cv,P['n'][0],MID,385,a*o)
+                a=e((t-s2)/.3); o=o_(F0); w.paste(cv,w.A['head'],MID,262); w.paste(cv,P['n'][0],MID,385,a*o)
                 for dr,gp,y,k,al in ((3,0,690,'ok1',a),(66,5,1110,'str',a)):
                     c=shadow(side(dr,gp,n=11,cx=320,cy=430,ww=1742)).resize((1080,1190),Image.BILINEAR); lay=Image.new('RGBA',cv.size); lay.alpha_composite(c.crop((0,0,1080,min(1190,1920-(y-267)))),(0,y-267)); lay.putalpha(lay.getchannel('A').point(lambda v:int(v*al*o))); cv.alpha_composite(lay)
                 w.pop(cv,P['p']['ok1'],800,875,t-s2-.15,o); w.pop(cv,P['p']['str'],560,1470,z('stretched'),o)
             return
-        i=max(j for j,s in enumerate(ST) if t>=s); d=t-ST[i]; end=(ST+[w.GS[0]])[i+1]; o=o_(end) if end<1e5 else 1; w.paste(cv,w.A['head'],MID,262)
-        if i<4: w.paste(cv,P['n'][i+1],MID,385,e(d/.2)*o)
+        i=max(j for j,s in enumerate(ST) if t>=s); d=t-(0 if ST[i]<0 else ST[i]); end=min([x for x in ST+[w.GS[0]] if x>ST[i] and x<9e4]+[1e6]); o=o_(end) if end<1e5 else 1; HK=2.3 if ST[i]<0 else 0
+        if t<HK:   # split reels open on the big title over the first check
+            for k,x in enumerate(w.A['title']): w.paste(cv,x,MID,290+k*116,1-w.cl((t-HK+.13)/.13),.86)
+        else:
+            w.paste(cv,w.A['head'],MID,262)
+            if i<4: w.paste(cv,P['n'][i+1],MID,385,e((t-HK if HK else d)/.2)*o)
         if i==0:
             pt=at('no play')-.06; dx=(9*math.sin((t-pt)*38)*math.exp(-1.5*(t-pt)) if t>pt else 0); w.paste(cv,sub(bez(t),dx),MID+25,930,e(d/.25)*o,.96+.04*e(d/.4)); a=z('sharp'); b=t-pt; w.pop(cv,P['p']['ok2' if b<0 else 'play'],MID,1470,a if b<0 else b,o)
         elif i==1:
@@ -177,7 +188,7 @@ def get(w):
             if t<b:
                 oo=o_(b); w.paste(cv,P['one'],MID,410,e(d/.2)*oo)
                 w.paste(cv,P['mt'],MID,1140,e(d/.3)*oo)
-                for n in range(5): w.pop(cv,P['ch'][n,'no' if n==2 else 'ok'],MID+(n-2)*178,610,d-.08*n,oo)
+                N=len(ORD); [w.pop(cv,P['ch'][n,'no' if n==(2 if N==5 else N-1) else 'ok'],MID+(n-(N-1)/2)*178,610,d-.08*n,oo) for n in range(N)]
             else:
                 x=t-b; k=at('Clue')-.05; mv=e((t-at("it shouldn't"))/.45); w.paste(cv,P['bill'],MID,935,e(x/.25)*o,.95)
                 for n,(g,tk) in enumerate(P['who']):
@@ -189,14 +200,19 @@ def get(w):
         init(); im=P['dbase'].copy(); im=dj(610,0); P['dbase2']=im; P['crn']=im.crop((906,714,972,826)); cm=Image.new('L',(66,112)); ImageDraw.Draw(cm).rectangle((8,8,56,103),fill=255); P['crm']=ImageChops.darker(cm.filter(ImageFilter.GaussianBlur(3)),P['crn'].getchannel('A'))
         def fd(k,n=90):
             g=np.ones((k.height,1),'f4'); r=np.linspace(0,1,n)[:,None]; g[:n]=r; g[-n:]=r[::-1]; m=Image.fromarray((np.repeat(g,k.width,1)*255).astype('uint8')); k.putalpha(ImageChops.multiply(k.getchannel('A'),m)); return k
-        P['fd']=fd; f=np.ones((1000,1080),'f4'); r=np.linspace(0,1,110); f[:110]*=r[:,None]; f[-110:]*=r[::-1][:,None]; f[:,:70]*=np.linspace(0,1,70); P['ff']=Image.fromarray((f*255).astype('uint8')); P['one']=w.fitl([("ONE FAIL DOESN'T ",W),('KILL THE DEAL',M)],96,920); P['mt']=w.cutw('mint',800)
+        P['fd']=fd; f=np.ones((1000,1080),'f4'); r=np.linspace(0,1,110); f[:110]*=r[:,None]; f[-110:]*=r[::-1][:,None]; f[:,:70]*=np.linspace(0,1,70); P['ff']=Image.fromarray((f*255).astype('uint8')); P['one']=w.fitl([("ONE FAIL DOESN'T ",W),('KILL THE DEAL',M)],96,920); P['mt']=w.cutw(w.C['hook'][0],800)
     def cover(cv):
         initdj(); c=shadow(side(62,3.5,cx=300)); cv.alpha_composite(c.crop((0,0,1080,1700)),(0,150))
     def sfx(n,SR):
         """our own clicks: bezel, pushers, date jump"""
         v=np.zeros(n+SR,'f4'); rg=np.random.default_rng(3)
-        def tk(t,f=2600,a=.2,dc=.006,L_=.05): m=int(L_*SR); x=np.arange(m)/SR; s=(np.sin(2*np.pi*f*x)*.6+rg.standard_normal(m)*.5)*np.exp(-x/dc)*a; i=int(t*SR); v[i:i+m]+=s
+        def tk(t,f=2600,a=.2,dc=.006,L_=.05):
+            m=int(L_*SR); x=np.arange(m)/SR
+            if t>len(v)/SR-1: return
+            s=(np.sin(2*np.pi*f*x)*.6+rg.standard_normal(m)*.5)*np.exp(-x/dc)*a; i=int(t*SR); v[i:i+m]+=s
         for c in CL: tk(c,3000,.17)
         tk(at('jump'),1500,.3,.012); [tk(x,1900,.26,.009) for x in (at('Start it'),at('stop it')+.1,at('reset it')+.1)]; k=at('drop'); [tk(k+.05*j,4200,.09,.004) for j in range(6)]
-        a,b=at('sand'),at('needs a')-.15; m=int((b-a)*SR); g=np.convolve(rg.standard_normal(m),[1,-.9],'same')*(.5+.5*np.sign(np.sin(np.arange(m)/SR*2*np.pi*13)))*.028; v[int(a*SR):int(a*SR)+m]+=g; return v[:n]
+        a,b=at('sand'),at('needs a')-.15; m=int((b-a)*SR)
+        if a>9e4: return v[:n]
+        g=np.convolve(rg.standard_normal(m),[1,-.9],'same')*(.5+.5*np.sign(np.sin(np.arange(m)/SR*2*np.pi*13)))*.028; v[int(a*SR):int(a*SR)+m]+=g; return v[:n]
     R.init,R.draw,R.cover,R.sfx=init2,draw,cover,sfx; return R

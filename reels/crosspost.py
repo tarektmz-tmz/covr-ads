@@ -5,10 +5,11 @@ import json,sys,subprocess,pathlib
 R=pathlib.Path(__file__).parent
 def threads(cap,n=480):
     ls=cap.split('\n'); first=next(l for l in ls if l.strip())
-    keep=lambda l: l==first or any(k in l for k in ('AED','🇦🇪','📍','📲','📘','ink in bio','link in our bio'))
+    keep=lambda l: l==first or any(k in l for k in ('AED','🇦🇪','📍','📲','📘','ink in bio','our bio'))
     pick={i for i,l in enumerate(ls) if l.strip() and not l.startswith('#') and keep(l)}
     size=lambda s: len('\n\n'.join(ls[i] for i in sorted(s)).encode('utf-16-le'))//2
-    while size(pick)>n: pick.remove(max(p for p in pick if ls[p]!=first))
+    G=lambda p: '📘' in ls[p] or 'our bio' in ls[p]   # the guide and the bio line always stay (Tarek 1 Jan)
+    while size(pick)>n: pick.remove(max((p for p in pick if ls[p]!=first),key=lambda p:(not G(p),p)))
     for i,l in enumerate(ls):
         if l.strip() and not l.startswith('#') and i not in pick and size(pick|{i})<=n: pick.add(i)
     return '\n\n'.join(ls[i] for i in sorted(pick))

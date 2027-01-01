@@ -387,3 +387,7 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 
 ## Update 31 Dec 2026 (Windsor first, free Metricool as extra)
 - Tarek: all posting through Windsor; Metricool's free 20 a month as an extra from January. Metricool counts EACH APP as 1 (one reel on 3 apps = 3), so about 6 reels a month on 3 apps. Rules: reels/POSTING.md step 5b; count: metricool_free in reels/grid_queue.json.
+
+## Update 1 Jan 2027 (the guide at the end of EVERY reel)
+- Tarek: every reel and trial, already built ones too, ends with about 10-15 s of the Rolex Buying Guide and "link in our bio" (video and caption). No reel goes out without it; the Datejust 5 checks reel (88.9K views in 17 h) had none. Same saved voice, no new credits, but each ending looks different. This replaces "remove it from the Patek video".
+- Windsor plan = 3 apps (Instagram, TikTok, YouTube), up to 75 accounts. TikTok + YouTube connected 1 Jan. Threads only through free Metricool, normal reels only. Steps: reels/POSTING.md.

@@ -4,7 +4,7 @@ REEL=<name> python3 win.py OUT.mp4 [t1,t2 | count = stills] | cover OUT.jpg | wo
 import os,sys,re,math,json,subprocess,wave,importlib.util,types
 import numpy as np
 from multiprocessing import Pool
-from PIL import Image,ImageDraw,ImageFilter,ImageChops,ImageFont
+from PIL import Image,ImageDraw,ImageFilter,ImageChops,ImageFont,ImageEnhance,ImageOps
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,HERE); TMP=os.environ.get('TMPD','/tmp')+'/'; NAME=os.environ['REEL']
 L=types.ModuleType('lib'); exec(open(HERE+'../engine/ref2/lib.py').read().replace(re.search(r"D = '.*?'",open(HERE+'../engine/ref2/lib.py').read()).group(0),"D = %r"%(HERE+'../engine/ref2/')),L.__dict__)
 from win_reels import WIN
@@ -15,6 +15,10 @@ W,H,FPS=1080,1920,30; MID=W/2; SR=48000; MINT,WHITE,GREY=L.MINT,L.WHITE,(205,208
 back=lambda x:1+2.2*(cl(x)-1)**3+1.2*(cl(x)-1)**2
 # ---- words: body + shared guide section
 VSP=C.get('sp',1.10); VOFF=C.get('off',.12); RAW=json.load(open(HERE+SRC+'/words.json')); BW=[dict(w=x['w'],s=(x['s']-VOFF)/VSP,e=(x['e']-VOFF)/VSP) for x in RAW]
+if C.get('parts'):   # [(from,to) in seconds of the recording]: words and sound of only these parts, .28 s apart
+    _n=[];_o=0
+    for a,b in C['parts']: _n+=[dict(w=x['w'],s=x['s']-a+_o,e=x['e']-a+_o) for x in RAW if a<=x['s']<b]; _o+=b-a
+    BW=_n
 def find(ws,p):
     p,_,n=p.partition('#'); n=int(n or 1); p=[T.cln(x) for x in p.split()]
     for i in range(len(ws)-len(p)+1):
@@ -30,7 +34,7 @@ NOG=bool(C.get('noguide')); GS=[G0-.12,gat('It teaches')-.08,gat('We also')-.08,
 if NOG: words=BW; TOTAL=round(BE+.1,2); GS=[1e6]*4   # normal reel without the guide part
 def voice(out):
     pc=lambda p,sp:np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',p,'-af',f'atempo={sp}','-ac','1','-ar','48000','-f','s16le','-']),'<i2').astype('f4')/32768
-    b=pc(HERE+SRC+'/voice.wav',VSP); b=b[:int(BE*SR)].copy(); b=np.pad(b,(0,max(0,int(BE*SR)-len(b)))); b[-1200:]*=np.linspace(1,0,1200); b*=.115/np.sqrt((b[np.abs(b)>.02]**2).mean()); g=pc(HERE+'guide_voice/voice.wav',1); v=np.concatenate([b]+([] if NOG else [np.zeros(int(GAP*SR),'f4'),g])); v=np.pad(v,(0,SR))[:int(TOTAL*SR)]
+    b=pc(HERE+SRC+'/voice.wav',VSP); b=b if not C.get('parts') else np.concatenate([b[round(x*SR):round(y*SR)]*np.minimum(1,np.minimum(np.arange(round(y*SR)-round(x*SR)),np.arange(round(y*SR)-round(x*SR))[::-1])/240) for x,y in C['parts']]); b=b[:int(BE*SR)].copy(); b=np.pad(b,(0,max(0,int(BE*SR)-len(b)))); b[-1200:]*=np.linspace(1,0,1200); b*=.115/np.sqrt((b[np.abs(b)>.02]**2).mean()); g=pc(HERE+'guide_voice/voice.wav',1); v=np.concatenate([b]+([] if NOG else [np.zeros(int(GAP*SR),'f4'),g])); v=np.pad(v,(0,SR))[:int(TOTAL*SR)]
     if hasattr(KIND,'sfx'): v=v+KIND.sfx(len(v),SR)
     if NOG: k=np.zeros(len(v),'f4')
     else: k=TMP+NAME+'_tap.wav'; biolink.taps(k,TOTAL,GS[3],TOTAL-GS[3]); k=pc(k,1); k=np.pad(k,(0,max(0,len(v)-len(k))))[:len(v)]
@@ -60,7 +64,7 @@ def tick(s,ok=True):
     return o.resize((s,s),Image.LANCZOS)
 def init():
     global CAP
-    T.gvideo(); T.lapinit(); A['bg']=L.background(bright=1.12); d=[]; CAP=L.Captions([dict(w=x['w'].replace('ombre','ombré'),s=x['s'],e=x['e']) for x in words],y=1612)
+    T.gvideo(); T.lapinit(); A['bg']=L.background(*([HERE+'../'+C['bg']] if C.get('bg') else []),bright=C.get('bgb',1.12)); d=[]; CAP=L.Captions([dict(w=x['w'].replace('ombre','ombré'),s=x['s'],e=x['e']) for x in words],y=1612)
     A['title']=[fitl(p,132 if len(C['title'])<4 else 118,900) for p in C['title']]; hp=[]
     for p in C['title']: hp+=[(p[0][0]+' ',p[0][1])]
     A['head']=fitl([(p[0],p[1]) for p in (C.get('head') or hp)],56,880)
@@ -73,7 +77,7 @@ def init():
             if k in ('up','down'): z+=[(v[2],money(v[0],v[1],k=='up',True),True),(v[3],money(v[0],v[1],k=='up'),True)]
             else: z.append((p,aed(v[0]) if k=='aed' else pillt(v[0],*({'red':(WHITE,RED),'mint':(MINT,MINT),'w':(WHITE,MINT)}[k])),False))
         s['pl']=z
-    A['gt']=[fitl([('WANT TO LEARN MORE?',WHITE)],70,900),fitl([('THE ROLEX ',WHITE),('BUYING GUIDE',MINT)],100,920)]
+    A['gt']=[fitl(C.get('gt') or [('WANT TO LEARN MORE?',WHITE)],70,900),fitl([('THE ROLEX ',WHITE),('BUYING GUIDE',MINT)],100,920)]
     A['gt2']=fitl([('WHAT THE GUIDE ',WHITE),('SHOWS YOU',MINT)],80,900); A['gt3']=[fitl([('LISTS TO CHOOSE',WHITE)],96,900),fitl([('YOUR BEST WATCH',MINT)],96,900)]; A['gt4']=[fitl([('THE ROLEX ',WHITE),('BUYING GUIDE',MINT)],84,900),fitl([('LINK IN OUR BIO',WHITE)],70,900)]
     for k,ok,a,b,ws in (('buy',True,'WHICH WATCH TO BUY','MAKES YOU MONEY',('skygreen','mint','panda')),('skip',False,'WHICH WATCH TO AVOID','COSTS YOU MONEY',('1_gmt_126715chnr_black','3_submariner_126618ln_black','4_skydweller_336239_black_oysterflex'))):
         c=MINT if ok else RED; g=glass(920,470,c,36); g.alpha_composite(tick(76,ok),(40,34)); x=fitl([(a,WHITE)],64,720); g.alpha_composite(x,(140,72-x.height//2)); im=[cutw(n,285) for n in ws]
@@ -130,9 +134,11 @@ def frame(t):
     else: KIND.draw(cv,t)
     CAP.draw(cv,t); paste(cv,A['awc'],MID,1752,.85); return cv.convert('RGB')
 def cover(out):
-    cv=L.background(bright=.82).convert('RGBA'); sh=Image.new('L',(1,H)); [sh.putpixel((0,y),int(190*cl((y-1050)/500))) for y in range(H)]; k=Image.new('RGBA',(W,H),(0,0,0,255)); k.putalpha(sh.resize((W,H))); cv.alpha_composite(k)
+    cv=L.background(bright=.82).convert('RGBA')
+    if C.get('cbg',C.get('bg')): cv=ImageEnhance.Brightness(ImageOps.fit(Image.open(HERE+'../'+C.get('cbg',C.get('bg'))).convert('RGB'),(W,H))).enhance(C['bgb']).convert('RGBA')
+    sh=Image.new('L',(1,H)); [sh.putpixel((0,y),int(190*cl((y-1050)/500))) for y in range(H)]; k=Image.new('RGBA',(W,H),(0,0,0,255)); k.putalpha(sh.resize((W,H))); cv.alpha_composite(k)
     lg=Image.open(HERE+'../engine/ref2/awc-logo3-rolex.png').convert('RGBA'); lg=lg.crop(lg.getbbox()); r=Image.new('RGBA',(540,540)); ImageDraw.Draw(r).ellipse((0,0,539,539),fill=(255,255,255,255)); r=r.resize((250,250),Image.LANCZOS); z=min(165/lg.width,165/lg.height); lg=lg.resize((round(lg.width*z),round(lg.height*z)),Image.LANCZOS); r.alpha_composite(lg,((250-lg.width)//2,(250-lg.height)//2)); paste(cv,r,855,405)
-    if hasattr(KIND,'cover'): KIND.cover(cv)
+    if hasattr(KIND,'cover') and C.get('only') in (None,'bracelet'): KIND.cover(cv)
     else:
         n=len(C['hook']); h={1:690,2:640,3:610}[n]; sx={1:0,2:400,3:318}[n]
         for j in sorted(range(n),key=lambda j:-abs(j-(n-1)/2)): paste(cv,cutw(C['hook'][j],h),MID+(j-(n-1)/2)*sx,870,1,1 if n<3 or j==1 else .9)

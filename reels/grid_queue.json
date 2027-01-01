@@ -23,7 +23,7 @@
     {
       "date": "2027-01-02",
       "time": "10:17",
-      "name": "trial_first_rolex",
+      "name": "trial_five_tests",
       "kind": "trial"
     },
     {
@@ -53,13 +53,13 @@
     {
       "date": "2027-01-03",
       "time": "20:37",
-      "name": "datejust_box_papers",
+      "name": "check_bracelet",
       "kind": "normal"
     },
     {
       "date": "2027-01-04",
       "time": "10:17",
-      "name": "trial_five_tests",
+      "name": "trial_first_rolex",
       "kind": "trial"
     },
     {
@@ -71,7 +71,7 @@
     {
       "date": "2027-01-04",
       "time": "20:37",
-      "name": "remake_ranking_12_tier_list",
+      "name": "check_bezel_crown",
       "kind": "normal"
     },
     {
@@ -89,7 +89,7 @@
     {
       "date": "2027-01-05",
       "time": "20:37",
-      "name": "remake_pepsi_bezel",
+      "name": "check_date_chrono",
       "kind": "normal"
     },
     {
@@ -187,9 +187,27 @@
       "time": "10:17",
       "name": "again_always_going_up",
       "kind": "trial"
+    },
+    {
+      "date": "2027-01-11",
+      "time": "20:37",
+      "name": "datejust_box_papers",
+      "kind": "normal"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "20:37",
+      "name": "remake_ranking_12_tier_list",
+      "kind": "normal"
+    },
+    {
+      "date": "2027-01-13",
+      "time": "20:37",
+      "name": "remake_pepsi_bezel",
+      "kind": "normal"
     }
   ],
-  "CROSSPOST_ALL": "Tarek 31 Dec 2026: EVERY reel (normal AND trial, duplicates fine) goes to Instagram + TikTok + YouTube Shorts + Threads. Everything through WINDSOR. Free Metricool is only an extra: 20 a month, each app counts as 1; use it for normal reels on apps not yet connected in Windsor. Any Metricool step in a scheduled task = do it as in reels/POSTING.md instead.",
+  "CROSSPOST_ALL": "Tarek: EVERY reel (normal AND trial) goes to Instagram + TikTok + YouTube Shorts (Windsor, connected 1 Jan 2027) + Threads (not in the Windsor plan: 3 apps only; use free Metricool, 20 a month, normal reels first). Any other Metricool step in a scheduled task = do it as in reels/POSTING.md instead.",
   "rule": "Grid rule (Tarek 20 Dec): post only full sets of 3, in order Availability -> Knowledge -> Face (newest lands top left, so Face stays left). No single posts. Stories anytime. Show Tarek the set and post only after his OK. Take the first item with status 'ready' in each list; set it to 'posted' + media id + date after posting.",
   "availability": {
     "note": "Beige Available cards in reels/cards/ (slide_<ID>.jpg + <ID>.txt). Price must match Shopify; if not, re-render the card first. Card prices stay at store price (hot deal stories are separate special prices).",
@@ -798,7 +816,7 @@
       },
       {
         "name": "first_rolex",
-        "slot": "2 Jan 10:17",
+        "slot": "4 Jan 10:17",
         "status": "scheduled",
         "media_id": null
       }
@@ -1060,11 +1078,12 @@
       "crosspost": "failed 31 Dec 19:00, account limit"
     },
     "trial": {
-      "slot": "4 Jan 10:17",
+      "slot": "2 Jan 10:17",
       "trigger": "trig_01GRmKaAhUk23TPRNGk1P7AQ",
       "files": "trial_five_tests_*",
       "status": "scheduled, trial with guide"
-    }
+    },
+    "split": "1 Jan: the viral reel (88.9K in 17 h) split into check_bracelet, check_bezel_crown, check_date_chrono (normal reels 3, 4, 5 Jan 20:37), same recording, each with the guide."
   },
   "metricool_backlog": {
     "from": "23 to 31 Dec, while the plan was at its limit",
@@ -1094,12 +1113,13 @@
       "trial_best_datejust"
     ],
     "note": "Not sent. Send only if Tarek says so.",
-    "status": "31 Dec: Metricool is on the free plan. Send through Windsor once TikTok, YouTube, Threads are connected there, if Tarek says so."
+    "status": "1 Jan: TikTok + YouTube are connected in Windsor. Send the missed ones only if Tarek says so, and only reels that end with the guide."
   },
   "metricool_free": {
     "month": "2027-01",
     "limit": 20,
     "used": 0,
-    "note": "Resets 1 Jan. Each app counts as 1."
-  }
+    "note": "Threads only. 1 per reel."
+  },
+  "GUIDE_RULE": "Tarek 1 Jan 2027: EVERY reel and trial ends with about 10-15 s of the Rolex Buying Guide and \"link in our bio\" (video AND caption), Patek reels too. No reel goes out without it. Same saved voice (top10_trials/guide_voice, 0 credits), a different look each time. Before posting, look at the last 12 s of the video."
 }
