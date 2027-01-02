@@ -1,9 +1,9 @@
 {
   "HOLD": {
     "on": true,
-    "since": "2 Jan 2027 10:25 Dubai",
-    "tarek": "yes dont post anything until i give you the ok",
-    "means": "Post NOTHING on any platform (reels, trials, cards, stories, YouTube retry). When a scheduled task fires: do not post, mark the item held, keep it for later. Comment replies continue. Ends only when Tarek says ok in the chat, for what he names."
+    "day": "2027-01-02 only",
+    "tarek": "2 Jan: Today we will focus on posting those 4 reels only ... stories to push the guide ... hold everything and reschedule everything to be posted tomorrow. And: dont post anything until i give you the ok",
+    "means": "On 2 Jan (Dubai): no card, no normal stories, no other reel, no YouTube retry. Comment replies continue. The 4 price27 reels + the guide stories go out ONLY after his ok in the chat. From 3 Jan 00:00 Dubai the normal schedule runs again and this HOLD no longer counts, EXCEPT price27 and guide stories, which still need his ok."
   },
   "REEL_SPACING": "Tarek 31 Dec 2026: slow down, at least 5 HOURS between any two reels, trials + normal counted together, on all platforms. Slots (Dubai): 10:17, 15:27, 20:37, max 3 a day. A new reel takes the next FREE slot at the end of reel_schedule, never an extra slot. Card (image) 17:37 and stories 12:17 stay.",
   "reel_schedule": [
@@ -43,18 +43,6 @@
       "media_id": "18111542876638000"
     },
     {
-      "date": "2027-01-02",
-      "time": "15:27",
-      "name": "trial_daydate5",
-      "kind": "trial"
-    },
-    {
-      "date": "2027-01-02",
-      "time": "20:37",
-      "name": "nautilus5",
-      "kind": "normal"
-    },
-    {
       "date": "2027-01-03",
       "time": "10:17",
       "name": "bio_never_buy_retail_v4",
@@ -63,13 +51,13 @@
     {
       "date": "2027-01-03",
       "time": "15:27",
-      "name": "bio_rolex_guide_store_offer",
+      "name": "trial_daydate5",
       "kind": "trial"
     },
     {
       "date": "2027-01-03",
       "time": "20:37",
-      "name": "check_bracelet",
+      "name": "nautilus5",
       "kind": "normal"
     },
     {
@@ -87,7 +75,7 @@
     {
       "date": "2027-01-04",
       "time": "20:37",
-      "name": "check_bezel_crown",
+      "name": "check_bracelet",
       "kind": "normal"
     },
     {
@@ -105,7 +93,7 @@
     {
       "date": "2027-01-05",
       "time": "20:37",
-      "name": "check_date_chrono",
+      "name": "check_bezel_crown",
       "kind": "normal"
     },
     {
@@ -123,8 +111,8 @@
     {
       "date": "2027-01-06",
       "time": "20:37",
-      "name": "trial_sub_bezel",
-      "kind": "trial"
+      "name": "check_date_chrono",
+      "kind": "normal"
     },
     {
       "date": "2027-01-07",
@@ -206,9 +194,21 @@
     },
     {
       "date": "2027-01-11",
+      "time": "15:27",
+      "name": "trial_sub_bezel",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-11",
       "time": "20:37",
       "name": "datejust_box_papers",
       "kind": "normal"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "10:17",
+      "name": "bio_rolex_guide_store_offer",
+      "kind": "trial"
     },
     {
       "date": "2027-01-12",
