@@ -21,7 +21,7 @@ def get(w):
         Q['ct']=[F('WHAT USUALLY',W,110),F('HAPPENS NEXT',M,110)]; Q['now']=w.fitl([('NOW IS THE TIME',M)],110,900); Q['nl']=B.up('YOU ARE HERE'); Q['mr']=F('ROLEX RETAIL',G,42,360); Q['mm']=F('MARKET PRICE',M,42,360); Q['mo']=[F(x,G,40,200) for x in ('JAN','FEB','MAR')]; Q['jump']=B.up('UP TO 15%')
         lg=w.A['awc']; Q['lg']=lg.resize((round(lg.width*2.6),round(lg.height*2.6)),Image.LANCZOS)
     def pct(cv,u,o,t0):
-        [paste(cv,x,MID,330+i*150,o,1.04-.04*e(u/.25)) for i,x in enumerate(Q['t'])]; paste(cv,Q['up'],MID,690,o*e((u-.1)/.2)); n=round(C['pct']*e((u+.25)/1.15)); z=1+.05*max(0,1-abs(u-1.0)/.15); paste(cv,Q['n'][n],MID,985,o,z); paste(cv,Q['lab'],MID,1290,o)
+        [paste(cv,x,MID,330+i*150,o,1.04-.04*e(u/.25)) for i,x in enumerate(Q['t'] if not C.get('t2') else Q.setdefault('t2',[w.fitl(p,150,900) for p in C['t2']]))]; paste(cv,Q['up'],MID,690,o*e((u-.1)/.2)); n=round(C['pct']*e((u+.25)/1.15)); z=1+.05*max(0,1-abs(u-1.0)/.15); paste(cv,Q['n'][n],MID,985,o,z); paste(cv,Q['lab'],MID,1290,o)
         k=e((u-.2)/1.3); L=Image.new('RGBA',(1080,300)); d=ImageDraw.Draw(L); pt=[(110,240),(260,200),(400,222),(540,150),(680,172),(820,92),(960,34)]; n=k*6; i=min(5,int(n)); q=pt[:i+1]+[(pt[i][0]+(pt[i+1][0]-pt[i][0])*(n-i),pt[i][1]+(pt[i+1][1]-pt[i][1])*(n-i))]; d.line(q,fill=M+(255,),width=9,joint='curve'); a=q[-1]; d.ellipse((a[0]-15,a[1]-15,a[0]+15,a[1]+15),fill=W+(255,)); paste(cv,L,MID,1445,o*.85)
     def chance(cv,u,o,t0):
         [paste(cv,x,MID,(420,640)[i],o,1.04-.04*e(u/.25)) for i,x in enumerate(Q['t'])]; paste(cv,Q['lab'],MID,800,o); pop(cv,Q['jump'],MID,1000,u-at('by up to')+t0+.1 if at('by up to')<1e8 else u-.5,o)
@@ -44,21 +44,22 @@ def get(w):
     def last(cv,u,o,t0): rows(cv,u,o,t0,'jn')
     def chart(cv,u,o,t0):
         """his view of the market, no numbers: retail jumps on 1 January, the market usually follows later"""
-        t=t0+u; now=at("That's why")-.1; hd=Q['ct'] if t<now else None
+        t=t0+u; now=at(C.get('ca',("That's why",))[0])-.1; hd=Q['ct'] if t<now else None
         if hd: [paste(cv,x,MID,(300,430)[i],e((u-.05*i)/.2)*o) for i,x in enumerate(hd)]
         else: paste(cv,Q['now'],MID,360,e((t-now)/.2)*o,1+.05*max(0,1-abs(t-now-.2)/.15))
         [paste(cv,Q.setdefault('cg%d'%i,w.glass(920,h,(150,160,156),36)),MID,y,e((u-.1*i)/.3)*o) for i,(y,h) in enumerate(((680,290),(1160,620)))]; L=Image.new('RGBA',(1080,1920)); d=ImageDraw.Draw(L); X0,X1=150,930
         for i,x in enumerate((250,540,830)): paste(cv,Q['mo'][i],x,1420,e(u/.3)*o)
         d.line((X0,1370,X1,1370),fill=(255,255,255,90),width=3); k=e((u-.1)/.6)
         rx=X0+(X1-X0)*k; d.line([(X0,790),(200,790),(200,670)]+([(rx,670)] if rx>200 else []),fill=(225,228,226,255),width=10,joint='curve')
-        s1,s2=at('usually stay')-.1,at('Then, over')-.1; a=cl((t-s1)/1.3); b=e((t-s2)/2.2); pt=[(X0,1180)]
+        s1,s2=[at(x)-.1 for x in C.get('cb2',('usually stay','Then, over'))]; a=cl((t-s1)/C.get('cq',1.3)); b=e((t-s2)/C.get('cs',2.2)); pt=[(X0,1180)]
         fx=X0+(430-X0)*a; pt.append((fx,1180))
         if b>0: pt+=[(430+(X1-20-430)*q,1180-(1180-960)*(q**1.5)) for q in np.linspace(0,b,40)]
         if t>=s1: d.line([tuple(p) for p in pt],fill=M+(255,),width=13,joint='curve'); p=pt[-1]; d.ellipse((p[0]-17,p[1]-17,p[0]+17,p[1]+17),fill=W+(255,))
         if t>=now: r=22+14*abs(math.sin((t-now)*4)); d.line((262,1180,262,1320),fill=M+(255,),width=5); d.ellipse((262-r,1180-r,262+r,1180+r),outline=M+(255,),width=7); d.ellipse((250,1168,274,1192),fill=W+(255,))
         L.putalpha(L.getchannel('A').point(lambda v:int(v*o))); cv.alpha_composite(L); paste(cv,Q['mr'],MID,590,e((u-.5)/.3)*o); paste(cv,Q['mm'],MID,905,e((t-s1-.3)/.3)*o)
         if t>=now: pop(cv,Q['nl'],345,1300,t-now-.1,o)
-    FN=dict(pct=pct,chance=chance,one=one,grid=grid,items=items,tease=tease,deal=deal,see=see,join=join,rows=rows,last=last,chart=chart)
+    chart2=lambda cv,u,o,t0:chart(cv,u,o,t0)
+    FN=dict(chart2=chart2,pct=pct,chance=chance,one=one,grid=grid,items=items,tease=tease,deal=deal,see=see,join=join,rows=rows,last=last,chart=chart)
     def draw(cv,t):
         i=max(j for j,x in enumerate(SC) if t>=x[0]); t0,f=SC[i]; o=1-cl((t-ends[i]+.13)/.13); FN[f](cv,t-t0,o,t0)
     def cover(cv):
@@ -80,4 +81,4 @@ def get(w):
                 k=w.TMP+w.NAME+'_tp.wav'; w.biolink.taps(k,n/SR,t0,min(t1,n/SR+.3)-t0); x=np.frombuffer(w.subprocess.check_output(['ffmpeg','-v','error','-i',k,'-ac','1','-ar',str(SR),'-f','s16le','-']),'<i2').astype('f4')/32768; v[:min(n,len(x))]+=x[:n]
         return v[:n]
     class R: pass
-    R.init,R.draw,R.cover,R.sfx=init,draw,cover,sfx; return R
+    R.init,R.draw,R.cover,R.sfx=init,draw,cover,sfx; R.B,R.FN,R.SC,R.ends,R.Q,R.at=B,FN,SC,ends,Q,at; return R

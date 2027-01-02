@@ -147,7 +147,7 @@ def cover(out):
     cv.convert('RGB').save(out,quality=94)
 class KIND: pass
 if C.get('kind') not in ('list',None):
-    import win_kinds,five_kind,p27,p27b; KIND=(five_kind if C['kind']=='five' else p27b if C['kind']=='p27b' else p27 if C['kind']=='p27' else win_kinds).get(sys.modules[__name__])
+    import win_kinds,five_kind,p27,p27b,g27; KIND=(five_kind if C['kind']=='five' else g27 if C['kind']=='g27' else p27b if C['kind']=='p27b' else p27 if C['kind']=='p27' else win_kinds).get(sys.modules[__name__])
 def chunk(a):
     i0,i1,p=a; ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','18','-pix_fmt','yuv420p',p],stdin=subprocess.PIPE)
     for i in range(i0,i1): ff.stdin.write(frame(i/FPS).tobytes())

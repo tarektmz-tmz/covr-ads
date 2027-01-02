@@ -9,7 +9,7 @@ def load(d):
         if w['w'].startswith('-'): o[-1]=dict(w=o[-1]['w']+w['w'],s=o[-1]['s'],e=w['e'])
         else: o.append(dict(w))
     return a,o
-A={k:load(d) for k,d in dict(r1='price27_src/r1',r2='price27_src/r2',r3='price27_src/r3',r4='price27_src/r4',x='price27_extra',n1='price27_n1',n2='price27_n2').items()}
+A={k:load(d) for k,d in dict(r1='price27_src/r1',r2='price27_src/r2',r3='price27_src/r3',r4='price27_src/r4',x='price27_extra',n1='price27_n1',n2='price27_n2',a='g27_a',b='g27_b',c='g27_c').items()}
 def idx(W,p):
     p=p.split(); return next(i for i in range(len(W)) if [w['w'] for w in W[i:i+len(p)]]==p)
 def cutpt(a,W,i):
@@ -29,10 +29,17 @@ J=('join our','You\'ll see')
 R.update(story27_daytona=[('r1','We have','Here are'),D,('r1',)+J],story27_batman=[('r3','Did you','We have'),B1,B2,('r3',)+J],story27_locked=[('x','Want the','And the'),('r4',)+J],story27_list=[('r2','The new','The Pepsi,'),('r2','join our')])   # guide stories
 K=('n2','How do','In our'); N=('n1','If you')                          # "How do we know this? We're real dealers."
 R.update(price27_r5=[('n1','Rolex Datejust','Rolex sport'),K,N],price27_r6=[('n1','Rolex sport','If you'),K,N],price27_r7=[('n2','Rolex raised')])
+# guide push, 2 Jan (Tarek's own script): 'join our guide' twice in every reel and story. a = reel 1, b = openings, c = second guide part
+WD=('a','If you want','We work'); GA=('a','We work'); DT=('r1','In 2026, it was 67,450','The Submariner'); BT=('r2','In 2026, it was 48,000','The Sprite,'); SW=('a','Some watches','The Rolex Daytona,'); EX=('a','The Rolex Daytona,','If you want'); AD=('c','We work','Join our guide'); IN=('c','Inside,'); SEE=('c','Join our guide','Inside,'); LB=('c','Join the guide'); HK=('a','Rolex just','Some watches')
+R.update(g27_r1=[('a','Rolex just')],g27_r2=[('b','The Daytona','If you want'),DT,AD,WD,IN],g27_r3=[('b','If you want','We just'),BT,AD,WD,IN],g27_r4=[('b','We just','Now is'),SW,EX,WD,GA],g27_r5=[('b','Now is','Would you'),EX,AD,WD,IN],g27_r6=[('b','Would you','Which Rolex'),DT,AD,WD,IN],g27_r7=[('b','Which Rolex',"Don't buy"),SW,('x','The Batman,','Want the'),BT,WD,GA],
+g27_s1=[HK,WD,LB],g27_s2=[('b','We just','Now is'),SEE,LB],g27_s3=[('r1','In 2026, it was 67,450','Now, in'),('gap',2.2),('r1','Now, in','The Submariner'),SEE,LB],g27_s4=[('b','If you want','We just'),BT,SEE,LB],g27_s5=[('b','Would you','Which Rolex'),SEE,LB],g27_s6=[SEE,('c','Inside,','People are'),LB],g27_s7=[('b',"Don't buy"),HK,SEE,LB])
 if __name__=='__main__':
+    import sys
     for n,L in R.items():
+        if len(sys.argv)>1 and not n.startswith(sys.argv[1]): continue
         V=[np.zeros(int(.05*SR),'f4')]; t=.05; O=[]
         for k,z in enumerate(L):
+            if z[0]=='gap': V.append(np.zeros(int(z[1]*SR),'f4')); t+=int(z[1]*SR)/SR; continue
             s,w=seg(*z); O+=[dict(w=x['w'],s=round(max(0,t+x['s']),3),e=round(t+x['e'],3)) for x in w]; g=.20 if z==B1 else .27; V+=[s,np.zeros(int(g*SR),'f4')]; t+=len(s)/SR+int(g*SR)/SR
         for i,w in enumerate(O): w['w']=w['w'].replace('Submariner?','Submariner,').replace('Datejust?','Datejust.').replace('Day-Date?','Day-Date,') if n.endswith('r4') else w['w']
         v=np.concatenate(V); os.makedirs(H+n,exist_ok=True); f=wave.open(H+n+'/voice.wav','wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(v,-.98,.98)*32767).astype('<i2').tobytes()); f.close(); json.dump(O,open(H+n+'/words.json','w'),indent=0); print(n,round(t,1),' '.join(w['w'] for w in O))

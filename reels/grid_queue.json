@@ -1274,5 +1274,11 @@
     "tarek": "2 Jan: from today until 7th of January push the reels and the stories of the prices of 2027 versus 2026, and push as much as we can the guide. That's our goal. The videos will come from the other chat.",
     "plan": "15:27 + 20:37 every day = 2027 vs 2026 price reels; 10:17 = viral reels that end with the guide (the 3 checks reels 3-5 Jan). Guide stories every day next to the normal ones. Each price reel: new hook, new look. If no approved price reel is ready at 20:37, use nautilus5 or the next ready normal reel, never an unapproved one.",
     "approval": "the finished price reels and stories still go to Tarek first"
+  },
+  "GUIDE27": {
+    "status": "7 reels + 7 stories BUILT 2 Jan from Tarek's own script (3 credits, 41 left). WAITING for his ok. They replace price27_r1..r7 and the 4 old guide stories (not liked, never post those).",
+    "script": "opening, real price, 'if you want to know the rest... join our guide now', 'we work directly with the Rolex authorized dealer... first to get the new price list', buy / stay away, prepared lists, 'join the guide now, link in our bio'. NOT 'insider' any more.",
+    "files": "engine top10_trials/g27.py, voices g27_a/b/c, cut by p27_make.py g27; captions g27_r*/caption.txt",
+    "missing": "his website screen recording: goes in place of the price scene ('items') and for the market price in r6 / s5"
   }
 }
