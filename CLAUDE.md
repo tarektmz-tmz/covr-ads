@@ -403,3 +403,7 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Blur the prices only in the 2026 vs 2027 section, except the example watch. Names and section titles stay clear. Other sections can show prices.
 - Join now = tap on the bio link, The Rolex Guide row, then the gold JOIN NOW button on the guide page (guide price removed). Engine: reels/top10_trials/g28.py. His recordings are never pushed.
 - TikTok, YouTube and Threads: only ONE reel at a time, never two together (Tarek 2 Jan), even when two go out on Instagram at once.
+
+## Update 2 Jan 2027 (watch check reels)
+- Guide part of the check reels also says and shows the new 2027 prices next to the 2026 prices, so people can compare and understand the market (reels/top10_trials/guide_voice2, 0 credits).
+- Check points may repeat between reels: Datejust = bracelet, crown, date, guarantee card; Submariner = bezel, crown, guarantee card; Daytona = chronograph, crown, guarantee card. Voices: five_make.py; list of checks per reel: checks=[...] in win_reels.py.

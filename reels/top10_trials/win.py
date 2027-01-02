@@ -27,14 +27,14 @@ def find(ws,p):
             if n==0: return i
     raise KeyError(NAME+': '+' '.join(p))
 CUTI=find(BW,C['cut']) if C.get('cut') else len(BW); BE=BW[CUTI-1]['e']+.40; BE=min(BE,BW[CUTI]['s']-.02) if CUTI<len(BW) else BE; G0=BW[CUTI-1]['e']+.48; GAP=G0-BE; BW=BW[:CUTI]   # the last word sounds until about .35 s after its marked end: never cut earlier
-GW=[dict(w=x['w'],s=x['s']+G0,e=x['e']+G0) for x in json.load(open(HERE+'guide_voice/words.json'))]; words=BW+GW; TOTAL=round(GW[-1]['e']+.25,2)
+GW=[dict(w=x['w'],s=x['s']+G0,e=x['e']+G0) for x in json.load(open(HERE+C.get('gv','guide_voice')+'/words.json'))]; words=BW+GW; TOTAL=round(GW[-1]['e']+.25,2)
 at=lambda p:words[find(words,p)]['s']; gat=lambda p:GW[find(GW,p)]['s']
 T.words[:]=[dict(w) for w in BW+GW]; T.TOTAL=TOTAL; CAP=None; A={}
 NOG=bool(C.get('noguide')); GS=[G0-.12,gat('It teaches')-.08,gat('We also')-.08,gat('The link for')-.1]   # guide section: title + laptop / buy, avoid / lists / link in bio
 if NOG: words=BW; TOTAL=round(BE+.1,2); GS=[1e6]*4   # normal reel without the guide part
 def voice(out):
     pc=lambda p,sp:np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',p,'-af',f'atempo={sp}','-ac','1','-ar','48000','-f','s16le','-']),'<i2').astype('f4')/32768
-    b=pc(HERE+SRC+'/voice.wav',VSP); b=b if not C.get('parts') else np.concatenate([b[round(x*SR):round(y*SR)]*np.minimum(1,np.minimum(np.arange(round(y*SR)-round(x*SR)),np.arange(round(y*SR)-round(x*SR))[::-1])/240) for x,y in C['parts']]); b=b[:int(BE*SR)].copy(); b=np.pad(b,(0,max(0,int(BE*SR)-len(b)))); b[-1200:]*=np.linspace(1,0,1200); b*=.115/np.sqrt((b[np.abs(b)>.02]**2).mean()) if (np.abs(b)>.02).any() else 0; g=pc(HERE+'guide_voice/voice.wav',1); v=np.concatenate([b]+([] if NOG else [np.zeros(int(GAP*SR),'f4'),g])); v=np.pad(v,(0,SR))[:int(TOTAL*SR)]
+    b=pc(HERE+SRC+'/voice.wav',VSP); b=b if not C.get('parts') else np.concatenate([b[round(x*SR):round(y*SR)]*np.minimum(1,np.minimum(np.arange(round(y*SR)-round(x*SR)),np.arange(round(y*SR)-round(x*SR))[::-1])/240) for x,y in C['parts']]); b=b[:int(BE*SR)].copy(); b=np.pad(b,(0,max(0,int(BE*SR)-len(b)))); b[-1200:]*=np.linspace(1,0,1200); b*=.115/np.sqrt((b[np.abs(b)>.02]**2).mean()) if (np.abs(b)>.02).any() else 0; g=pc(HERE+C.get('gv','guide_voice')+'/voice.wav',1); v=np.concatenate([b]+([] if NOG else [np.zeros(int(GAP*SR),'f4'),g])); v=np.pad(v,(0,SR))[:int(TOTAL*SR)]
     if hasattr(KIND,'sfx'): v=v+KIND.sfx(len(v),SR)
     if C.get('gphone'): k=phone_part().sfx(len(v),SR).astype('f4'); k[:int((GS[0]-.05)*SR)]=0
     elif NOG: k=np.zeros(len(v),'f4')
@@ -133,7 +133,7 @@ def phone_part():
     if PH is None:
         import types,g28; from win_reels import GPH,_gold
         GPH=_gold(GPH) if C.get('accent') else GPH
-        w=types.SimpleNamespace(**{k:v for k,v in globals().items() if not k.startswith('__')}); w.C=dict(GPH,title=C['title'],accent=C.get('accent')); w.CAP=None; PH=g28.get(w)
+        w=types.SimpleNamespace(**{k:v for k,v in globals().items() if not k.startswith('__')}); w.C=dict(GPH,title=C['title'],accent=C.get('accent'),**(C.get('gx') or {})); w.CAP=None; PH=g28.get(w)
     return PH
 def frame(t):
     cv=L.bg_frame(A['bg'],t,TOTAL).convert('RGBA')

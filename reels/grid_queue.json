@@ -1218,7 +1218,8 @@
       "Each slot: normal reel and trial on Instagram together. On TikTok, YouTube and Threads ONLY the normal reel of the slot (one at a time). The trial is not cross-posted: the same reel goes there on its normal turn.",
       "g28_r2 normal and g28_r3 trial are already posted (2 Jan): not repeated in the first round on the same kind.",
       "_v2 = new edit, must be built and in reels/publish before 6 Jan. If a v2 is missing, post the first version instead.",
-      "Threads: Metricool free 20 a month; at 20 skip Threads."
+      "Threads: Metricool free 20 a month; at 20 skip Threads.",
+      "Tarek 2 Jan (evening): the 3 check reels go out as normal reels one a day: Datejust 3 Jan, Submariner 4 Jan, Daytona 5 Jan (17:00, 17:00, 11:00 Bali). Points may repeat between them. 3 reels + 3 trials every day."
     ],
     "slots": [
       {
@@ -1230,49 +1231,49 @@
       {
         "bali": "2027-01-03 17:00",
         "dubai": "2027-01-03 13:00",
-        "normal": "g28_r6",
+        "normal": "check_bracelet",
         "trial": "g28_r7"
       },
       {
         "bali": "2027-01-03 23:00",
         "dubai": "2027-01-03 19:00",
-        "normal": "g28_r5",
-        "trial": "check_bezel_crown"
+        "normal": "g28_r6",
+        "trial": "g28_r5"
       },
       {
         "bali": "2027-01-04 11:00",
         "dubai": "2027-01-04 07:00",
-        "normal": "check_bracelet",
+        "normal": "g28_r4",
         "trial": "g28_r1"
       },
       {
         "bali": "2027-01-04 17:00",
         "dubai": "2027-01-04 13:00",
-        "normal": "g28_r4",
-        "trial": "g28_r5"
+        "normal": "check_bezel_crown",
+        "trial": "g28_r6"
       },
       {
         "bali": "2027-01-04 23:00",
         "dubai": "2027-01-04 19:00",
         "normal": "g28_r7",
-        "trial": "g28_r6"
+        "trial": "check_bracelet"
       },
       {
         "bali": "2027-01-05 11:00",
         "dubai": "2027-01-05 07:00",
         "normal": "check_date_chrono",
-        "trial": "g28_r2"
+        "trial": "check_bezel_crown"
       },
       {
         "bali": "2027-01-05 17:00",
         "dubai": "2027-01-05 13:00",
         "normal": "g28_r3",
-        "trial": "check_bracelet"
+        "trial": "g28_r2"
       },
       {
         "bali": "2027-01-05 23:00",
         "dubai": "2027-01-05 19:00",
-        "normal": "check_bezel_crown",
+        "normal": "g28_r5",
         "trial": "check_date_chrono"
       },
       {

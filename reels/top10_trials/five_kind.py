@@ -8,9 +8,9 @@ def get(w):
         try: return w.at(p)
         except KeyError: return 1e5
     MID=w.MID; e=w.e; W,M,RD=w.WHITE,w.MINT,w.RED; D=w.HERE+'five_tests/'; L=Image.LANCZOS; BI=Image.BICUBIC
-    ST=[at(x)-.08 for x in (('Rotate','Wind','Move','Got a','Failing','So before') if SPL else ('Two','Three','Four','Five Got','Failing','So before'))]; ORD=({'bracelet':[0],'bezel':[1,2],'date':[3,4]}[SPL] if SPL else [0,1,2,3,4])
-    if SPL and SPL!='bracelet': ST[ORD[0]-1]=-1
-    NM=['THE BRACELET','THE BEZEL','THE CROWN','THE DATE','THE CHRONOGRAPH']; Z=.58
+    ST=[at(x)-.08 for x in (('Rotate','Wind','Move','Got a','Failing','So before','What is the date on') if SPL else ('Two','Three','Four','Five Got','Failing','So before','What is the date on'))]; ORD=w.C['checks'] if w.C.get('checks') else ({'bracelet':[0],'bezel':[1,2],'date':[3,4]}[SPL] if SPL else [0,1,2,3,4])
+    if SPL and ORD[0]!=0: ST[ORD[0]-1]=-1   # checks in win_reels = any list of NM, in the order he says them (5 = the card)
+    NM=['THE BRACELET','THE BEZEL','THE CROWN','THE DATE','THE CHRONOGRAPH','THE GUARANTEE CARD']; Z=.58
     F0=min(ST)   # end of the bracelet check
     def poly(size,pts,r=.7):
         m=Image.new('L',size); ImageDraw.Draw(m).polygon(pts,fill=255); return m.filter(ImageFilter.GaussianBlur(r))
@@ -118,6 +118,11 @@ def get(w):
         P['p']={k:pl(*v) for k,v in dict(chain=('LIKE A LOOSE CHAIN',False),str=('STRETCHED LINKS',False),ok1=('TIGHT',True),ok2=('SHARP CLICKS',True),play=('ANY PLAY?',False),smooth=('SMOOTH',True),sand=('SAND IN A GEARBOX',False),svc=('IT NEEDS A SERVICE',False),jump=('JUMPS IN ONE GO',True),stuck=('STUCK HALFWAY',False),zero=('RIGHT AT TWELVE',True)).items()}
         P['q']={k:w.pillt(v,c,c,62) for k,v,c in (('five','5 CHECKS BEFORE YOU BUY',M),('gent','WIND IT GENTLY',W),('start','START',M),('stop','STOP',W),('reset','RESET',M),('one','ONE FAIL? NOT THE END',W))}
         for h in ('10:10 PM',): pass
+        P['q']['war']=w.pillt('5-YEAR WARRANTY STARTS HERE',M,M,60); P['yr']=[w.fitl([(x,W)],52,300) for x in ('DAY 1','5 YEARS')]
+        g=w.glass(860,540,(196,160,90),40,(8,70,46,255)); d=ImageDraw.Draw(g); x=w.fitl([('GUARANTEE CARD',(232,206,140))],92,760); g.alpha_composite(x,(430-x.width//2,34)); f=ImageFont.truetype(w.L.INTER_M,40)
+        for k,(a,bw) in enumerate((('Model',300),('Serial number',240))):
+            d.text((60,188+k*84),a,font=f,fill=(205,222,212)); d.rounded_rectangle((800-bw,194+k*84,800,228+k*84),14,fill=(70,118,96,255))
+        d.rounded_rectangle((44,382,816,496),22,fill=tuple(M)+(255,)); x=w.TI([('DATE OF PURCHASE:  ?',(8,40,28))],w.osw(76),shadow=False); g.alpha_composite(x,(430-x.width//2,439-x.height//2)); P['card']=g
         P['ch']={}
         for i in range(5):
             for s in ('ok','no'):
@@ -147,18 +152,18 @@ def get(w):
                     c=shadow(side(dr,gp,n=11,cx=320,cy=430,ww=1742)).resize((1080,1190),Image.BILINEAR); lay=Image.new('RGBA',cv.size); lay.alpha_composite(c.crop((0,0,1080,min(1190,1920-(y-267)))),(0,y-267)); lay.putalpha(lay.getchannel('A').point(lambda v:int(v*al*o))); cv.alpha_composite(lay)
                 w.pop(cv,P['p']['ok1'],800,875,t-s2-.15,o); w.pop(cv,P['p']['str'],560,1470,z('stretched'),o)
             return
-        i=max(j for j,s in enumerate(ST) if t>=s); d=t-(0 if ST[i]<0 else ST[i]); end=min([x for x in ST+[w.GS[0]] if x>ST[i] and x<9e4]+[1e6]); o=o_(end) if end<1e5 else 1; HK=2.3 if ST[i]<0 else 0
+        i=max((j for j,s in enumerate(ST) if t>=s),key=lambda j:ST[j]); d=t-(0 if ST[i]<0 else ST[i]); end=min([x for x in ST+[w.GS[0]] if x>ST[i] and x<9e4]+[1e6]); o=o_(end) if end<1e5 else 1; HK=2.3 if ST[i]<0 else 0
         if t<HK:   # split reels open on the big title over the first check
             for k,x in enumerate(w.A['title']): w.paste(cv,x,MID,290+k*116,1-w.cl((t-HK+.13)/.13),.86)
         else:
             w.paste(cv,w.A['head'],MID,262)
-            if i<4: w.paste(cv,P['n'][i+1],MID,385,e((t-HK if HK else d)/.2)*o)
+            if i<4 or i==6: w.paste(cv,P['n'][i+1 if i<4 else 5],MID,385,e((t-HK if HK else d)/.2)*o)
         if i==0:
             pt=at('no play')-.06; dx=(9*math.sin((t-pt)*38)*math.exp(-1.5*(t-pt)) if t>pt else 0); w.paste(cv,sub(bez(t),dx),MID+25,930,e(d/.25)*o,.96+.04*e(d/.4)); a=z('sharp'); b=t-pt; w.pop(cv,P['p']['ok2' if b<0 else 'play'],MID,1470,a if b<0 else b,o)
         elif i==1:
             g=at('You want')-.1; sd=at('sand')-.1; sv=at('needs a')-.1
             if t<g:
-                q=e(d/.9); s=1.0+.75*q; im=P['dbase2']; a=max(0,t-at('Wind')); y=int((a*46)%22); c=im.copy(); r=P['crn']; c.paste(ImageChops.offset(r,0,y),(906,714),P['crm']); fx,fy=458+(700-458)*q,756+(766-756)*q; ww,hh=1080/s,1000/s; k=c.crop((round(fx-ww/2),round(fy-hh/2),round(fx+ww/2),round(fy+hh/2))).resize((1080,1000),BI); k.putalpha(ImageChops.multiply(k.getchannel('A'),P['ff'])); w.paste(cv,k,MID,940,e(d/.2)*o)
+                q=e(d/.9); s=1.0+.75*q; im,(cx0,cy0),(tx,ty),(bx,by)=P['cw']; a=max(0,t-at('Wind')); y=int((a*46)%22); c=im.copy(); r=P['crn']; c.paste(ImageChops.offset(r,0,y),(bx,by),P['crm']); fx,fy=cx0+(tx-cx0)*q,cy0+(ty-cy0)*q; ww,hh=1080/s,1000/s; k=c.crop((round(fx-ww/2),round(fy-hh/2),round(fx+ww/2),round(fy+hh/2))).resize((1080,1000),BI); k.putalpha(ImageChops.multiply(k.getchannel('A'),P['ff'])); w.paste(cv,k,MID,940,e(d/.2)*o)
                 w.pop(cv,P['q']['gent'],MID,1470,z('gently'),o)
             else:
                 bad=t>sd; w.paste(cv,gears(t-g,bad),MID,900,e((t-g)/.2)*o); k='svc' if t>sv else 'sand' if bad else 'smooth'; w.pop(cv,P['p'][k],MID,1420,t-(sv if t>sv else sd if bad else at('smooth')-.06),o)
@@ -188,16 +193,28 @@ def get(w):
             if t<b:
                 oo=o_(b); w.paste(cv,P['one'],MID,410,e(d/.2)*oo)
                 w.paste(cv,P['mt'],MID,1140,e(d/.3)*oo)
-                N=len(ORD); [w.pop(cv,P['ch'][n,'no' if n==(2 if N==5 else N-1) else 'ok'],MID+(n-(N-1)/2)*178,610,d-.08*n,oo) for n in range(N)]
+                N=len(ORD); [w.pop(cv,P['ch'][n,'no' if n==(ORD.index(2) if 2 in ORD else N-1) else 'ok'],MID+(n-(N-1)/2)*178,610,d-.08*n,oo) for n in range(N)]
             else:
                 x=t-b; k=at('Clue')-.05; mv=e((t-at("it shouldn't"))/.45); w.paste(cv,P['bill'],MID,935,e(x/.25)*o,.95)
                 for n,(g,tk) in enumerate(P['who']):
                     y=465 if n==0 else 1405; w.paste(cv,g,MID,y,e((x-.1-.1*n)/.25)*o)
                     if mv>0: w.pop(cv,tk,MID+225,y-80,t-at("it shouldn't")-.12*(1-n)-(0 if n else .1),o)
+        elif i==6:
+            w.paste(cv,P['mt'],MID,1000,.22*e(d/.3)*o); w.paste(cv,P['card'],MID,860+(1-e(d/.35))*260+5*math.sin(d*2),e(d/.25)*o,1+.02*max(0,math.sin(d*6))*(1 if d<1.8 else 0)); b=z('5-year'); w.pop(cv,P['q']['war'],MID,1290,b,o)
+            if b>0:
+                x0,x1=150,930; f=e(b/1.3); g=Image.new('RGBA',cv.size); dv=ImageDraw.Draw(g); dv.rounded_rectangle((x0,1404,x1,1420),8,fill=(90,98,94,255)); dv.rounded_rectangle((x0,1404,x0+(x1-x0)*f+1,1420),8,fill=tuple(M)+(255,))
+                for j in range(6):
+                    x=x0+(x1-x0)*j/5; on=f>=j/5-.01; dv.ellipse((x-17,1395,x+17,1429),fill=(tuple(M) if on else (90,98,94))+(255,))
+                g.putalpha(g.getchannel('A').point(lambda v:int(v*o))); cv.alpha_composite(g)
+                for j,l in enumerate(P['yr']): w.paste(cv,l,(x0+14,x1-20)[j],1472,e(b/.2)*o)
         else:
             dr=62*spring(t-at('tip the watch')-.05); c=shadow(side(dr,3.5*w.cl(dr/62))); w.paste(cv,P['end'][0],MID,415,e(d/.2)*o); w.paste(cv,P['end'][1],MID,550,e((t-at('tip the watch')+.1)/.2)*o); lay=Image.new('RGBA',cv.size); lay.alpha_composite(c.crop((0,0,1080,1760)),(0,160)); lay.putalpha(lay.getchannel('A').point(lambda v:int(v*e(d/.2)*o))); cv.alpha_composite(lay)
     def init2():
-        init(); im=P['dbase'].copy(); im=dj(610,0); P['dbase2']=im; P['crn']=im.crop((906,714,972,826)); cm=Image.new('L',(66,112)); ImageDraw.Draw(cm).rectangle((8,8,56,103),fill=255); P['crm']=ImageChops.darker(cm.filter(ImageFilter.GaussianBlur(3)),P['crn'].getchannel('A'))
+        init(); im=P['dbase'].copy(); im=dj(610,0); P['dbase2']=im; cw=w.C.get('crown','dj')
+        if cw=='sub': im=Image.open(w.HERE+'sub_bezel/sub.png').convert('RGBA'); P['cw']=(im,(470,757),(760,766),(CB:=(968,692,1034,840))[:2])
+        elif cw=='dt': im=dt(0); P['cw']=(im,C2,(735,752),(CB:=(924,680,990,826))[:2])
+        else: P['cw']=(im,(458,756),(700,766),(CB:=(906,714,972,826))[:2])
+        P['crn']=im.crop(CB); cm=Image.new('L',P['crn'].size); ImageDraw.Draw(cm).rectangle((8,8,56,cm.height-9),fill=255); P['crm']=ImageChops.darker(cm.filter(ImageFilter.GaussianBlur(3)),P['crn'].getchannel('A'))
         def fd(k,n=90):
             g=np.ones((k.height,1),'f4'); r=np.linspace(0,1,n)[:,None]; g[:n]=r; g[-n:]=r[::-1]; m=Image.fromarray((np.repeat(g,k.width,1)*255).astype('uint8')); k.putalpha(ImageChops.multiply(k.getchannel('A'),m)); return k
         P['fd']=fd; f=np.ones((1000,1080),'f4'); r=np.linspace(0,1,110); f[:110]*=r[:,None]; f[-110:]*=r[::-1][:,None]; f[:,:70]*=np.linspace(0,1,70); P['ff']=Image.fromarray((f*255).astype('uint8')); P['one']=w.fitl([("ONE FAIL DOESN'T ",W),('KILL THE DEAL',M)],96,920); P['mt']=w.cutw(w.C['hook'][0],800)
