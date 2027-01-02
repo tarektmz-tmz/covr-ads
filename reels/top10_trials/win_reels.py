@@ -174,8 +174,8 @@ g27_s7=_st('5_wave_wall',title=[ln("DON'T BUY A ROLEX"),ln('BEFORE YOU SEE THIS'
 _RD=(232,70,62); _t2=lambda a,b,c=M:[ln(a),ln(b,c)]
 _cl=dict(models=('models',_t2('THE 2027 ROLEX','PRICE LIST')),models2=('models2',_t2('KNOW THE','NUMBERS')),dj=('dj',_t2('2026 VS 2027','INSIDE OUR GUIDE')),dj2=('dj2',_t2('IT IS NOT','ONLY THIS ONE')),sky=('sky',_t2('SO MANY','WENT UP')),yg=('yg',_t2('ALREADY','UPDATED')),gold=('gold',_t2('THE COMPLETE','PRICE LIST')),
  buy=('buy',_t2('WHICH ROLEX','TO BUY')),up=('up',_t2('WHICH ONES CAN','MAKE MONEY')),lose=('lose',_t2('WHICH ONES','LOSE VALUE',_RD)),avoid=('avoid',_t2('WHICH ONES TO','STAY AWAY FROM',_RD)),avoid2=('avoid2',_t2('WHICH ONES TO','STAY AWAY FROM',_RD)),
- lists=('lists',_t2('EXCLUSIVE','BUYING LISTS')),ldd=('ldd',_t2('THE BEST','DAY-DATES')),ldj=('ldj',_t2('THE BEST','DATEJUSTS')),more=('more',_t2('AND','MUCH MORE')),home=('home',_t2('EVERYTHING IS','INSIDE OUR GUIDE')),skip=('skip',_t2('EVERYTHING IS','INSIDE OUR GUIDE')),live=('live',_t2('JOIN NOW','LINK IN OUR BIO')))
-_TC=[('We also teach','buy'),('which ones have','up'),('which ones lose','lose'),('and which ones you','avoid')]; _LS=[("We've also prepared",'lists'),('the best Day-Dates','ldd'),('the best Datejusts','ldj'),('and much more','more')]
+ alists=('lists',_t2('EXCLUSIVE','BUYING LISTS')),ldd=('ldd',_t2('THE BEST','DAY-DATES')),ldj=('ldj',_t2('THE BEST','DATEJUSTS')),more=('more',_t2('AND','MUCH MORE')),home=('home',_t2('EVERYTHING IS','INSIDE OUR GUIDE')),skip=('skip',_t2('EVERYTHING IS','INSIDE OUR GUIDE')),live=('live',_t2('JOIN NOW','LINK IN OUR BIO')))
+_TC=[('We also teach','buy'),('which ones have','up'),('which ones lose','lose'),('and which ones you','avoid')]; _LS=[("We've also prepared",'alists'),('the best Day-Dates','ldd'),('the best Datejusts','ldj'),('and much more','more')]
 _PA=('panda',(0,474,330,870),(36,740,276,798),(36,808,276,866)); _BA=('bat',(258,478,588,874),(312,742,552,800),(312,810,552,868))
 _h=dict(_g,kind='g28',cl=_cl)
 WIN.update(
