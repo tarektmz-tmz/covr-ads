@@ -4,13 +4,27 @@ from PIL import Image,ImageDraw,ImageFilter
 def get(w):
     class R: pass
     C,at,M,W,MID,cl,e=w.C,w.at,w.MINT,w.WHITE,w.MID,w.cl,w.e; G=w.GREY; P={}; V=C['var']; IT=C['its']
-    S=[at(s['at'])-.08 for s in IT]; E0=at('If you want to see')-.1; E1=at('join our guide')-.08; E2=at("You'll see all")-.08; E3=at("what's a good")-.1; GB,SA=at("what's a good"),at('what to stay')
+    S=[at(s['at'])-.08 for s in IT]; E0=at('If you want to see')-.1; TZ=C['tz']; TA=[at(x[2])-.1 for x in TZ]; T0=min(TA[0],at(C['tat'])-.1); E1=at('join our guide')-.08; E2=at("You'll see all")-.08; E3=at("what's a good")-.1; GB,SA=at("what's a good"),at('what to stay')
     def col(k,v,c,wd=430,big=112):
         o=Image.new('RGBA',(wd,250)); a=w.TI([(k,G)],w.osw(40,b'Medium'),shadow=False); b=w.TI([('AED ',G)],w.osw(38,b'Medium'),shadow=False); n=w.TI([(v,c)],w.osw(big),shadow=False)
         o.alpha_composite(a,((wd-a.width)//2,24)); x=(wd-b.width-n.width-10)//2; o.alpha_composite(n,(x+b.width+10,78)); o.alpha_composite(b,(x,78+n.height-b.height-16)); return o
     def up(d):
         t=w.fitl([(f'+ AED {d:,}',(8,30,22))],60,520); g=Image.new('RGBA',((t.width+130)*2,104*2)); dr=ImageDraw.Draw(g); dr.rounded_rectangle((0,0,g.width-1,207),104,fill=M+(255,)); dr.polygon([(56,140),(96,66),(136,140)],fill=(8,30,22,255)); g=g.resize((g.width//2,104),Image.LANCZOS); g.alpha_composite(t,(88,(104-t.height)//2)); return g
+    def lockbar(wd,ht,small):
+        """a price nobody can read here: no number is drawn anywhere under it"""
+        k=2; o=Image.new('RGBA',(wd*k,ht*k)); m=Image.new('L',o.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,wd*k-1,ht*k-1),26*k,fill=255); g=Image.new('RGBA',o.size,(20,70,54,255)); d=ImageDraw.Draw(g)
+        for x in range(-ht*k,wd*k,56*k): d.polygon([(x,ht*k),(x+28*k,ht*k),(x+28*k+ht*k,0),(x+ht*k,0)],fill=(27,92,71,255))
+        d.rounded_rectangle((2*k,2*k,wd*k-1-2*k,ht*k-1-2*k),25*k,outline=M+(255,),width=3*k); o.paste(g,(0,0),m); o=o.resize((wd,ht),Image.LANCZOS)
+        q=Image.new('RGBA',(120,140)); d=ImageDraw.Draw(q); d.arc((30,8,90,84),180,360,fill=W+(255,),width=13); d.line((36,46,36,70),fill=W+(255,),width=13); d.line((84,46,84,70),fill=W+(255,),width=13); d.rounded_rectangle((14,62,106,132),14,fill=W+(255,)); d.ellipse((51,82,69,100),fill=(20,70,54,255)); d.rectangle((56,94,64,114),fill=(20,70,54,255)); q=q.resize((round(ht*.5),round(ht*.5*140/120)),Image.LANCZOS)
+        x=w.fitl([(small,W)],54,wd-q.width-70); tw=q.width+18+x.width; a=(wd-tw)//2; o.alpha_composite(q,(a,(ht-q.height)//2-3)); o.alpha_composite(x,(a+q.width+18,(ht-x.height)//2)); return o
     def init():
+        for i,(wn,nmx,_) in enumerate(TZ):
+            if V==0:
+                g=w.glass(900,338,(150,160,156),34); c=w.cutw(wn,300); g.alpha_composite(c,(round(165-c.width/2),round(169-c.height/2))); x=w.fitl([(nmx,W)],84,540); g.alpha_composite(x,(325,40)); y=w.TI([('ROLEX RETAIL 2027',G)],w.osw(38,b'Medium'),shadow=False); g.alpha_composite(y,(327,136)); g.alpha_composite(lockbar(530,110,'IN THE GUIDE'),(325,196))
+            else:
+                g=Image.new('RGBA',(320,1010)); c=w.cutw(wn,560); g.alpha_composite(c,(max(0,round(160-c.width/2)),0),(max(0,round(c.width/2-160)),0)) if c.width<=320 else g.alpha_composite(c.crop((round(c.width/2-160),0,round(c.width/2+160),c.height)),(0,0)); x=w.fitl([(nmx,W)],64,300); g.alpha_composite(x,((320-x.width)//2,660)); y=w.fitl([('ROLEX RETAIL 2027',G)],34,290,b'Medium'); g.alpha_composite(y,((320-y.width)//2,748)); g.alpha_composite(lockbar(292,120,'IN GUIDE'),(14,806))
+            P['t%d'%i]=g
+        P['tt']=[w.fitl([(a,c)],104,900) for a,c in C['ttl']]
         for i,s in enumerate(IT):
             P[i]=w.cutw(s['w'],760 if V==0 else 820); P['n%d'%i]=w.fitl(s['name'],74,900); P['s%d'%i]=w.TI([(s['spec'],G)],w.ImageFont.truetype(w.L.INTER_M,33)); P['u%d'%i]=up(s['b']-s['a']); P['a%d'%i]=col('ROLEX RETAIL 2026',f"{s['a']:,}",W)
         P['g1']=w.glass(900,250,M,34); d=ImageDraw.Draw(P['g1']); d.line((450,34,450,216),fill=(255,255,255,80),width=2); P['g2']=w.glass(430,250,(150,160,156),30); P['g3']=w.glass(430,250,M,30)
@@ -45,6 +59,11 @@ def get(w):
             if t>=ta: k=e((t-ta)/.25); w.paste(cv,P['g2'],752+(1-k)*120,700,k*o); w.paste(cv,P['a%d'%i],752+(1-k)*120,700,k*o*(1-.3*cl((t-tb)/.3)))
             if t>=tb: k=e((t-tb)/.25); w.paste(cv,P['g3'],752+(1-k)*120,980,k*o); w.paste(cv,new(),752+(1-k)*120,980,k*o)
             w.pop(cv,P['u%d'%i],745,1200,t-tb-.75,o)
+    def tease(cv,t):
+        o=1-cl((t-E0+.13)/.13); [w.paste(cv,x,MID,(285,400)[i],e((t-T0-.05*i)/.2)*o) for i,x in enumerate(P['tt'])]
+        for i,a in enumerate(TA):
+            z=t-a
+            if z>0: q=e(z/.28); w.paste(cv,P['t%d'%i],*((MID+(1-q)*160,655+i*360) if V==0 else (MID+(i-1)*318,1030+(1-q)*160)),q*o,1+.03*max(0,1-abs(z-.3)/.12))
     def end(cv,t):
         if t<E1:
             u=t-E0; o=1-cl((t-E1+.14)/.14); [w.paste(cv,x,MID,330+i*122,e((u-.06*i)/.25)*o) for i,x in enumerate(P['e1'])]; w.paste(cv,w.T.laptop(u*1.3+5),MID,870+(1-e(u/.35))*240,e(u/.35)*o,.86)
@@ -58,7 +77,8 @@ def get(w):
                 if z>0: w.paste(cv,P[k],MID,y+(1-e(z/.3))*140,e(z/.3))
     def draw(cv,t):
         if t<S[0]: hook(cv,t)
-        elif t<E0: i=max(j for j,x in enumerate(S) if t>=x); item(cv,i,t,(S+[E0])[i+1])
+        elif t<T0: i=max(j for j,x in enumerate(S) if t>=x); item(cv,i,t,(S+[T0])[i+1])
+        elif t<E0: tease(cv,t)
         else: end(cv,t)
     def cover(cv):
         a,b=[w.cutw(s['w'],680) for s in IT]; w.paste(cv,a,MID-205,905,1); w.paste(cv,b,MID+205,905,1); w.L.paste(cv,(lambda u:u.resize((round(u.width*1.3),round(u.height*1.3)),Image.LANCZOS))(up(C['jump'])),MID,1580)
@@ -69,5 +89,6 @@ def get(w):
             x=np.arange(int(.08*SR))/SR; i=int(t*SR); v[i:i+len(x)]+=np.sin(2*np.pi*f*x)*np.exp(-x/dc)*a
         for s in IT:
             b=at(s['now'])-.08; [tk(b+.07*k,1500+60*k,.07,.006) for k in range(10)]; tk(b+.78,880,.16,.05); tk(b+.84,1320,.13,.06)
+        [(tk(a+.05,420,.20,.035),tk(a+.12,620,.14,.03)) for a in TA]
         k=w.TMP+w.NAME+'_tp.wav'; w.biolink.taps(k,n/SR,E1,E2-E1); x=np.frombuffer(w.subprocess.check_output(['ffmpeg','-v','error','-i',k,'-ac','1','-ar',str(SR),'-f','s16le','-']),'<i2').astype('f4')/32768; v[:min(n,len(x))]+=x[:n]; return v[:n]
     R.init,R.draw,R.cover,R.sfx=init,draw,cover,sfx; return R

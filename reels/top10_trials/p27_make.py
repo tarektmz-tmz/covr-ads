@@ -1,21 +1,34 @@
-"""Scripts of the 4 retail price reels. Estimated word times for the SILENT preview; the real ones replace words.json when the voice exists.   python3 p27_make.py"""
-import json,os,wave
-H=os.path.dirname(os.path.abspath(__file__))+'/'
-END="""If you want to see the full list and know all the watches and which prices changed, what went up and what stayed the same, join our guide now. | The link is in the bio. | You'll see all the new 2027/twenty_twentyseven prices, and you'll know what's a good buy and what to stay away from."""
-Y='2027/twenty_twentyseven'; Z='2026,/twenty_twentysix'
-N={'67,450':'sixtyseven_thousand_four_fifty','76,350':'seventysix_thousand_three_fifty','45,450':'fortyfive_thousand_four_fifty','49,650':'fortynine_thousand_six_fifty','48,000':'fortyeight_thousand','53,800':'fiftythree_thousand_eight_hundred','50,300':'fifty_thousand_three_hundred','55,600':'fiftyfive_thousand_six_hundred','47,650':'fortyseven_thousand_six_fifty','52,950':'fiftytwo_thousand_nine_fifty','40,350':'forty_thousand_three_fifty','44,750':'fortyfour_thousand_seven_fifty','52,050':'fiftytwo_thousand_fifty','33,550':'thirtythree_thousand_five_fifty','38,550':'thirtyeight_thousand_five_fifty'}
-def body(hook,w1,a1,b1,w2,a2,b2): return f"{hook} | {w1} | In {Z} it was {a1}/{N[a1]} dirhams. Now, in {Y[:4]},/{Y[5:]} it's {b1}/{N[b1]}. | {w2} | In {Z} it was {a2}/{N[a2]} dirhams. Now, in {Y[:4]},/{Y[5:]} it's {b2}/{N[b2]}. | {END}"
-S=dict(
-price27_r1=body(f'We have the real {Y} Rolex prices. Here are two of them.','The Daytona, in steel.','67,450','76,350','The Submariner Date, in steel.','45,450','49,650'),
-price27_r2=body(f"The new {Y} Rolex prices just came in, and we've got them.",'The Pepsi, on the Jubilee.','48,000','53,800','The Sprite, on the Jubilee.','50,300','55,600'),
-price27_r3=body(f'Did you know Rolex just raised its prices? We have the real {Y} list.','The Datejust 41/fortyone with the fluted bezel, on the Jubilee.','47,650','52,950','The Submariner, no date.','40,350','44,750'),
-price27_r4=body(f"We got the new {Y} Rolex store prices. Let's look at two.",'The green Submariner.','47,650','52,050','The Datejust 36,/thirtysix on the Jubilee.','33,550','38,550'))
+"""Voices of the 4 retail price reels (2 Jan 2027, Daytona + Batman only). Cut from his existing recordings: price27_src/r1..r4 (hooks, price lines, endings) + price27_extra (Batman line, 4 teasers). 0 credits.   python3 p27_make.py"""
+import json,os,wave,subprocess
+import numpy as np
+H=os.path.dirname(os.path.abspath(__file__))+'/'; SR=48000
+def load(d):
+    a=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',H+d+'/voice.wav','-ac','1','-ar',str(SR),'-f','s16le','-']),'<i2').astype('f4')/32768
+    W=json.load(open(H+d+'/words.json')); o=[]
+    for w in W:                                   # "Day" "-Date?" is one word on screen
+        if w['w'].startswith('-'): o[-1]=dict(w=o[-1]['w']+w['w'],s=o[-1]['s'],e=w['e'])
+        else: o.append(dict(w))
+    return a,o
+A={k:load(d) for k,d in dict(r1='price27_src/r1',r2='price27_src/r2',r3='price27_src/r3',r4='price27_src/r4',x='price27_extra').items()}
+def idx(W,p):
+    p=p.split(); return next(i for i in range(len(W)) if [w['w'] for w in W[i:i+len(p)]]==p)
+def cutpt(a,W,i):
+    """quietest moment between word i-1 and word i"""
+    if i==0: return max(0,W[0]['s']-.12)
+    if i>=len(W): return min(len(a)/SR,W[-1]['e']+.45)
+    lo,hi=W[i-1]['e']-.06,W[i]['s']+.10; t=np.arange(lo,hi,.005); r=[np.sqrt((a[int((x-.02)*SR):int((x+.02)*SR)]**2).mean()) for x in t]; return float(t[int(np.argmin(r))])
+def seg(k,a0,a1=None):
+    a,W=A[k]; i=idx(W,a0); j=idx(W[i:],a1)+i if a1 else len(W); x,y=cutpt(a,W,i),cutpt(a,W,j); s=a[round(x*SR):round(y*SR)].copy(); f=int(.008*SR); s[:f]*=np.linspace(0,1,f); s[-f:]*=np.linspace(1,0,f)
+    q=np.where(np.abs(s)>.012)[0]; l,r=max(0,q[0]-int(.03*SR)),min(len(s),q[-1]+int(.09*SR)); s=s[l:r]; s=s*(.1/np.sqrt((s[np.abs(s)>.02]**2).mean())); return s,[dict(w=w['w'],s=w['s']-x-l/SR,e=w['e']-x-l/SR) for w in W[i:j]]
+D=('r1','The Daytona,','The Submariner'); B1=('x','The Batman,','Want the'); B2=('r2','In 2026, it was 48,000','The Sprite,')
+R=dict(price27_r1=[('r1','We have','The Daytona,'),D,B1,B2,('x','Want the','And the'),('r1','If you')],
+price27_r2=[('r2','The new','The Pepsi,'),B1,B2,D,('x','And the','What about'),('r2','If you')],
+price27_r3=[('r3','Did you','The Datejust'),D,B1,B2,('x','What about',"The Day-Date? The Submariner? The Datejust?"),('r3','If you')],
+price27_r4=[('r4','We got','The green'),B1,B2,D,('x',"The Day-Date? The Submariner? The Datejust?"),('r4','If you')])
 if __name__=='__main__':
-    for n,x in S.items():
-        t=.15; o=[]
-        for w in x.split():
-            if w=='|': t+=.22; continue
-            s,_,v=w.partition('/'); v=v or s; d=.09+.043*len(v); o.append(dict(w=s,s=round(t,3),e=round(t+d,3))); t+=d+(.3 if s[-1] in '.?' else .13 if s[-1]==',' else .02)
-        os.makedirs(H+n,exist_ok=True)
-        if not os.path.exists(H+n+'/voice_real'): json.dump(o,open(H+n+'/words.json','w'),indent=0); f=wave.open(H+n+'/voice.wav','wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(48000); f.writeframes(b'\0\0'*int((t+1)*48000)); f.close()
-        print(n,round(t,1),'s |',' '.join(w.partition('/')[0] for w in x.replace('|','').split()),'| spoken characters',len(x))
+    for n,L in R.items():
+        V=[np.zeros(int(.05*SR),'f4')]; t=.05; O=[]
+        for k,z in enumerate(L):
+            s,w=seg(*z); O+=[dict(w=x['w'],s=round(max(0,t+x['s']),3),e=round(t+x['e'],3)) for x in w]; g=.20 if z==B1 else .27; V+=[s,np.zeros(int(g*SR),'f4')]; t+=len(s)/SR+int(g*SR)/SR
+        for i,w in enumerate(O): w['w']=w['w'].replace('Submariner?','Submariner,').replace('Datejust?','Datejust.').replace('Day-Date?','Day-Date,') if n.endswith('r4') else w['w']
+        v=np.concatenate(V); os.makedirs(H+n,exist_ok=True); f=wave.open(H+n+'/voice.wav','wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(v,-.98,.98)*32767).astype('<i2').tobytes()); f.close(); json.dump(O,open(H+n+'/words.json','w'),indent=0); print(n,round(t,1),' '.join(w['w'] for w in O))
