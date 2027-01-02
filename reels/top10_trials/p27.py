@@ -9,12 +9,12 @@ def get(w):
         def at(p):
             try: return _at(p)
             except KeyError: return 1e9
-    S=[at(s['at'])-.08 for s in IT]; E0=at('If you want to see')-.1; E1=at('join our guide')-.08; E2=at("You'll see all")-.08; E3=at("what's a good")-.1; TZ=C['tz']; TA=[at(x[2])-.1 for x in TZ]; T0=min(TA+[at(C['tat'])-.1]) if TZ else 1e9; E0=min(E0,E1); T0=min(T0,E0); S0=(S+[T0])[0]; E2=min(E2,w.TOTAL+.3) if ST else E2; L1,L2=C.get('lock',((20,70,54),(27,92,71)));  GB,SA=at("what's a good"),at('what to stay')
+    S=[at(s['at'])-.08 for s in IT]; E0=at('If you want to see')-.1; E1=at('join our guide')-.08; E2=at("You'll see all")-.08; E3=at("what's a good")-.1; TZ=C['tz']; TA=[at(x[2])-.1 for x in TZ]; T0=min(TA+[at(C['tat'])-.1]) if TZ else 1e9; E0=min(E0,E1,at(C['tend'])-.1 if C.get('tend') else 1e9); T0=min(T0,E0); S0=(S+[T0])[0]; E2=min(E2,w.TOTAL+.3) if ST else E2; L1,L2=C.get('lock',((20,70,54),(27,92,71)));  GB,SA=at("what's a good"),at('what to stay')
     def col(k,v,c,wd=430,big=112):
         o=Image.new('RGBA',(wd,250)); a=w.TI([(k,G)],w.osw(40,b'Medium'),shadow=False); b=w.TI([('AED ',G)],w.osw(38,b'Medium'),shadow=False); n=w.TI([(v,c)],w.osw(big),shadow=False)
         o.alpha_composite(a,((wd-a.width)//2,24)); x=(wd-b.width-n.width-10)//2; o.alpha_composite(n,(x+b.width+10,78)); o.alpha_composite(b,(x,78+n.height-b.height-16)); return o
     def up(d):
-        t=w.fitl([(f'+ AED {d:,}',(8,30,22))],60,520); g=Image.new('RGBA',((t.width+130)*2,104*2)); dr=ImageDraw.Draw(g); dr.rounded_rectangle((0,0,g.width-1,207),104,fill=M+(255,)); dr.polygon([(56,140),(96,66),(136,140)],fill=(8,30,22,255)); g=g.resize((g.width//2,104),Image.LANCZOS); g.alpha_composite(t,(88,(104-t.height)//2)); return g
+        t=w.fitl([(d if isinstance(d,str) else f'+ AED {d:,}',(8,30,22))],60,520); g=Image.new('RGBA',((t.width+130)*2,104*2)); dr=ImageDraw.Draw(g); dr.rounded_rectangle((0,0,g.width-1,207),104,fill=M+(255,)); dr.polygon([(56,140),(96,66),(136,140)],fill=(8,30,22,255)); g=g.resize((g.width//2,104),Image.LANCZOS); g.alpha_composite(t,(88,(104-t.height)//2)); return g
     def lockbar(wd,ht,small):
         """a price nobody can read here: no number is drawn anywhere under it"""
         k=2; o=Image.new('RGBA',(wd*k,ht*k)); m=Image.new('L',o.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,wd*k-1,ht*k-1),26*k,fill=255); g=Image.new('RGBA',o.size,L1+(255,)); d=ImageDraw.Draw(g)
@@ -108,4 +108,4 @@ def get(w):
         [(tk(a+.05,420,.20,.035),tk(a+.12,620,.14,.03)) for a in TA]
         [tk(.3+.32*i,900-90*i,.14,.03) for i in range(len(C.get('rows',[])))]
         k=w.TMP+w.NAME+'_tp.wav'; w.biolink.taps(k,n/SR,E1,E2-E1); x=np.frombuffer(w.subprocess.check_output(['ffmpeg','-v','error','-i',k,'-ac','1','-ar',str(SR),'-f','s16le','-']),'<i2').astype('f4')/32768; v[:min(n,len(x))]+=x[:n]; return v[:n]
-    R.init,R.draw,R.cover,R.sfx=init,draw,cover,sfx; return R
+    R.init,R.draw,R.cover,R.sfx=init,draw,cover,sfx; R.P,R.item,R.tease,R.up,R.lockbar,R.S,R.T0,R.E0=P,item,tease,up,lockbar,S,T0,E0; return R

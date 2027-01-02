@@ -1246,12 +1246,12 @@
     },
     "new_order": "Tarek 2 Jan: 1) Rolex retail 2026 vs 2027 vs market price, real screens from the website, 2) see the rest: join our guide (1st time), 3) which watch to buy, which makes money, which to stay away from, prepared list for your first Rolex, 4) join our guide, link in bio (2nd time). Voice without credits: price27 voices + price27_src 'If you want to see the full list ... bio.' + guide_voice 'It teaches ... cost you money' + first_rolex 'We have prepared a list for your first Rolex, inside the guide.' + guide_voice 'The link for the guide ... dealer.' Market price: on screen only, from his video.",
     "new_reels": {
-      "status": "WAITING: 2 credits yes (rec 1 = R5 + R6 + ending, rec 2 = R7) and R5 Datejust 36 or 41 (his list: DJ41 126334 +11.1%, DJ36 126200 +14.9%)",
+      "status": "BUILT 2 Jan (2 credits used, 44 left), drafts sent to Tarek. Engine top10_trials/p27b.py, price27_r5..r7. R5 = Datejust 36. His guide recordings replace the laptop scene 'see' when they arrive. Not approved yet.",
       "rule": "No AED prices except Daytona 126500LN and Batman 126710BLNR. Blur all other prices in his guide recordings; never push the raw ones.",
       "ending_R5_R6": "If you want to know more, see what the prices are now and what's the best to buy at this stage, join our guide. The link is in the bio. You'll see 2026 vs 2027 prices for every watch and how much each one went up.",
       "R5": {
         "hook": "ROLEX DATEJUST JUST WENT UP 15%",
-        "voice": "Rolex Datejust just went up by up to 15%. The Datejust 41 [36?] on Jubilee jumped the most. But not every Datejust went up the same.",
+        "voice": "Rolex Datejust just went up by up to 15%. The Datejust 36 on Jubilee jumped the most. But not every Datejust went up the same.",
         "caption": "Rolex Datejust just went up by up to 15% for 2027. Join our guide, link in bio. #rolexdubai #datejust #rolexprices #rolex"
       },
       "R6": {
@@ -1261,10 +1261,11 @@
       },
       "R7": {
         "hook": "THIS IS YOUR CHANCE",
-        "voice": "Rolex raised its prices on January 1st, by up to 15%. But market prices usually stay the same at the start of the year. Then, over the next one or two months, they usually go up, because people who paid the new retail price want more when they sell. This is your chance to buy from the market now, before prices go up. In our guide, we show you 2026 vs 2027 prices for every watch, how much each one went up, and which one to buy now. Join our guide. The link is in the bio.",
+        "voice": "(his 11:05 message: don't tell people to go buy; now is the time and why; we are real dealers; push the guide) ... because people who paid the new retail price want more when they sell. That's why now is the time for you to buy. How do we know this? We're real dealers. In our guide, we show you 2026 vs 2027 prices ... Join our guide. The link is in the bio.",
         "note": "keep \"usually\": his view, not a promise",
         "caption": "Rolex raised its prices on January 1st. Market prices usually follow in the next months. See every watch in our guide, link in bio. #rolexdubai #rolexprices #rolex #watchmarket"
-      }
+      },
+      "real_dealers": "'How do we know this? We're real dealers.' is in R5, R6 and R7"
     }
   },
   "GUIDE_PUSH": {

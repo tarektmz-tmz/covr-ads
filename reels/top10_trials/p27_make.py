@@ -9,7 +9,7 @@ def load(d):
         if w['w'].startswith('-'): o[-1]=dict(w=o[-1]['w']+w['w'],s=o[-1]['s'],e=w['e'])
         else: o.append(dict(w))
     return a,o
-A={k:load(d) for k,d in dict(r1='price27_src/r1',r2='price27_src/r2',r3='price27_src/r3',r4='price27_src/r4',x='price27_extra').items()}
+A={k:load(d) for k,d in dict(r1='price27_src/r1',r2='price27_src/r2',r3='price27_src/r3',r4='price27_src/r4',x='price27_extra',n1='price27_n1',n2='price27_n2').items()}
 def idx(W,p):
     p=p.split(); return next(i for i in range(len(W)) if [w['w'] for w in W[i:i+len(p)]]==p)
 def cutpt(a,W,i):
@@ -27,6 +27,8 @@ price27_r3=[('r3','Did you','The Datejust'),D,B1,B2,('x','What about',"The Day-D
 price27_r4=[('r4','We got','The green'),B1,B2,D,('x',"The Day-Date? The Submariner? The Datejust?"),('r4','If you')])
 J=('join our','You\'ll see')
 R.update(story27_daytona=[('r1','We have','Here are'),D,('r1',)+J],story27_batman=[('r3','Did you','We have'),B1,B2,('r3',)+J],story27_locked=[('x','Want the','And the'),('r4',)+J],story27_list=[('r2','The new','The Pepsi,'),('r2','join our')])   # guide stories
+K=('n2','How do','In our'); N=('n1','If you')                          # "How do we know this? We're real dealers."
+R.update(price27_r5=[('n1','Rolex Datejust','Rolex sport'),K,N],price27_r6=[('n1','Rolex sport','If you'),K,N],price27_r7=[('n2','Rolex raised')])
 if __name__=='__main__':
     for n,L in R.items():
         V=[np.zeros(int(.05*SR),'f4')]; t=.05; O=[]
