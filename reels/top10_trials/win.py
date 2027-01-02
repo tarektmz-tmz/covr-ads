@@ -11,7 +11,7 @@ from win_reels import WIN
 C=WIN[NAME]; SRC=C.get('src',NAME); from reels import REELS; os.environ['REEL']=SRC if SRC in REELS else 'best_datejust'
 _a=sys.argv; sys.argv=['x']; sp=importlib.util.spec_from_file_location('tp',HERE+'build.py'); T=importlib.util.module_from_spec(sp); sys.modules['tp']=T; sp.loader.exec_module(T); sys.argv=_a
 import biolink,own as OWN
-W,H,FPS=1080,1920,30; MID=W/2; SR=48000; MINT,WHITE,GREY=L.MINT,L.WHITE,(205,208,206); RED=(255,92,84); TI=L.text_img; osw=L.osw; paste=L.paste; e=L.ease_out; cl=lambda x:max(0.,min(1.,x))
+W,H,FPS=1080,1920,30; MID=W/2; SR=48000; L.MINT=C.get('accent',L.MINT); MINT,WHITE,GREY=L.MINT,L.WHITE,(205,208,206); RED=(255,92,84); TI=L.text_img; osw=L.osw; paste=L.paste; e=L.ease_out; cl=lambda x:max(0.,min(1.,x))
 back=lambda x:1+2.2*(cl(x)-1)**3+1.2*(cl(x)-1)**2
 # ---- words: body + shared guide section
 VSP=C.get('sp',1.10); VOFF=C.get('off',.12); RAW=json.load(open(HERE+SRC+'/words.json')); BW=[dict(w=x['w'],s=(x['s']-VOFF)/VSP,e=(x['e']-VOFF)/VSP) for x in RAW]

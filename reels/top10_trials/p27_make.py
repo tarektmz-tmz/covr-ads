@@ -25,6 +25,8 @@ R=dict(price27_r1=[('r1','We have','The Daytona,'),D,B1,B2,('x','Want the','And 
 price27_r2=[('r2','The new','The Pepsi,'),B1,B2,D,('x','And the','What about'),('r2','If you')],
 price27_r3=[('r3','Did you','The Datejust'),D,B1,B2,('x','What about',"The Day-Date? The Submariner? The Datejust?"),('r3','If you')],
 price27_r4=[('r4','We got','The green'),B1,B2,D,('x',"The Day-Date? The Submariner? The Datejust?"),('r4','If you')])
+J=('join our','You\'ll see')
+R.update(story27_daytona=[('r1','We have','Here are'),D,('r1',)+J],story27_batman=[('r3','Did you','We have'),B1,B2,('r3',)+J],story27_locked=[('x','Want the','And the'),('r4',)+J],story27_list=[('r2','The new','The Pepsi,'),('r2','join our')])   # guide stories
 if __name__=='__main__':
     for n,L in R.items():
         V=[np.zeros(int(.05*SR),'f4')]; t=.05; O=[]
