@@ -36,7 +36,8 @@ def voice(out):
     pc=lambda p,sp:np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',p,'-af',f'atempo={sp}','-ac','1','-ar','48000','-f','s16le','-']),'<i2').astype('f4')/32768
     b=pc(HERE+SRC+'/voice.wav',VSP); b=b if not C.get('parts') else np.concatenate([b[round(x*SR):round(y*SR)]*np.minimum(1,np.minimum(np.arange(round(y*SR)-round(x*SR)),np.arange(round(y*SR)-round(x*SR))[::-1])/240) for x,y in C['parts']]); b=b[:int(BE*SR)].copy(); b=np.pad(b,(0,max(0,int(BE*SR)-len(b)))); b[-1200:]*=np.linspace(1,0,1200); b*=.115/np.sqrt((b[np.abs(b)>.02]**2).mean()) if (np.abs(b)>.02).any() else 0; g=pc(HERE+'guide_voice/voice.wav',1); v=np.concatenate([b]+([] if NOG else [np.zeros(int(GAP*SR),'f4'),g])); v=np.pad(v,(0,SR))[:int(TOTAL*SR)]
     if hasattr(KIND,'sfx'): v=v+KIND.sfx(len(v),SR)
-    if NOG: k=np.zeros(len(v),'f4')
+    if C.get('gphone'): k=phone_part().sfx(len(v),SR).astype('f4'); k[:int((GS[0]-.05)*SR)]=0
+    elif NOG: k=np.zeros(len(v),'f4')
     else: k=TMP+NAME+'_tap.wav'; biolink.taps(k,TOTAL,GS[3],TOTAL-GS[3]); k=pc(k,1); k=np.pad(k,(0,max(0,len(v)-len(k))))[:len(v)]
     v=np.tanh((v*1.12+k)*.98); f=wave.open(out,'wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(v,-.98,.98)*32767).astype('<i2').tobytes()); f.close()
 # ---- drawing
@@ -87,6 +88,7 @@ def init():
     if C.get('kind')=='sub': OWN.setup(T); T.A['N0']=None; T.head=lambda *a:None; T.pill=lambda *a:None; OWN.initsub()
     if C.get('kind')=='pepsi': T.pepinit()
     if hasattr(KIND,'init'): KIND.init()
+    if C.get('gphone'): phone_part().init()
 def head(cv,t,sub=None): paste(cv,A['head'],MID,262)
 def pop(cv,im,x,y,a,al=1): 
     if a>0: paste(cv,im,x,y,e(a/.15)*al,.82+.18*back(a/.28))
@@ -124,14 +126,25 @@ def guide(cv,t):
             if z>0: pop(cv,A[k+'m'],790,y+92,z,o)
     else:
         u=t-d_; q=e(u/.3); [paste(cv,x,MID,(275,372)[i],e((u-.05*i)/.2)) for i,x in enumerate(A['gt4'])]; paste(cv,biolink.phone(u,TOTAL-d_),MID,1000+(1-q)*260,q)
+PH=None
+def phone_part():
+    """the shared guide part with his own recording of the guide inside an iPhone (gphone=1), scenes in win_reels.GPH"""
+    global PH
+    if PH is None:
+        import types,g28; from win_reels import GPH,_gold
+        GPH=_gold(GPH) if C.get('accent') else GPH
+        w=types.SimpleNamespace(**{k:v for k,v in globals().items() if not k.startswith('__')}); w.C=dict(GPH,title=C['title'],accent=C.get('accent')); w.CAP=None; PH=g28.get(w)
+    return PH
 def frame(t):
     cv=L.bg_frame(A['bg'],t,TOTAL).convert('RGBA')
-    if t>=GS[0]: guide(cv,t)
+    if t>=GS[0] and C.get('gphone'): P=phone_part(); P.draw(cv,max(t,P.SC[1][0]+.001))
+    elif t>=GS[0]: guide(cv,t)
     elif C.get('kind') in ('list',None):
         S=[at(s['at'])-.08 for s in C['items']]
         if t<S[0]: hook(cv,t,S[0])
         else: i=max(j for j,x in enumerate(S) if t>=x); item(cv,C['items'][i],t,S[i],(S+[GS[0]])[i+1])
     else: KIND.draw(cv,t)
+    if C.get('gphone'): CAP.y=1655 if t>=GS[0] else 1612
     CAP.draw(cv,t); paste(cv,A['awc'],MID,1752,.85); return cv.convert('RGB')
 def cover(out):
     cv=L.background(bright=.82).convert('RGBA')

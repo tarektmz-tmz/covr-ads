@@ -221,3 +221,8 @@ _cb=lambda n:dict(cbg=f'backgrounds/rolex/rolex_0{n}.jpg',bg=f'backgrounds/rolex
 _v2('check_bracelet',_cb('6_window'),'LOOSE BRACELET?',"DON'T PAY YET")
 _v2('check_bezel_crown',_cb('2_round_table'),'DOES THE BEZEL','CLICK LIKE THIS?')
 _v2('check_date_chrono',_cb('3_green_chairs'),'BUYING USED?','MOVE THE HANDS FIRST')
+# ---- shared guide part on the iPhone (gphone=1): his recording only
+GPH=dict(_h,**_bg('5_wave_wall'),hw=['mint'],nt=1,cov=['mint'],cb='',jt='LINK IN OUR BIO',cl=_m(w1=('home','WANT TO LEARN MORE?','WE HAVE A GUIDE'),w2=('buy','WHICH WATCH','TO BUY'),w3=('avoid2','WHICH WATCH','TO AVOID',_RD),w4=('up','WHICH ONES','MAKE YOU MONEY'),w5=('lose','WHICH ONES','COST YOU MONEY',_RD),w6=('lists','WE PREPARED','THE LISTS'),w7=('ldj','CHOOSE YOUR','BEST WATCH')),
+ sc=[('','hero'),('And if you want','w1'),('It teaches you','w2'),('and which watch to','w3'),('which ones will make','w4'),('and which ones will','w5'),('We also have prepared','w6'),('to help you choose','w7'),('The link for the','join'),('Tap it and','jnow')])
+for _n in ('check_bracelet','check_bezel_crown','check_date_chrono'):
+    for _x in ('','_v2'): WIN[_n+_x]['gphone']=1
