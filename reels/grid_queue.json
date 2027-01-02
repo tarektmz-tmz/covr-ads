@@ -1,4 +1,10 @@
 {
+  "HOLD": {
+    "on": true,
+    "since": "2 Jan 2027 10:25 Dubai",
+    "tarek": "yes dont post anything until i give you the ok",
+    "means": "Post NOTHING on any platform (reels, trials, cards, stories, YouTube retry). When a scheduled task fires: do not post, mark the item held, keep it for later. Comment replies continue. Ends only when Tarek says ok in the chat, for what he names."
+  },
   "REEL_SPACING": "Tarek 31 Dec 2026: slow down, at least 5 HOURS between any two reels, trials + normal counted together, on all platforms. Slots (Dubai): 10:17, 15:27, 20:37, max 3 a day. A new reel takes the next FREE slot at the end of reel_schedule, never an extra slot. Card (image) 17:37 and stories 12:17 stay.",
   "reel_schedule": [
     {

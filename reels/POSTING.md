@@ -1,6 +1,7 @@
 # How every reel goes out (Tarek 31 Dec 2026: Instagram + TikTok + YouTube Shorts + Threads, normal reels AND trials, duplicates are fine)
 
 If Tarek asked in the chat to stop or change something, follow that instead.
+0. If HOLD.on is true in reels/grid_queue.json: post nothing, stop here.
 1. Queue: reels/grid_queue.json. Stop if this item already has a media_id.
    SPACING (Tarek 31 Dec): the last reel or trial on Instagram must be at least 5 hours ago. If not, use send_later to come back when it is. Slots 10:17, 15:27, 20:37 Dubai (reel_schedule in the queue).
 2. Files reels/publish/NAME_reel_9x16.mp4, NAME_cover_9x16.jpg, NAME_caption.txt. Use raw GitHub URLs pinned to the latest commit; md5 must equal the local files.
