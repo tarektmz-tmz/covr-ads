@@ -5,45 +5,46 @@ def get(w):
     class R: pass
     C,at,M,W,MID,cl,e=w.C,w.at,w.MINT,w.WHITE,w.MID,w.cl,w.e; G=w.GREY; P={}; V=C['var']; IT=C['its']
     S=[at(s['at'])-.08 for s in IT]; E0=at('If you want to see')-.1; E1=at('join our guide')-.08; E2=at("You'll see all")-.08; E3=at("what's a good")-.1; GB,SA=at("what's a good"),at('what to stay')
-    def col(k,v,c,wd=430,big=88):
-        o=Image.new('RGBA',(wd,210)); a=w.TI([(k,G)],w.osw(34,b'Medium'),shadow=False); b=w.TI([('AED ',G)],w.osw(40,b'Medium'),shadow=False); n=w.TI([(v,c)],w.osw(big),shadow=False)
-        o.alpha_composite(a,((wd-a.width)//2,24)); x=(wd-b.width-n.width-10)//2; o.alpha_composite(n,(x+b.width+10,84)); o.alpha_composite(b,(x,84+n.height-b.height-8)); return o
+    def col(k,v,c,wd=430,big=112):
+        o=Image.new('RGBA',(wd,250)); a=w.TI([(k,G)],w.osw(40,b'Medium'),shadow=False); b=w.TI([('AED ',G)],w.osw(38,b'Medium'),shadow=False); n=w.TI([(v,c)],w.osw(big),shadow=False)
+        o.alpha_composite(a,((wd-a.width)//2,24)); x=(wd-b.width-n.width-10)//2; o.alpha_composite(n,(x+b.width+10,78)); o.alpha_composite(b,(x,78+n.height-b.height-16)); return o
     def up(d):
         t=w.fitl([(f'+ AED {d:,}',(8,30,22))],60,520); g=Image.new('RGBA',((t.width+130)*2,104*2)); dr=ImageDraw.Draw(g); dr.rounded_rectangle((0,0,g.width-1,207),104,fill=M+(255,)); dr.polygon([(56,140),(96,66),(136,140)],fill=(8,30,22,255)); g=g.resize((g.width//2,104),Image.LANCZOS); g.alpha_composite(t,(88,(104-t.height)//2)); return g
     def init():
         for i,s in enumerate(IT):
-            P[i]=w.cutw(s['w'],800 if V==0 else 820); P['n%d'%i]=w.fitl(s['name'],74,900); P['s%d'%i]=w.TI([(s['spec'],G)],w.ImageFont.truetype(w.L.INTER_M,33)); P['u%d'%i]=up(s['b']-s['a']); P['a%d'%i]=col('ROLEX RETAIL 2026',f"{s['a']:,}",W)
-        P['g1']=w.glass(900,210,M,34); d=ImageDraw.Draw(P['g1']); d.line((450,34,450,176),fill=(255,255,255,80),width=2); P['g2']=w.glass(430,210,(150,160,156),30); P['g3']=w.glass(430,210,M,30)
+            P[i]=w.cutw(s['w'],760 if V==0 else 820); P['n%d'%i]=w.fitl(s['name'],74,900); P['s%d'%i]=w.TI([(s['spec'],G)],w.ImageFont.truetype(w.L.INTER_M,33)); P['u%d'%i]=up(s['b']-s['a']); P['a%d'%i]=col('ROLEX RETAIL 2026',f"{s['a']:,}",W)
+        P['g1']=w.glass(900,250,M,34); d=ImageDraw.Draw(P['g1']); d.line((450,34,450,216),fill=(255,255,255,80),width=2); P['g2']=w.glass(430,250,(150,160,156),30); P['g3']=w.glass(430,250,M,30)
         f=w.osw(425); P['dg']={c:w.TI([(c,M if c in '67' else W)],f) for c in '0267'}
-        P['lab']=w.fitl([('ROLEX RETAIL PRICES',G)],52,800,b'Medium'); P['jan']=w.pillt('FROM JANUARY 1',W,M,46)
+        P['lab']=w.fitl([('ROLEX RETAIL PRICES  ·  FROM JANUARY 1',G)],46,800,b'Medium'); P['ht']=[w.fitl(p,160,900) for p in C['title']]
+        u=up(C['jump']); P['hj']=u.resize((round(u.width*1.55),round(u.height*1.55)),Image.LANCZOS)
         P['e1']=[w.fitl([('THE FULL ',W),('2027 LIST',M)],100,900),w.fitl([('WHICH PRICES CHANGED?',W)],72,900)]; P['eu']=w.pillt('WENT UP',M,M,54); P['es']=w.pillt('STAYED THE SAME',W,(170,178,175),54); P['ej']=[w.fitl([('JOIN ',W),('OUR GUIDE',M)],112,900),w.fitl([('LINK IN BIO',W)],84,900)]
         for k,ok,a,ws in (('buy',True,'A GOOD BUY',('skygreen','mint','panda')),('skip',False,'STAY AWAY FROM',('1_gmt_126715chnr_black','3_submariner_126618ln_black','4_skydweller_336239_black_oysterflex'))):
             g=w.glass(920,430,M if ok else w.RED,36); g.alpha_composite(w.tick(76,ok),(40,34)); x=w.fitl([(a,W)],66,720); g.alpha_composite(x,(140,72-x.height//2)); [g.alpha_composite(c,(round(230+j*230-c.width/2),430-c.height+30)) for j,c in enumerate(w.cutw(n,265) for n in ws)]; P[k]=g
         P['ln']=[(-430,120),(-300,80),(-180,105),(-60,40),(60,55),(190,-40),(300,-25),(430,-150)]
     def hook(cv,t):
-        o=1-cl((t-S[0]+.14)/.14); [w.paste(cv,x,MID,(330 if len(w.A['title'])==3 else 380)+i*150,o,.96+.04*w.back(cl(t/.3+.5))) for i,x in enumerate(w.A['title'])]
-        r=w.back(cl((t-.35)/.55)); D=P['dg']; cw=214; y=1010; x0=MID-1.5*cw
+        o=1-cl((t-S[0]+.14)/.14); [w.paste(cv,x,MID,345+i*160,o,1.04-.04*e(t/.25)) for i,x in enumerate(P['ht'])]
+        r=w.back(cl((t-.12)/.42)); D=P['dg']; cw=214; y=950; x0=MID-1.5*cw
         for j,c in enumerate('202'): w.paste(cv,D[c],x0+j*cw,y,o)
         h=400; z=Image.new('RGBA',(300,h)); q=min(max(r,0),1.08)
         for c,yy in (('6',h/2-q*h),('7',h/2+h-q*h)): i=D[c]; z.paste(i,(150-i.width//2,round(yy-i.height/2)),i)
-        w.paste(cv,z,x0+3*cw,y,o); w.paste(cv,P['lab'],MID,760,o); w.pop(cv,P['jan'],MID,1290,t-.9,o)
+        w.paste(cv,z,x0+3*cw,y,o); w.paste(cv,P['lab'],MID,685,o); u=t-.5; w.pop(cv,P['hj'],MID,1270,u,o*1.)
         if V==1 or C.get('chart'):   # a line that climbs with the year
             k=e((t-.5)/1.1); L=Image.new('RGBA',(1080,360)); d=ImageDraw.Draw(L); pt=[(540+x,210+yy) for x,yy in P['ln']]; n=k*(len(pt)-1); i=int(n); q=pt[:i+1]+([(pt[i][0]+(pt[i+1][0]-pt[i][0])*(n-i),pt[i][1]+(pt[i+1][1]-pt[i][1])*(n-i))] if i<len(pt)-1 else [])
             if len(q)>1: d.line(q,fill=M+(255,),width=9,joint='curve'); a=q[-1]; d.ellipse((a[0]-15,a[1]-15,a[0]+15,a[1]+15),fill=W+(255,))
-            w.paste(cv,L,MID,1440,o*.9)
+            w.paste(cv,L,MID,1425,o*.8)
     def item(cv,i,t,t1):
         s=IT[i]; t0=S[i]; d=t-t0; o=1-cl((t-t1+.13)/.13); q=e(d/.3)*o; w.head(cv,t); ta,tb=at(s['was'])-.08,at(s['now'])-.08
         v=s['a']+(s['b']-s['a'])*e((t-tb)/.75); new=lambda:col('ROLEX RETAIL 2027',f'{round(v/50)*50 if v<s["b"] else s["b"]:,}',M); hl=.5+.5*cl((t-tb-.7)/.1)
         if V==0:
-            w.paste(cv,P[i],MID,760+math.sin(d*1.8)*4,q,1.05-.05*e(d/.35)+.004*d); w.paste(cv,P['n%d'%i],MID,1190,e((d-.08)/.25)*o); w.paste(cv,P['s%d'%i],MID,1256,e((d-.16)/.25)*o)
-            if t>=ta: k=e((t-ta)/.25)*o; w.paste(cv,P['g1'],MID,1415,k); w.paste(cv,P['a%d'%i],MID-225,1415,k*(1-.35*cl((t-tb)/.3)))
-            if t>=tb: w.paste(cv,new(),MID+225,1415,e((t-tb)/.2)*o)
-            w.pop(cv,P['u%d'%i],MID,1030,t-tb-.75,o)
+            w.paste(cv,P[i],MID,715+math.sin(d*1.8)*4,q,1.05-.05*e(d/.35)+.004*d); w.paste(cv,P['n%d'%i],MID,1135,e((d-.08)/.25)*o); w.paste(cv,P['s%d'%i],MID,1200,e((d-.16)/.25)*o)
+            if t>=ta: k=e((t-ta)/.25)*o; w.paste(cv,P['g1'],MID,1385,k); w.paste(cv,P['a%d'%i],MID-225,1385,k*(1-.35*cl((t-tb)/.3)))
+            if t>=tb: w.paste(cv,new(),MID+225,1385,e((t-tb)/.2)*o)
+            w.pop(cv,P['u%d'%i],MID,975,t-tb-.75,o)
         else:
             x=300; w.paste(cv,P[i],x-(1-e(d/.35))*260,950+math.sin(d*1.8)*4,q,1+.004*d); w.paste(cv,P['n%d'%i],MID,395,e((d-.08)/.25)*o); w.paste(cv,P['s%d'%i],MID,462,e((d-.16)/.25)*o)
-            if t>=ta: k=e((t-ta)/.25); w.paste(cv,P['g2'],752+(1-k)*120,720,k*o); w.paste(cv,P['a%d'%i],752+(1-k)*120,720,k*o*(1-.3*cl((t-tb)/.3)))
-            if t>=tb: k=e((t-tb)/.25); w.paste(cv,P['g3'],752+(1-k)*120,970,k*o); w.paste(cv,new(),752+(1-k)*120,970,k*o)
-            w.pop(cv,P['u%d'%i],745,1172,t-tb-.75,o)
+            if t>=ta: k=e((t-ta)/.25); w.paste(cv,P['g2'],752+(1-k)*120,700,k*o); w.paste(cv,P['a%d'%i],752+(1-k)*120,700,k*o*(1-.3*cl((t-tb)/.3)))
+            if t>=tb: k=e((t-tb)/.25); w.paste(cv,P['g3'],752+(1-k)*120,980,k*o); w.paste(cv,new(),752+(1-k)*120,980,k*o)
+            w.pop(cv,P['u%d'%i],745,1200,t-tb-.75,o)
     def end(cv,t):
         if t<E1:
             u=t-E0; o=1-cl((t-E1+.14)/.14); [w.paste(cv,x,MID,330+i*122,e((u-.06*i)/.25)*o) for i,x in enumerate(P['e1'])]; w.paste(cv,w.T.laptop(u*1.3+5),MID,870+(1-e(u/.35))*240,e(u/.35)*o,.86)
@@ -60,7 +61,7 @@ def get(w):
         elif t<E0: i=max(j for j,x in enumerate(S) if t>=x); item(cv,i,t,(S+[E0])[i+1])
         else: end(cv,t)
     def cover(cv):
-        a,b=[w.cutw(s['w'],680) for s in IT]; w.paste(cv,a,MID-205,905,1); w.paste(cv,b,MID+205,905,1)
+        a,b=[w.cutw(s['w'],680) for s in IT]; w.paste(cv,a,MID-205,905,1); w.paste(cv,b,MID+205,905,1); w.L.paste(cv,(lambda u:u.resize((round(u.width*1.3),round(u.height*1.3)),Image.LANCZOS))(up(C['jump'])),MID,1580)
     def sfx(n,SR):
         """soft ticks while the 2027 price climbs + the two phone taps"""
         v=np.zeros(n+SR,'f4')
