@@ -34,7 +34,7 @@ NOG=bool(C.get('noguide')); GS=[G0-.12,gat('It teaches')-.08,gat('We also')-.08,
 if NOG: words=BW; TOTAL=round(BE+.1,2); GS=[1e6]*4   # normal reel without the guide part
 def voice(out):
     pc=lambda p,sp:np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',p,'-af',f'atempo={sp}','-ac','1','-ar','48000','-f','s16le','-']),'<i2').astype('f4')/32768
-    b=pc(HERE+SRC+'/voice.wav',VSP); b=b if not C.get('parts') else np.concatenate([b[round(x*SR):round(y*SR)]*np.minimum(1,np.minimum(np.arange(round(y*SR)-round(x*SR)),np.arange(round(y*SR)-round(x*SR))[::-1])/240) for x,y in C['parts']]); b=b[:int(BE*SR)].copy(); b=np.pad(b,(0,max(0,int(BE*SR)-len(b)))); b[-1200:]*=np.linspace(1,0,1200); b*=.115/np.sqrt((b[np.abs(b)>.02]**2).mean()); g=pc(HERE+'guide_voice/voice.wav',1); v=np.concatenate([b]+([] if NOG else [np.zeros(int(GAP*SR),'f4'),g])); v=np.pad(v,(0,SR))[:int(TOTAL*SR)]
+    b=pc(HERE+SRC+'/voice.wav',VSP); b=b if not C.get('parts') else np.concatenate([b[round(x*SR):round(y*SR)]*np.minimum(1,np.minimum(np.arange(round(y*SR)-round(x*SR)),np.arange(round(y*SR)-round(x*SR))[::-1])/240) for x,y in C['parts']]); b=b[:int(BE*SR)].copy(); b=np.pad(b,(0,max(0,int(BE*SR)-len(b)))); b[-1200:]*=np.linspace(1,0,1200); b*=.115/np.sqrt((b[np.abs(b)>.02]**2).mean()) if (np.abs(b)>.02).any() else 0; g=pc(HERE+'guide_voice/voice.wav',1); v=np.concatenate([b]+([] if NOG else [np.zeros(int(GAP*SR),'f4'),g])); v=np.pad(v,(0,SR))[:int(TOTAL*SR)]
     if hasattr(KIND,'sfx'): v=v+KIND.sfx(len(v),SR)
     if NOG: k=np.zeros(len(v),'f4')
     else: k=TMP+NAME+'_tap.wav'; biolink.taps(k,TOTAL,GS[3],TOTAL-GS[3]); k=pc(k,1); k=np.pad(k,(0,max(0,len(v)-len(k))))[:len(v)]
@@ -147,7 +147,7 @@ def cover(out):
     cv.convert('RGB').save(out,quality=94)
 class KIND: pass
 if C.get('kind') not in ('list',None):
-    import win_kinds,five_kind; KIND=(five_kind if C['kind']=='five' else win_kinds).get(sys.modules[__name__])
+    import win_kinds,five_kind,p27; KIND=(five_kind if C['kind']=='five' else p27 if C['kind']=='p27' else win_kinds).get(sys.modules[__name__])
 def chunk(a):
     i0,i1,p=a; ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','18','-pix_fmt','yuv420p',p],stdin=subprocess.PIPE)
     for i in range(i0,i1): ff.stdin.write(frame(i/FPS).tobytes())
