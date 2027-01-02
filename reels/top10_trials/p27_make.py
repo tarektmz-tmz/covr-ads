@@ -9,9 +9,11 @@ def load(d):
         if w['w'].startswith('-'): o[-1]=dict(w=o[-1]['w']+w['w'],s=o[-1]['s'],e=w['e'])
         else: o.append(dict(w))
     return a,o
-A={k:load(d) for k,d in dict(r1='price27_src/r1',r2='price27_src/r2',r3='price27_src/r3',r4='price27_src/r4',x='price27_extra',n1='price27_n1',n2='price27_n2',a='g27_a',b='g27_b',c='g27_c',d='g28_a').items()}
+A={k:load(d) for k,d in dict(r1='price27_src/r1',r2='price27_src/r2',r3='price27_src/r3',r4='price27_src/r4',x='price27_extra',n1='price27_n1',n2='price27_n2',a='g27_a',b='g27_b',c='g27_c',d='g28_a',f='g28_b').items()}
 def idx(W,p):
-    p=p.split(); return next(i for i in range(len(W)) if [w['w'] for w in W[i:i+len(p)]]==p)
+    k=1                                            # 'phrase#2' = the second time he says it
+    if p[-2:-1]=='#': k=int(p[-1]); p=p[:-2]
+    p=p.split(); return [i for i in range(len(W)) if [w['w'] for w in W[i:i+len(p)]]==p][k-1]
 def cutpt(a,W,i):
     """quietest moment between word i-1 and word i"""
     if i==0: return max(0,W[0]['s']-.12)
@@ -36,6 +38,8 @@ g27_s1=[HK,WD,LB],g27_s2=[('b','We just','Now is'),SEE,LB],g27_s3=[('r1','In 202
 # Tarek's own 7 scripts, 2 Jan (word by word). d = reels 1 to 3
 TE=('d','We also teach which','It is all'); LI=('d',"We've also prepared",'So before')
 R.update(g28_r1=[('d','Rolex just','The Rolex Daytona')],g28_r2=[('d','The Rolex Daytona',"We've also prepared"),TE,LI,('d','So before','Thinking about')],g28_r3=[('d','Thinking about','We also teach you'),('d','We also teach you','Everything is'),LI,('d','Everything is available')])
+TY=('d','We also teach you','Everything is'); FI=('d','Everything is available')
+R.update(g28_r4=[('f','We were','Thinking about'),TY,LI,FI],g28_r5=[('f','Thinking about','Would you'),('d',"It's all inside",'We also teach you'),TY,LI,FI],g28_r6=[('f','Would you','Which Rolex'),('d','We were the first to#3','We also teach you'),TY,LI,FI],g28_r7=[('f','Which Rolex'),('d','You can find the link in our','We also teach you'),TY,LI,FI])
 if __name__=='__main__':
     import sys
     for n,L in R.items():

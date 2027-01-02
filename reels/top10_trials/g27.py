@@ -122,4 +122,4 @@ def get(w):
         return v[:n]
     d0=R.draw; sc=Image.new('L',(1,620)); [sc.putpixel((0,y),int(165*min(1,(620-y)/260))) for y in range(620)]; top=Image.new('RGBA',(1080,620),(4,8,7,255)); top.putalpha(sc.resize((1080,620)))
     def draw(cv,t): cv.alpha_composite(top); d0(cv,t)   # calm area behind the titles
-    R.init,R.cover,R.sfx,R.draw=init,cover,sfx,draw; return R
+    R.top=top; R.init,R.cover,R.sfx,R.draw=init,cover,sfx,draw; return R

@@ -396,3 +396,9 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - Tarek: from 2 until 7 January push the 2027 vs 2026 Rolex retail prices in reels and stories, and push the guide as much as possible. This goal comes first. Plan: GUIDE_PUSH in reels/grid_queue.json.
 - Order in every price reel and story: real screens from our website (phone, then laptop) with the real prices 2026 / 2027 / market, then "join our guide" (1st time), then what the guide teaches (which watch to buy, which makes money, which to stay away from, the prepared first Rolex lists), then "join our guide, link in bio" (2nd time, at the very end).
 - Label "Rolex retail 2026 / 2027", never "Dubai prices". Only the Daytona 126500LN and the Batman Jubilee 126710BLNR are shown open; other watches stay clear, their prices locked. Never push his guide recordings (public repo).
+
+## Update 2 Jan 2027 (price reels g28: his exact script, iPhone)
+- Tarek writes the scripts: use them WORD BY WORD, grammar fixes only. Never say "we work directly with the authorized dealer"; say "We were the first to get the updated 2027 Rolex price list".
+- When he talks about the guide, show ONLY his recording of the guide, the exact section he names, inside an iPhone shape (not a square). No watches playing around it.
+- Blur the prices only in the 2026 vs 2027 section, except the example watch. Names and section titles stay clear. Other sections can show prices.
+- Join now = tap on the bio link, The Rolex Guide row, then the gold JOIN NOW button on the guide page (guide price removed). Engine: reels/top10_trials/g28.py. His recordings are never pushed.
