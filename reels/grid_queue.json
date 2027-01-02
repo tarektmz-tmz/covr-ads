@@ -1,9 +1,8 @@
 {
   "HOLD": {
     "on": true,
-    "day": "2027-01-02 only",
-    "tarek": "2 Jan: Today we will focus on posting those 4 reels only ... stories to push the guide ... hold everything and reschedule everything to be posted tomorrow. And: dont post anything until i give you the ok",
-    "means": "On 2 Jan (Dubai): no card, no normal stories, no other reel, no YouTube retry. Comment replies continue. The 4 price27 reels + the guide stories go out ONLY after his ok in the chat. From 3 Jan 00:00 Dubai the normal schedule runs again and this HOLD no longer counts, EXCEPT price27 and guide stories, which still need his ok."
+    "day": "2 Jan everything; 3 to 8 Jan reels only",
+    "means": "2 Jan (Dubai): nothing else goes out, only comment replies. 3 to 8 Jan: cards and stories run as normal, but the ONLY reels are GUIDE_ROTATION (own scheduled task). The grid routine must not post a Knowledge or Face reel on those days."
   },
   "REEL_SPACING": "Tarek 31 Dec 2026: slow down, at least 5 HOURS between any two reels, trials + normal counted together, on all platforms. Slots (Dubai): 10:17, 15:27, 20:37, max 3 a day. A new reel takes the next FREE slot at the end of reel_schedule, never an extra slot. Card (image) 17:37 and stories 12:17 stay.",
   "reel_schedule": [
@@ -41,127 +40,6 @@
       "kind": "trial",
       "status": "posted",
       "media_id": "18111542876638000"
-    },
-    {
-      "date": "2027-01-03",
-      "time": "10:17",
-      "name": "check_bracelet",
-      "kind": "normal",
-      "own_task": true
-    },
-    {
-      "date": "2027-01-03",
-      "time": "15:27",
-      "name": "PRICE27 (trial, chosen when ready)",
-      "kind": "trial",
-      "needs_ok": true
-    },
-    {
-      "date": "2027-01-03",
-      "time": "20:37",
-      "name": "PRICE27 (normal, chosen when ready)",
-      "kind": "normal",
-      "needs_ok": true
-    },
-    {
-      "date": "2027-01-04",
-      "time": "10:17",
-      "name": "check_bezel_crown",
-      "kind": "normal",
-      "own_task": true
-    },
-    {
-      "date": "2027-01-04",
-      "time": "15:27",
-      "name": "PRICE27 (trial, chosen when ready)",
-      "kind": "trial",
-      "needs_ok": true
-    },
-    {
-      "date": "2027-01-04",
-      "time": "20:37",
-      "name": "PRICE27 (normal, chosen when ready)",
-      "kind": "normal",
-      "needs_ok": true
-    },
-    {
-      "date": "2027-01-05",
-      "time": "10:17",
-      "name": "check_date_chrono",
-      "kind": "normal",
-      "own_task": true
-    },
-    {
-      "date": "2027-01-05",
-      "time": "15:27",
-      "name": "PRICE27 (trial, chosen when ready)",
-      "kind": "trial",
-      "needs_ok": true
-    },
-    {
-      "date": "2027-01-05",
-      "time": "20:37",
-      "name": "PRICE27 (normal, chosen when ready)",
-      "kind": "normal",
-      "needs_ok": true
-    },
-    {
-      "date": "2027-01-06",
-      "time": "10:17",
-      "name": "bio_datejust_top5",
-      "kind": "trial"
-    },
-    {
-      "date": "2027-01-06",
-      "time": "15:27",
-      "name": "PRICE27 (trial, chosen when ready)",
-      "kind": "trial",
-      "needs_ok": true
-    },
-    {
-      "date": "2027-01-06",
-      "time": "20:37",
-      "name": "PRICE27 (normal, chosen when ready)",
-      "kind": "normal",
-      "needs_ok": true
-    },
-    {
-      "date": "2027-01-07",
-      "time": "10:17",
-      "name": "trial_boarding2",
-      "kind": "trial"
-    },
-    {
-      "date": "2027-01-07",
-      "time": "15:27",
-      "name": "PRICE27 (trial, chosen when ready)",
-      "kind": "trial",
-      "needs_ok": true
-    },
-    {
-      "date": "2027-01-07",
-      "time": "20:37",
-      "name": "PRICE27 (normal, chosen when ready)",
-      "kind": "normal",
-      "needs_ok": true
-    },
-    {
-      "date": "2027-01-08",
-      "time": "10:17",
-      "name": "bio_top5_first_rolex",
-      "kind": "trial"
-    },
-    {
-      "date": "2027-01-08",
-      "time": "15:27",
-      "name": "trial_wrong_metal",
-      "kind": "trial"
-    },
-    {
-      "date": "2027-01-08",
-      "time": "20:37",
-      "name": "bio_going_up_v1",
-      "kind": "trial"
     },
     {
       "date": "2027-01-09",
@@ -304,6 +182,36 @@
       "name": "trial_dealer4",
       "kind": "trial",
       "own_task": false
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:37",
+      "name": "bio_datejust_top5",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "10:17",
+      "name": "trial_boarding2",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "15:27",
+      "name": "bio_top5_first_rolex",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "20:37",
+      "name": "trial_wrong_metal",
+      "kind": "trial"
+    },
+    {
+      "date": "2027-01-18",
+      "time": "10:17",
+      "name": "bio_going_up_v1",
+      "kind": "trial"
     }
   ],
   "CROSSPOST_ALL": "Tarek: EVERY reel (normal AND trial) goes to Instagram + TikTok + YouTube Shorts (Windsor, connected 1 Jan 2027) + Threads (not in the Windsor plan: 3 apps only; use free Metricool, 20 a month, normal reels first). Any other Metricool step in a scheduled task = do it as in reels/POSTING.md instead.",
@@ -1283,7 +1191,7 @@
   },
   "GUIDE28": {
     "what": "7 price reels from Tarek's exact scripts, iPhone guide screens. Replaces GUIDE27 and price27.",
-    "rule": "Post each one only after his ok. Files for r1, r4, r5, r6, r7: session scratchpad f28/, or render top10_trials/win.py REEL=g28_rN (needs his recordings).",
+    "rule": "Approved 2 Jan. Plan: GUIDE_ROTATION.",
     "posted": {
       "g28_r2": {
         "type": "normal",
@@ -1301,12 +1209,126 @@
         "tiktok": "posted"
       }
     },
-    "waiting_ok": [
-      "g28_r1",
-      "g28_r4",
-      "g28_r5",
-      "g28_r6",
-      "g28_r7"
+    "waiting_ok": []
+  },
+  "GUIDE_ROTATION": {
+    "tarek": "2 Jan: 3 reels + 3 trials a day, 3 to 8 January, rotating the 7 price reels and the 5 checks reels to push the guide. First time 11:00 Bali, again 17:00 Bali. After all are posted, change the editing a bit and repost the same ones.",
+    "rules": [
+      "Only these reels go out 3 to 8 Jan: no other reel, no grid reel at 20:37 Dubai. Cards and stories stay as normal.",
+      "Each slot: normal reel and trial on Instagram together. On TikTok, YouTube and Threads ONLY the normal reel of the slot (one at a time). The trial is not cross-posted: the same reel goes there on its normal turn.",
+      "g28_r2 normal and g28_r3 trial are already posted (2 Jan): not repeated in the first round on the same kind.",
+      "_v2 = new edit, must be built and in reels/publish before 6 Jan. If a v2 is missing, post the first version instead.",
+      "Threads: Metricool free 20 a month; at 20 skip Threads."
+    ],
+    "slots": [
+      {
+        "bali": "2027-01-03 11:00",
+        "dubai": "2027-01-03 07:00",
+        "normal": "g28_r1",
+        "trial": "g28_r4"
+      },
+      {
+        "bali": "2027-01-03 17:00",
+        "dubai": "2027-01-03 13:00",
+        "normal": "g28_r6",
+        "trial": "g28_r7"
+      },
+      {
+        "bali": "2027-01-03 23:00",
+        "dubai": "2027-01-03 19:00",
+        "normal": "g28_r5",
+        "trial": "check_bezel_crown"
+      },
+      {
+        "bali": "2027-01-04 11:00",
+        "dubai": "2027-01-04 07:00",
+        "normal": "check_bracelet",
+        "trial": "g28_r1"
+      },
+      {
+        "bali": "2027-01-04 17:00",
+        "dubai": "2027-01-04 13:00",
+        "normal": "g28_r4",
+        "trial": "g28_r5"
+      },
+      {
+        "bali": "2027-01-04 23:00",
+        "dubai": "2027-01-04 19:00",
+        "normal": "g28_r7",
+        "trial": "g28_r6"
+      },
+      {
+        "bali": "2027-01-05 11:00",
+        "dubai": "2027-01-05 07:00",
+        "normal": "check_date_chrono",
+        "trial": "g28_r2"
+      },
+      {
+        "bali": "2027-01-05 17:00",
+        "dubai": "2027-01-05 13:00",
+        "normal": "g28_r3",
+        "trial": "check_bracelet"
+      },
+      {
+        "bali": "2027-01-05 23:00",
+        "dubai": "2027-01-05 19:00",
+        "normal": "check_bezel_crown",
+        "trial": "check_date_chrono"
+      },
+      {
+        "bali": "2027-01-06 11:00",
+        "dubai": "2027-01-06 07:00",
+        "normal": "g28_r2_v2",
+        "trial": "g28_r1_v2"
+      },
+      {
+        "bali": "2027-01-06 17:00",
+        "dubai": "2027-01-06 13:00",
+        "normal": "g28_r5_v2",
+        "trial": "g28_r3_v2"
+      },
+      {
+        "bali": "2027-01-06 23:00",
+        "dubai": "2027-01-06 19:00",
+        "normal": "g28_r7_v2",
+        "trial": "check_bracelet_v2"
+      },
+      {
+        "bali": "2027-01-07 11:00",
+        "dubai": "2027-01-07 07:00",
+        "normal": "g28_r1_v2",
+        "trial": "g28_r5_v2"
+      },
+      {
+        "bali": "2027-01-07 17:00",
+        "dubai": "2027-01-07 13:00",
+        "normal": "check_bracelet_v2",
+        "trial": "g28_r4_v2"
+      },
+      {
+        "bali": "2027-01-07 23:00",
+        "dubai": "2027-01-07 19:00",
+        "normal": "g28_r6_v2",
+        "trial": "g28_r2_v2"
+      },
+      {
+        "bali": "2027-01-08 11:00",
+        "dubai": "2027-01-08 07:00",
+        "normal": "g28_r3_v2",
+        "trial": "g28_r6_v2"
+      },
+      {
+        "bali": "2027-01-08 17:00",
+        "dubai": "2027-01-08 13:00",
+        "normal": "check_date_chrono_v2",
+        "trial": "check_bezel_crown_v2"
+      },
+      {
+        "bali": "2027-01-08 23:00",
+        "dubai": "2027-01-08 19:00",
+        "normal": "g28_r4_v2",
+        "trial": "g28_r7_v2"
+      }
     ]
   }
 }
