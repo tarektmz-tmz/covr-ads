@@ -402,3 +402,4 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 - When he talks about the guide, show ONLY his recording of the guide, the exact section he names, inside an iPhone shape (not a square). No watches playing around it.
 - Blur the prices only in the 2026 vs 2027 section, except the example watch. Names and section titles stay clear. Other sections can show prices.
 - Join now = tap on the bio link, The Rolex Guide row, then the gold JOIN NOW button on the guide page (guide price removed). Engine: reels/top10_trials/g28.py. His recordings are never pushed.
+- TikTok, YouTube and Threads: only ONE reel at a time, never two together (Tarek 2 Jan), even when two go out on Instagram at once.

@@ -1233,7 +1233,7 @@
   "metricool_free": {
     "month": "2027-01",
     "limit": 20,
-    "used": 1,
+    "used": 2,
     "note": "Threads only. 1 per reel."
   },
   "GUIDE_RULE": "Tarek 1 Jan 2027: EVERY reel and trial ends with about 10-15 s of the Rolex Buying Guide and \"link in our bio\" (video AND caption), Patek reels too. No reel goes out without it. Same saved voice (top10_trials/guide_voice, 0 credits), a different look each time. Before posting, look at the last 12 s of the video.",
@@ -1276,9 +1276,37 @@
     "approval": "the finished price reels and stories still go to Tarek first"
   },
   "GUIDE27": {
-    "status": "7 reels + 7 stories BUILT 2 Jan from Tarek's own script (3 credits, 41 left). WAITING for his ok. They replace price27_r1..r7 and the 4 old guide stories (not liked, never post those).",
+    "status": "REJECTED by Tarek 2 Jan, never post. Replaced by GUIDE28.",
     "script": "opening, real price, 'if you want to know the rest... join our guide now', 'we work directly with the Rolex authorized dealer... first to get the new price list', buy / stay away, prepared lists, 'join the guide now, link in our bio'. NOT 'insider' any more.",
     "files": "engine top10_trials/g27.py, voices g27_a/b/c, cut by p27_make.py g27; captions g27_r*/caption.txt",
     "missing": "his website screen recording: goes in place of the price scene ('items') and for the market price in r6 / s5"
+  },
+  "GUIDE28": {
+    "what": "7 price reels from Tarek's exact scripts, iPhone guide screens. Replaces GUIDE27 and price27.",
+    "rule": "Post each one only after his ok. Files for r1, r4, r5, r6, r7: session scratchpad f28/, or render top10_trials/win.py REEL=g28_rN (needs his recordings).",
+    "posted": {
+      "g28_r2": {
+        "type": "normal",
+        "media_id": "18113296709527782",
+        "time": "2027-01-02 15:35 Dubai",
+        "youtube": "7lqZc4yxvVs",
+        "tiktok": "posted",
+        "threads": "Metricool 15:48"
+      },
+      "g28_r3": {
+        "type": "trial",
+        "media_id": "18105985790205950",
+        "time": "2027-01-02 15:35 Dubai",
+        "youtube": "JoHYWyEOs4c",
+        "tiktok": "posted"
+      }
+    },
+    "waiting_ok": [
+      "g28_r1",
+      "g28_r4",
+      "g28_r5",
+      "g28_r6",
+      "g28_r7"
+    ]
   }
 }

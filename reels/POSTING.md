@@ -12,6 +12,7 @@ If Tarek asked in the chat to stop or change something, follow that instead.
    - NORMAL: share_to_feed true, no trial_params.
    On a timeout do NOT post again: check recent media with get_data.
 5. Only after Instagram worked: TikTok and YouTube through WINDSOR (connected 1 Jan 2027): tiktok_organic account _000n6cNnaa9ZltzOUIZOaPZwank20BXPh7Q, youtube account 310608. `python3 reels/crosspost.py NAME` prints connector, action and params. Never another brand's account (Windsor also holds redeye_army and padel.covr, and more Redeye accounts may come). On a timeout check get_action_history before any retry. If one place fails: log it in metricool_backlog.items and tell Tarek in one line.
+5a. ONE AT A TIME (Tarek 2 Jan 2027): TikTok, YouTube and Threads get only ONE reel at a time. If two reels go out on Instagram together, cross-post one now and the other at least 5 hours later.
 5b. THREADS is not in his Windsor plan (3 apps). Use free Metricool: 20 a month, 1 per reel, NORMAL reels only. Trials skip Threads. Keep the count in grid_queue.json metricool_free.used. `python3 reels/crosspost.py NAME 2027-01-01T20:50:00 threads` prints the JSON for createScheduledPost (blogId 8141175, time = now + 10 min). At 20 used, skip Threads.
 6. Write media_id, permalink, time and crosspost ids in the queue; commit, push.
 7. TikTok: AI label on (is_ai_generated true), because the voice is AI made and TikTok requires the label.
