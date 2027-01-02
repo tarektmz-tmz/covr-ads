@@ -45,56 +45,65 @@
     {
       "date": "2027-01-03",
       "time": "10:17",
-      "name": "bio_never_buy_retail_v4",
-      "kind": "trial"
-    },
-    {
-      "date": "2027-01-03",
-      "time": "15:27",
-      "name": "trial_daydate5",
-      "kind": "trial"
-    },
-    {
-      "date": "2027-01-03",
-      "time": "20:37",
-      "name": "nautilus5",
-      "kind": "normal"
-    },
-    {
-      "date": "2027-01-04",
-      "time": "10:17",
-      "name": "trial_first_rolex",
-      "kind": "trial"
-    },
-    {
-      "date": "2027-01-04",
-      "time": "15:27",
-      "name": "trial_daydate_retail",
-      "kind": "trial"
-    },
-    {
-      "date": "2027-01-04",
-      "time": "20:37",
       "name": "check_bracelet",
-      "kind": "normal"
+      "kind": "normal",
+      "own_task": true
+    },
+    {
+      "date": "2027-01-03",
+      "time": "15:27",
+      "name": "PRICE27 (trial, chosen when ready)",
+      "kind": "trial",
+      "needs_ok": true
+    },
+    {
+      "date": "2027-01-03",
+      "time": "20:37",
+      "name": "PRICE27 (normal, chosen when ready)",
+      "kind": "normal",
+      "needs_ok": true
+    },
+    {
+      "date": "2027-01-04",
+      "time": "10:17",
+      "name": "check_bezel_crown",
+      "kind": "normal",
+      "own_task": true
+    },
+    {
+      "date": "2027-01-04",
+      "time": "15:27",
+      "name": "PRICE27 (trial, chosen when ready)",
+      "kind": "trial",
+      "needs_ok": true
+    },
+    {
+      "date": "2027-01-04",
+      "time": "20:37",
+      "name": "PRICE27 (normal, chosen when ready)",
+      "kind": "normal",
+      "needs_ok": true
     },
     {
       "date": "2027-01-05",
       "time": "10:17",
-      "name": "trial_dealer4",
-      "kind": "trial"
+      "name": "check_date_chrono",
+      "kind": "normal",
+      "own_task": true
     },
     {
       "date": "2027-01-05",
       "time": "15:27",
-      "name": "trial_rosegold5",
-      "kind": "trial"
+      "name": "PRICE27 (trial, chosen when ready)",
+      "kind": "trial",
+      "needs_ok": true
     },
     {
       "date": "2027-01-05",
       "time": "20:37",
-      "name": "check_bezel_crown",
-      "kind": "normal"
+      "name": "PRICE27 (normal, chosen when ready)",
+      "kind": "normal",
+      "needs_ok": true
     },
     {
       "date": "2027-01-06",
@@ -105,14 +114,16 @@
     {
       "date": "2027-01-06",
       "time": "15:27",
-      "name": "bio_lost_value_v3",
-      "kind": "trial"
+      "name": "PRICE27 (trial, chosen when ready)",
+      "kind": "trial",
+      "needs_ok": true
     },
     {
       "date": "2027-01-06",
       "time": "20:37",
-      "name": "check_date_chrono",
-      "kind": "normal"
+      "name": "PRICE27 (normal, chosen when ready)",
+      "kind": "normal",
+      "needs_ok": true
     },
     {
       "date": "2027-01-07",
@@ -123,14 +134,16 @@
     {
       "date": "2027-01-07",
       "time": "15:27",
-      "name": "trial_worth_wait",
-      "kind": "trial"
+      "name": "PRICE27 (trial, chosen when ready)",
+      "kind": "trial",
+      "needs_ok": true
     },
     {
       "date": "2027-01-07",
       "time": "20:37",
-      "name": "bio_four_checks",
-      "kind": "trial"
+      "name": "PRICE27 (normal, chosen when ready)",
+      "kind": "normal",
+      "needs_ok": true
     },
     {
       "date": "2027-01-08",
@@ -212,15 +225,85 @@
     },
     {
       "date": "2027-01-12",
+      "time": "15:27",
+      "name": "trial_daydate5",
+      "kind": "trial",
+      "own_task": false
+    },
+    {
+      "date": "2027-01-12",
       "time": "20:37",
       "name": "remake_ranking_12_tier_list",
       "kind": "normal"
     },
     {
       "date": "2027-01-13",
+      "time": "10:17",
+      "name": "trial_daydate_retail",
+      "kind": "trial",
+      "own_task": false
+    },
+    {
+      "date": "2027-01-13",
+      "time": "15:27",
+      "name": "trial_rosegold5",
+      "kind": "trial",
+      "own_task": false
+    },
+    {
+      "date": "2027-01-13",
       "time": "20:37",
       "name": "remake_pepsi_bezel",
       "kind": "normal"
+    },
+    {
+      "date": "2027-01-14",
+      "time": "10:17",
+      "name": "bio_lost_value_v3",
+      "kind": "trial",
+      "own_task": false
+    },
+    {
+      "date": "2027-01-14",
+      "time": "15:27",
+      "name": "trial_worth_wait",
+      "kind": "trial",
+      "own_task": false
+    },
+    {
+      "date": "2027-01-14",
+      "time": "20:37",
+      "name": "nautilus5",
+      "kind": "normal",
+      "own_task": false
+    },
+    {
+      "date": "2027-01-15",
+      "time": "10:17",
+      "name": "bio_four_checks",
+      "kind": "trial",
+      "own_task": false
+    },
+    {
+      "date": "2027-01-15",
+      "time": "15:27",
+      "name": "bio_never_buy_retail_v4",
+      "kind": "trial",
+      "own_task": false
+    },
+    {
+      "date": "2027-01-16",
+      "time": "10:17",
+      "name": "trial_first_rolex",
+      "kind": "trial",
+      "own_task": false
+    },
+    {
+      "date": "2027-01-16",
+      "time": "15:27",
+      "name": "trial_dealer4",
+      "kind": "trial",
+      "own_task": false
     }
   ],
   "CROSSPOST_ALL": "Tarek: EVERY reel (normal AND trial) goes to Instagram + TikTok + YouTube Shorts (Windsor, connected 1 Jan 2027) + Threads (not in the Windsor plan: 3 apps only; use free Metricool, 20 a month, normal reels first). Any other Metricool step in a scheduled task = do it as in reels/POSTING.md instead.",
@@ -1162,5 +1245,12 @@
       "status": "sent to Tarek 2 Jan, WAITING for his ok"
     },
     "new_order": "Tarek 2 Jan: 1) Rolex retail 2026 vs 2027 vs market price, real screens from the website, 2) see the rest: join our guide (1st time), 3) which watch to buy, which makes money, which to stay away from, prepared list for your first Rolex, 4) join our guide, link in bio (2nd time). Voice without credits: price27 voices + price27_src 'If you want to see the full list ... bio.' + guide_voice 'It teaches ... cost you money' + first_rolex 'We have prepared a list for your first Rolex, inside the guide.' + guide_voice 'The link for the guide ... dealer.' Market price: on screen only, from his video."
+  },
+  "GUIDE_PUSH": {
+    "from": "2027-01-02",
+    "to": "2027-01-07",
+    "tarek": "2 Jan: from today until 7th of January push the reels and the stories of the prices of 2027 versus 2026, and push as much as we can the guide. That's our goal. The videos will come from the other chat.",
+    "plan": "15:27 + 20:37 every day = 2027 vs 2026 price reels; 10:17 = viral reels that end with the guide (the 3 checks reels 3-5 Jan). Guide stories every day next to the normal ones. Each price reel: new hook, new look. If no approved price reel is ready at 20:37, use nautilus5 or the next ready normal reel, never an unapproved one.",
+    "approval": "the finished price reels and stories still go to Tarek first"
   }
 }

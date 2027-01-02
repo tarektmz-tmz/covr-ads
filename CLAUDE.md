@@ -391,3 +391,8 @@ Full details: HANDOVER.md (repo root, branch claude/amazing-archimedes-nqhbup).
 ## Update 1 Jan 2027 (the guide at the end of EVERY reel)
 - Tarek: every reel and trial, already built ones too, ends with about 10-15 s of the Rolex Buying Guide and "link in our bio" (video and caption). No reel goes out without it; the Datejust 5 checks reel (88.9K views in 17 h) had none. Same saved voice, no new credits, but each ending looks different. This replaces "remove it from the Patek video".
 - Windsor plan = 3 apps (Instagram, TikTok, YouTube), up to 75 accounts. TikTok + YouTube connected 1 Jan. Threads only through free Metricool, normal reels only. Steps: reels/POSTING.md.
+
+## Update 2 Jan 2027 (guide push 2 to 7 January)
+- Tarek: from 2 until 7 January push the 2027 vs 2026 Rolex retail prices in reels and stories, and push the guide as much as possible. This goal comes first. Plan: GUIDE_PUSH in reels/grid_queue.json.
+- Order in every price reel and story: real screens from our website (phone, then laptop) with the real prices 2026 / 2027 / market, then "join our guide" (1st time), then what the guide teaches (which watch to buy, which makes money, which to stay away from, the prepared first Rolex lists), then "join our guide, link in bio" (2nd time, at the very end).
+- Label "Rolex retail 2026 / 2027", never "Dubai prices". Only the Daytona 126500LN and the Batman Jubilee 126710BLNR are shown open; other watches stay clear, their prices locked. Never push his guide recordings (public repo).
