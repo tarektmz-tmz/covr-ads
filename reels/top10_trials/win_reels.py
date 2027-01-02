@@ -201,3 +201,23 @@ g28_r6=dict(_h,**_bg('6_window'),title=[ln('RETAIL OR'),ln('MARKET PRICE?',M)],v
 g28_r7=dict(_h,**_bg('5_wave_wall'),title=WIN['g27_r7']['title'],race=WIN['g27_r7']['race'],cov=WIN['g27_r7']['cov'],cb=WIN['g27_r7']['cb'],
  cl=_m(k1=('models2','WE COMPARED','THE ENTIRE LIST'),k2=('sky','SOME MIGHT','SURPRISE YOU'),k3=('dj2','SOME WENT UP','MUCH MORE'),k4=('buy','BUYING A ROLEX','THIS YEAR?'),k5=('gold','SEE EXACTLY','HOW MUCH'),k6=('dj','EVERY MODEL','EVERY PRICE'),k7=('home','OPEN TO','THE PUBLIC')),
  sc=[('','race'),('We compared','k1'),('and some of','k2'),('Some models','k3'),("and if you're",'k4'),('you definitely','k5'),('We were the first','models'),("and we've already",'yg'),('Every model','k6'),('which is open','k7'),('You can find','join')]+_SH))
+# ---- second edit (6 to 8 January): same voice, new title, background, cover, gold accent
+_GD=(240,202,112)
+def _gold(o):
+    if isinstance(o,tuple) and o==tuple(M): return _GD
+    if isinstance(o,(list,tuple)): return type(o)(_gold(x) for x in o)
+    if isinstance(o,dict): return {k:_gold(v) for k,v in o.items()}
+    return o
+def _v2(n,bg,a,b,**k):
+    d=_gold(dict(WIN[n])); d.update(src=WIN[n].get('src',n),accent=_GD,title=[ln(a),ln(b,_GD)],**bg); d.update(_gold(k)); WIN[n+'_v2']=d
+_v2('g28_r1',_bg('6_window'),'NEW ROLEX PRICES','HOW MUCH MORE?',hw=['subdate','dj41_ombre','panda'],hh=620,cov=['subdate','dj41_ombre','panda'],cb='UP TO 15%')
+_v2('g28_r2',_bg('5_wave_wall'),'THIS ROLEX','COSTS MORE NOW',cb='+ 8,900 AED')
+_v2('g28_r3',_bg('4_green_chairs_sq'),'THE ROLEX BATMAN','WENT UP AGAIN' if 0 else 'JUST WENT UP',cb='48,000 TO 53,800')
+_v2('g28_r4',_bg('2_round_table'),'EVERY ROLEX PRICE','2026 VS 2027',hw=['batman_jub','skygreen','subdate'],cov=['batman_jub','skygreen','subdate'],cb='THE NEW LIST')
+_v2('g28_r5',_bg('1_wave_counter'),'BEFORE YOU BUY','A ROLEX IN 2027',hw=['panda','dj41_ombre'],cov=['panda','dj41_ombre'],tag='WATCH THIS',cb='WATCH THIS FIRST')
+_v2('g28_r6',_bg('3_green_chairs'),'SAME DAYTONA','TWO PRICES',cb='RETAIL OR MARKET?')
+_v2('g28_r7',_bg('2_round_table'),'GUESS WHICH ROLEX','WENT UP THE MOST',cov=['panda','batman_jub','subdate'] if 0 else ['batman_jub','subdate','dj41_ombre'],cb='SUB, GMT OR DATEJUST?')
+_cb=lambda n:dict(cbg=f'backgrounds/rolex/rolex_0{n}.jpg',bg=f'backgrounds/rolex/rolex_0{n}.jpg',bgb=.42)
+_v2('check_bracelet',_cb('6_window'),'LOOSE BRACELET?',"DON'T PAY YET")
+_v2('check_bezel_crown',_cb('2_round_table'),'DOES THE BEZEL','CLICK LIKE THIS?')
+_v2('check_date_chrono',_cb('3_green_chairs'),'BUYING USED?','MOVE THE HANDS FIRST')
