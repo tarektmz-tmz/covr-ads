@@ -1156,10 +1156,11 @@
   "GUIDE_RULE": "Tarek 1 Jan 2027: EVERY reel and trial ends with about 10-15 s of the Rolex Buying Guide and \"link in our bio\" (video AND caption), Patek reels too. No reel goes out without it. Same saved voice (top10_trials/guide_voice, 0 credits), a different look each time. Before posting, look at the last 12 s of the video.",
   "price27": {
     "note": "4 reels on the 2027 Rolex retail prices: Daytona 126500LN + Batman Jubilee 126710BLNR only (Tarek 2 Jan). Drafts sent 2 Jan. Engine top10_trials/p27.py, voices p27_make.py, captions top10_trials/price27_r1..4/caption.txt. R1, R2 normal, R3, R4 trial (to confirm).",
-    "status": "WAITING: guide screen recording from Tarek (never push it, repo is public), then his yes on the finished 4. Do not post before.",
+    "status": "WAITING 2 Jan ~10:50: Tarek is making a video (real guide screens: phone + laptop, real prices). Add it to the 4 reels + 4 stories. Never push his raw recording (public repo). Nothing posts before his ok.",
     "stories": {
       "files": "stories/guide27/s1_list, s2_daytona, s3_batman, s4_locked .mp4 (engine top10_trials/p27.py story27_*, 0 credits)",
       "status": "sent to Tarek 2 Jan, WAITING for his ok"
-    }
+    },
+    "new_order": "Tarek 2 Jan: 1) Rolex retail 2026 vs 2027 vs market price, real screens from the website, 2) see the rest: join our guide (1st time), 3) which watch to buy, which makes money, which to stay away from, prepared list for your first Rolex, 4) join our guide, link in bio (2nd time). Voice without credits: price27 voices + price27_src 'If you want to see the full list ... bio.' + guide_voice 'It teaches ... cost you money' + first_rolex 'We have prepared a list for your first Rolex, inside the guide.' + guide_voice 'The link for the guide ... dealer.' Market price: on screen only, from his video."
   }
 }
