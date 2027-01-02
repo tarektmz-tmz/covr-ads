@@ -9,7 +9,7 @@ def load(d):
         if w['w'].startswith('-'): o[-1]=dict(w=o[-1]['w']+w['w'],s=o[-1]['s'],e=w['e'])
         else: o.append(dict(w))
     return a,o
-A={k:load(d) for k,d in dict(r1='price27_src/r1',r2='price27_src/r2',r3='price27_src/r3',r4='price27_src/r4',x='price27_extra',n1='price27_n1',n2='price27_n2',a='g27_a',b='g27_b',c='g27_c').items()}
+A={k:load(d) for k,d in dict(r1='price27_src/r1',r2='price27_src/r2',r3='price27_src/r3',r4='price27_src/r4',x='price27_extra',n1='price27_n1',n2='price27_n2',a='g27_a',b='g27_b',c='g27_c',d='g28_a').items()}
 def idx(W,p):
     p=p.split(); return next(i for i in range(len(W)) if [w['w'] for w in W[i:i+len(p)]]==p)
 def cutpt(a,W,i):
@@ -33,6 +33,9 @@ R.update(price27_r5=[('n1','Rolex Datejust','Rolex sport'),K,N],price27_r6=[('n1
 WD=('a','If you want','We work'); GA=('a','We work'); DT=('r1','In 2026, it was 67,450','The Submariner'); BT=('r2','In 2026, it was 48,000','The Sprite,'); SW=('a','Some watches','The Rolex Daytona,'); EX=('a','The Rolex Daytona,','If you want'); AD=('c','We work','Join our guide'); IN=('c','Inside,'); SEE=('c','Join our guide','Inside,'); LB=('c','Join the guide'); HK=('a','Rolex just','Some watches')
 R.update(g27_r1=[('a','Rolex just')],g27_r2=[('b','The Daytona','If you want'),DT,AD,WD,IN],g27_r3=[('b','If you want','We just'),BT,AD,WD,IN],g27_r4=[('b','We just','Now is'),SW,EX,WD,GA],g27_r5=[('b','Now is','Would you'),EX,AD,WD,IN],g27_r6=[('b','Would you','Which Rolex'),DT,AD,WD,IN],g27_r7=[('b','Which Rolex',"Don't buy"),SW,('x','The Batman,','Want the'),BT,WD,GA],
 g27_s1=[HK,WD,LB],g27_s2=[('b','We just','Now is'),SEE,LB],g27_s3=[('r1','In 2026, it was 67,450','Now, in'),('gap',2.2),('r1','Now, in','The Submariner'),SEE,LB],g27_s4=[('b','If you want','We just'),BT,SEE,LB],g27_s5=[('b','Would you','Which Rolex'),SEE,LB],g27_s6=[SEE,('c','Inside,','People are'),LB],g27_s7=[('b',"Don't buy"),HK,SEE,LB])
+# Tarek's own 7 scripts, 2 Jan (word by word). d = reels 1 to 3
+TE=('d','We also teach which','It is all'); LI=('d',"We've also prepared",'So before')
+R.update(g28_r1=[('d','Rolex just','The Rolex Daytona')],g28_r2=[('d','The Rolex Daytona',"We've also prepared"),TE,LI,('d','So before','Thinking about')],g28_r3=[('d','Thinking about','We also teach you'),('d','We also teach you','Everything is'),LI,('d','Everything is available')])
 if __name__=='__main__':
     import sys
     for n,L in R.items():

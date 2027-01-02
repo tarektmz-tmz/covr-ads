@@ -36,7 +36,7 @@ def get(w):
         if C.get('land'): Q['ln']=F(C['land'][0],M,290,940); Q['lu']=B.up(C['land'][1]); Q['lw']=w.cutw(C['land'][2],700); Q['lt']=F('ROLEX RETAIL 2027',G,64); Q['l6']=F('ROLEX RETAIL 2026',G,54); Q['lo']=F(C['land'][3],W,190)
     def num(n,a,b):
         k=(n,a,b)
-        if k not in N: N[k]=w.fitl([(a,W),(f'{n:,}'+b,M)],C['num'][3] if len(C['num'])>3 else 250,960)
+        if k not in N: N[k]=w.fitl([(a,W),(f'{n:,}'+b,M)],C['num'][3] if len(C['num'])>3 else 250,890)
         return N[k]
     def hero(cv,u,o,t0):
         """big watch people want + big number"""
